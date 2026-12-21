@@ -3,10 +3,10 @@
   "id": "company",
   "title": "Company snapshot",
   "category": "Strategy",
-  "summary": "Write the introduction you keep repeating in every new chat.",
+  "summary": "Why do I keep explaining my business? Write a short introduction for your next chat.",
   "minutes": 4,
   "file": "company.md",
-  "keywords": "who we are business context",
+  "keywords": "who we are business context start your AI memory folder company introduction",
   "fields": [
     [
       "Identity",
@@ -45,7 +45,7 @@
     "check": "Check constraints before adding commitments.",
     "challenge": "Which detail would you want someone else to check?"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

@@ -3,10 +3,10 @@
   "id": "problem",
   "title": "Urgent problem finder",
   "category": "Customers",
-  "summary": "Separate a minor annoyance from a problem worth solving today.",
+  "summary": "What hurts enough to fix today? Capture the cost of waiting and evidence of urgency.",
   "minutes": 5,
   "file": "problem.md",
-  "keywords": "hair on fire pain point",
+  "keywords": "hair on fire pain point workaround immediate problem urgency",
   "fields": [
     [
       "Immediate problem",
@@ -45,7 +45,7 @@
     "check": "Distinguish observed loss from a hypothesis.",
     "challenge": "Which detail would you want someone else to check?"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

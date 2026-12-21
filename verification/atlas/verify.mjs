@@ -66,6 +66,21 @@ try {
       'c56d269d5c5c8e8ba4e18a7f1e8505ce837f1b1910a2910c9833d3f2c9f6e181',
     ],
   ]
+  if (process.argv[4] === '--journey')
+    samples.push(
+      [
+        'company.md',
+        'sources/company.md',
+        'Bergen',
+        '9b7c6a1a438ff93edf8b45fdde6f429739f2344c1b8e33dd9e39412041c534fa',
+      ],
+      [
+        'decision.md',
+        'sources/decision.md',
+        'weekend',
+        '9c1b24fde0313d9a5895a6e1b61ff9f4e972bf96e34c2f19aee01fc5bca3f389',
+      ],
+    )
   if (process.argv[4] === '--handoff')
     samples.push([
       'project-handoff.md',

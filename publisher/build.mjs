@@ -74,6 +74,7 @@ export function build(records, revision = 'local') {
     assets.map((path) => [path, readFileSync('web/' + path)]),
   )
   const apps = [],
+    examples = Object.create(null),
     bundles = {},
     listings = []
   const sorted = [...records].sort((a, b) => (a.app.id < b.app.id ? -1 : 1))
@@ -90,6 +91,7 @@ export function build(records, revision = 'local') {
     )
     const body = Buffer.from(standalone(app, files))
     apps.push(app)
+    examples[app.id] = example
     bundles[app.id + '.html'] = body
     files['artifacts/' + app.id + '.html'] = body
     files['examples/' + app.id + '.md'] = Buffer.from(example)
@@ -102,7 +104,13 @@ export function build(records, revision = 'local') {
     })
   }
   files['catalog.json'] = Buffer.from(JSON.stringify(apps, null, 2) + '\n')
-  files['catalog.js'] = Buffer.from('const apps=' + scriptData(apps) + ';\n')
+  files['catalog.js'] = Buffer.from(
+    'const apps=' +
+      scriptData(apps) +
+      ';\nconst examples=' +
+      scriptData(examples) +
+      ';\n',
+  )
   if (apps.length)
     files['artifacts/Atlas-artifacts.zip'] = zipSync(bundles, {
       level: 6,

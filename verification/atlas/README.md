@@ -41,3 +41,21 @@ done
 ```
 
 All four original exports are pinned in the test. The fourth example also returned a matching search passage and refused a stale update. The three-file mode remains available for the base catalog.
+
+## Company and Decision reuse trial
+
+Use the same disposable harness and isolated directory as above with the ten-app pilot built. In this mode the original three exports are joined by company.md and decision.md. No caller-supplied path, query or hash can add an arbitrary write. Keep the synthetic inputs unchanged. Re-review before updating a pinned digest.
+
+```bash
+mkdir journey-exports
+for id in design customer product company decision; do
+  file=$(jq -r '.file' "$MARKET/apps/$id/manifest.json")
+  cp "$MARKET/dist/examples/$id.md" "journey-exports/$file"
+done
+capbuild node verify.mjs journey-exports journey-readback --journey
+for file in journey-exports/*.md; do
+  cmp "$file" "journey-readback/$(basename "$file")" || exit 1
+done
+```
+
+For a separate comprehension check, give a new reader only the returned decision.md. Ask which commitments the client accepted, which source supports each claim and who needs to follow up. The reader should distinguish a confirmed date from a proposed support term and identify the absent approval. An answer from the note alone does not verify the original documents.

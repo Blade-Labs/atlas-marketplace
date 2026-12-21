@@ -3,10 +3,10 @@
   "id": "voice",
   "title": "Brand voice",
   "category": "Brand",
-  "summary": "Give your AI real examples of how you sound and what to avoid.",
+  "summary": "How can I make AI writing sound like us? Gather writing examples and patterns to avoid.",
   "minutes": 4,
   "file": "voice.md",
-  "keywords": "tone writing copy",
+  "keywords": "tone writing copy style guide voice examples red lines",
   "fields": [
     [
       "Reader",
@@ -45,7 +45,7 @@
     "check": "Reject any phrase from the red lines.",
     "challenge": "Which detail would you want someone else to check?"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

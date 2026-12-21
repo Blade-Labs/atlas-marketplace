@@ -10,9 +10,83 @@ module.exports = async (p, root, out) => {
     sessionStorage.clear()
   })
   await p.reload()
-  await p.fill('input[type=search]', 'my AI keeps forgetting our brand')
-  assert.equal(await p.locator('.card').count(), 1)
-  await p.fill('input[type=search]', '')
+  const cards = p.locator('#list .card h3 a')
+  const listingLinks = () =>
+    cards.evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+  assert.deepEqual((await listingLinks()).slice(0, 3), [
+    '#app/design',
+    '#app/customer',
+    '#app/decision',
+  ])
+  assert.equal(
+    await p
+      .getByRole('link', { name: 'Try a design example' })
+      .getAttribute('href'),
+    '#app/design/sample',
+  )
+  const search = p.getByRole('searchbox', { name: 'Search apps' })
+  for (const [query, id] of [
+    ['JTBD', 'jobs'],
+    ['hair on fire', 'problem'],
+    ['design skill', 'design'],
+    ['match my brand', 'design'],
+    ['make Claude design like us', 'design'],
+    ['my AI keeps forgetting our brand', 'design'],
+    ['what did we agree', 'decision'],
+    ['client agreement', 'decision'],
+    ['start my AI memory', 'company'],
+    ['customer.md', 'customer'],
+    [' SKILL.MD ', 'design'],
+  ]) {
+    await search.fill(query)
+    const links = await listingLinks()
+    if (query.trim().toLowerCase().endsWith('.md'))
+      assert.deepEqual(links, ['#app/' + id], query)
+    else assert(links.includes('#app/' + id), query)
+    if (id === 'company')
+      assert.equal(
+        await p
+          .getByRole('link', { name: 'Open My Atlas' })
+          .getAttribute('href'),
+        '#folder',
+      )
+  }
+  await search.fill('start my AI memory')
+  await click('.memory-start a')
+  await p
+    .locator('dialog details summary')
+    .filter({ hasText: 'existing folder' })
+    .click()
+  await p.waitForSelector('#setupMemory')
+  assert.match(
+    await p
+      .locator('#setupMemory')
+      .evaluate((b) => b.previousElementSibling.textContent),
+    /Ask before creating a folder/,
+  )
+  await p.goBack()
+  await p.waitForSelector('#modal', { state: 'hidden' })
+  assert.equal(await search.inputValue(), 'start my AI memory')
+  await search.fill('match my brand')
+  await click('#list a[href="#app/design"]')
+  await click('#simple summary')
+  const answer = p.locator('#simple textarea').first()
+  await answer.fill('Private unsubmitted draft')
+  await click('dialog a[href="#app/design/sample"]')
+  await p.waitForSelector('.sampleText')
+  assert(
+    !(await p.locator('dialog').innerText()).includes(
+      'Private unsubmitted draft',
+    ),
+  )
+  await p.goBack()
+  await p.waitForSelector('#start')
+  assert.equal(await answer.inputValue(), 'Private unsubmitted draft')
+  await answer.fill('')
+  await p.keyboard.press('Escape')
+  await gone()
+  assert.equal(await search.inputValue(), 'match my brand')
+  await search.fill('')
   await click('.mark')
   await click('#saved')
   await p.waitForSelector('.lead')

@@ -3,10 +3,10 @@
   "id": "interview",
   "title": "Interview notes",
   "category": "Customers",
-  "summary": "Keep customer quotes separate from your interpretation.",
+  "summary": "What did the customer actually say? Keep their quotes and your interpretation in separate sections.",
   "minutes": 5,
   "file": "interview.md",
-  "keywords": "research insights discovery feedback",
+  "keywords": "research insights discovery feedback customer interview transcript verbatim quote",
   "fields": [
     [
       "Context",
@@ -45,7 +45,7 @@
     "check": "Every quotation matches the original including provenance.",
     "challenge": "Which detail would you want someone else to check?"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

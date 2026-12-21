@@ -3,10 +3,10 @@
   "id": "product",
   "title": "Product brief",
   "category": "Product",
-  "summary": "Explain what you sell, how it works and where its limits are.",
+  "summary": "What does our product actually do? Explain its capabilities and limits in a reusable brief.",
   "minutes": 5,
   "file": "product.md",
-  "keywords": "product description features",
+  "keywords": "product description features shipped availability roadmap capabilities",
   "fields": [
     [
       "Product",
@@ -51,11 +51,11 @@
   ],
   "guidance": {
     "opening": "What can someone use today, and what is still only planned?",
-    "proof": "In a fresh chat, attach the exported file and ask Claude to sort every feature into shipped or promised, quoting your entries.",
+    "proof": "Sort each feature into shipped, promised or unclear. Quote the entry that supports each label and flag shipped claims that lack a date or release.",
     "check": "No feature appears in both lists, and each shipped item has a date or release you entered.",
     "challenge": "Pick one 'shipped' feature: could a new user find and use it without your help?"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

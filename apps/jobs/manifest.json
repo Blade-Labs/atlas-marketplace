@@ -3,10 +3,10 @@
   "id": "jobs",
   "title": "Jobs to be done",
   "category": "Customers",
-  "summary": "Find the job your customer hires your product to do.",
+  "summary": "What are they trying to get done? Describe the situation and the progress they want.",
   "minutes": 6,
   "file": "jtbd.md",
-  "keywords": "JTBD progress motivation",
+  "keywords": "JTBD progress motivation switching forces job story alternatives",
   "fields": [
     [
       "Situation",
@@ -71,11 +71,11 @@
   ],
   "guidance": {
     "opening": "What progress were you trying to make when you last switched?",
-    "proof": "Attach the exported file in a fresh chat and ask Claude to map push, pull, anxiety, and habit forces for one job statement.",
+    "proof": "Use the job statement to map all four switching forces: push, pull, anxiety and habit. Cite the relevant entries and mark any force the evidence leaves unknown.",
     "check": "The job statement describes progress, not a product, and all four forces have an entry.",
     "challenge": "Which switching force did you infer rather than hear from someone who actually switched?"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

@@ -4,46 +4,49 @@ Fictional example, possibly edited. Replace with evidence before use.
 
 ## Question
 
-Should we add an evening tour?
+What did the client agree about the June launch and weekend support?
 
-Evidence · Owner statement
+Evidence · Fictional example
 
-## Options
+## Proposals and alternatives
 
-Keep mornings only or trial Fridays at sunset.
+Proposed — Weekend support after launch. Client proposal · 3 June 2027 · §4 Support.
 
-Evidence · Owner statement
+Evidence · Fictional example
 
 ## Decision and reason
 
-Trial Fridays for a month to test demand with one guide.
+Confirmed — The client agreed to launch on 14 June 2027. Client call notes · 5 June 2027 · §2 Launch date. The reason is unknown.
 
-Evidence · Owner statement
+Evidence · Fictional example
 
-## Review trigger
+## Review trigger and open question
 
-Review bookings and guide feedback after four Fridays.
+Open — Weekend coverage. Ask who can approve it and whether they accept the proposed coverage. Update this record when the approver confirms or rejects the proposal.
 
-Evidence · Owner statement
+Evidence · Fictional example
 
 ## Owner and date
 
-Operations lead · 5 June
+The project lead will follow up. The weekend coverage approver is unknown. The launch date was confirmed on 5 June 2027.
 
-Evidence · Owner statement
+Evidence · Fictional example
 
 ## Source and date
 
-Fjord Kayak · fictional example
+Fictional example · Client proposal (3 June 2027), §3 Launch and §4 Support · Client call notes (5 June 2027), §2 Launch date.
 
-Evidence · Owner statement
+Evidence · Fictional example
 
-## Review reminder (draft)
+## Follow-up (draft)
 
-Operations lead · 5 June · Review trigger — Review bookings and guide feedback after four Fridays.
+Open — Weekend coverage. Ask who can approve it and whether they accept the proposed coverage. Update this record when the approver confirms or rejects the proposal.
+Owner and date — The project lead will follow up. The weekend coverage approver is unknown. The launch date was confirmed on 5 June 2027.
 
-Reopen alternatives only if the decision or evidence has changed.
+Require explicit, cited agreement for confirmed commitments. Keep silence and conflicting evidence unresolved.
 
 ## Reuse check
 
-Alternatives stay separate from the decision.
+What did we agree? Cite a file, date and section for each confirmed or proposed term. Was the open term ever accepted? Identify who should follow up and give the next question to ask.
+
+Confirmed terms have explicit agreement with a dated source and section. Keep proposed or disputed terms open and name who should ask the next question. Mark an unknown owner.

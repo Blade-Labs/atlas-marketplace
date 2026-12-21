@@ -3,10 +3,10 @@
   "id": "offer",
   "title": "Offer builder",
   "category": "Product",
-  "summary": "Package a promise, a price and a reason to believe it.",
+  "summary": "What can we promise at this price? Draft an offer with clear terms and supporting proof.",
   "minutes": 6,
   "file": "offer.md",
-  "keywords": "pricing proposition value",
+  "keywords": "pricing proposition value terms price sales promise evidence",
   "fields": [
     [
       "Promise",
@@ -45,7 +45,7 @@
     "check": "Unverified terms stay out of the public copy.",
     "challenge": "Which detail would you want someone else to check?"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
