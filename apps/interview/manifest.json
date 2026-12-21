@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "interview",
+  "title": "Interview notes",
+  "category": "Customers",
+  "summary": "Keep customer quotes separate from your interpretation.",
+  "minutes": 5,
+  "file": "interview.md",
+  "keywords": "research insights discovery feedback",
+  "fields": [
+    [
+      "Context",
+      "Who did you speak with and when? Use a pseudonym.",
+      "Guest A, after a morning tour in May"
+    ],
+    [
+      "Verbatim quote",
+      "What were their exact words?",
+      "I nearly booked the cruise because I had never paddled."
+    ],
+    [
+      "Interpretation",
+      "What might this mean?",
+      "Experience requirements may be unclear."
+    ],
+    [
+      "Follow-up",
+      "What would you ask to check that reading?",
+      "What made you decide the tour would work for you?"
+    ],
+    [
+      "Source locator",
+      "Which approved note or timestamp can a reviewer open?",
+      "Anonymised interview A · 02:16"
+    ],
+    [
+      "Source and date",
+      "Where can someone check this? Use only approved material.",
+      "Fjord Kayak · fictional example"
+    ]
+  ],
+  "guidance": {
+    "opening": "Keep customer quotes separate from your interpretation.",
+    "proof": "Summarize only the things the participant actually said.",
+    "check": "Every quotation matches the original including provenance.",
+    "challenge": "Which detail would you want someone else to check?"
+  },
+  "version": "1.0.0",
+  "owner": "kolesarp1",
+  "maker": "Blade Labs",
+  "license": "LicenseRef-PrivatePilot",
+  "entry": "studio",
+  "host": "browser",
+  "permissions": {
+    "reads": [
+      "provided-text"
+    ],
+    "writes": [
+      "download"
+    ],
+    "network": []
+  },
+  "fallback": "markdown",
+  "status": "listed",
+  "ownerId": 22074084
+}

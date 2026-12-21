@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "design",
+  "title": "Design skill builder",
+  "category": "Brand",
+  "summary": "Turn your visual style into a reusable design skill for your AI.",
+  "minutes": 8,
+  "file": "SKILL.md",
+  "keywords": "style palette fonts claude design system",
+  "fields": [
+    [
+      "Context",
+      "What should this skill help your AI design?",
+      "Booking pages and flyers for Fjord Kayak"
+    ],
+    [
+      "Palette",
+      "Which colours play which roles?",
+      "Use deep navy for text, warm white for backgrounds and orange for actions."
+    ],
+    [
+      "Type and layout",
+      "Describe the type, spacing and reading order.",
+      "Use rounded headings, a single column and a clear price beside each trip."
+    ],
+    [
+      "Imagery and limits",
+      "What belongs in the design? What should stay out?",
+      "Show real groups on calm water. Avoid extreme sports photos."
+    ],
+    [
+      "Headline",
+      "What will a visitor see first?",
+      "Your first morning on the fjord"
+    ],
+    [
+      "Action",
+      "What do you want them to do?",
+      "Find a tour"
+    ],
+    [
+      "Source and date",
+      "Where can someone check this? Use only approved material.",
+      "Fjord Kayak · fictional example"
+    ]
+  ],
+  "guidance": {
+    "opening": "Which of these four visual directions feels closest to your brand?",
+    "proof": "Upload the exported design skill to a fresh chat and ask Claude to restyle a simple pricing card using only that skill.",
+    "check": "The restyled card uses the chosen direction's colors, type, and spacing without you restating them.",
+    "challenge": "What evidence beyond personal taste shows your chosen direction suits your actual users?"
+  },
+  "version": "1.0.0",
+  "owner": "kolesarp1",
+  "maker": "Blade Labs",
+  "license": "LicenseRef-PrivatePilot",
+  "entry": "design",
+  "host": "browser",
+  "permissions": {
+    "reads": [
+      "provided-text"
+    ],
+    "writes": [
+      "download"
+    ],
+    "network": []
+  },
+  "fallback": "markdown",
+  "status": "listed",
+  "ownerId": 22074084
+}

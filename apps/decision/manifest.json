@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "decision",
+  "title": "Decision record",
+  "category": "Strategy",
+  "summary": "Keep the reasoning behind a choice and know when to revisit it.",
+  "minutes": 5,
+  "file": "decision.md",
+  "keywords": "tradeoff options log",
+  "fields": [
+    [
+      "Question",
+      "What choice are you facing?",
+      "Should we add an evening tour?"
+    ],
+    [
+      "Options",
+      "What are the realistic alternatives?",
+      "Keep mornings only or trial Fridays at sunset."
+    ],
+    [
+      "Decision and reason",
+      "What did you choose and why?",
+      "Trial Fridays for a month to test demand with one guide."
+    ],
+    [
+      "Review trigger",
+      "What would make you revisit it?",
+      "Review bookings and guide feedback after four Fridays."
+    ],
+    [
+      "Owner and date",
+      "Who owns the decision and when was it made?",
+      "Operations lead · 5 June"
+    ],
+    [
+      "Source and date",
+      "Where can someone check this? Use only approved material.",
+      "Fjord Kayak · fictional example"
+    ]
+  ],
+  "guidance": {
+    "opening": "Keep the reasoning behind a choice and know when to revisit it.",
+    "proof": "Explain what we chose and when to revisit it.",
+    "check": "Alternatives stay separate from the decision.",
+    "challenge": "Which detail would you want someone else to check?"
+  },
+  "version": "1.0.0",
+  "owner": "kolesarp1",
+  "maker": "Blade Labs",
+  "license": "LicenseRef-PrivatePilot",
+  "entry": "studio",
+  "host": "browser",
+  "permissions": {
+    "reads": [
+      "provided-text"
+    ],
+    "writes": [
+      "download"
+    ],
+    "network": []
+  },
+  "fallback": "markdown",
+  "status": "listed",
+  "ownerId": 22074084
+}

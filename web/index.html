@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="atlas">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atlas Marketplace · Powered by ZeroH</title>
+    <meta
+      name="description"
+      content="Free guided apps to capture your business in Markdown. Use guided apps offline or bring approved files into your connected Atlas chat."
+    />
+    <link rel="stylesheet" href="assets/atlas.css" />
+    <script src="art.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="assets/seal.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#explore"
+          ><picture
+            ><source
+              media="(prefers-color-scheme:dark)"
+              srcset="assets/lockup-dark.svg" />
+            <img src="assets/lockup.svg" alt="Atlas" /></picture
+        ></a>
+        <nav>
+          <a href="#explore">Marketplace</a><a href="#artifacts">Artifacts</a
+          ><a href="#guide">Using Atlas</a>
+        </nav>
+        <div class="actions">
+          <button id="saved"></button
+          ><button id="folder" class="primary"></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <p>Loading apps… If the catalog is unavailable, reload the page.</p>
+    </main>
+    <footer class="wrap">
+      <span class="maker"
+        ><img src="assets/seal.svg" alt="" />Blade Labs · Atlas Marketplace ·
+        Powered by ZeroH</span
+      ><a href="#guide">When to use Atlas</a><a href="#maker">Makers</a>
+    </footer>
+    <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+    <div id="toast" role="status"></div>
+    <script src="catalog.js"></script>
+    <script src="handoff.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

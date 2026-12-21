@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "offer",
+  "title": "Offer builder",
+  "category": "Product",
+  "summary": "Package a promise, a price and a reason to believe it.",
+  "minutes": 6,
+  "file": "offer.md",
+  "keywords": "pricing proposition value",
+  "fields": [
+    [
+      "Promise",
+      "Who gets what outcome?",
+      "First-time paddlers get a guided morning on the fjord."
+    ],
+    [
+      "Terms",
+      "What does it cost and include?",
+      "€75 per guest including equipment and instruction."
+    ],
+    [
+      "Proof",
+      "What evidence can you show before they commit?",
+      "A short clip of the beginner briefing and the route map."
+    ],
+    [
+      "Next step",
+      "What can someone do next?",
+      "Choose a date and reserve a kayak."
+    ],
+    [
+      "Evidence status",
+      "Which parts still need checking?",
+      "Confirm the price and the dates before release."
+    ],
+    [
+      "Source and date",
+      "Where can someone check this? Use only approved material.",
+      "Fjord Kayak · fictional example"
+    ]
+  ],
+  "guidance": {
+    "opening": "Package a promise, a price and a reason to believe it.",
+    "proof": "Draft an offer with one next step and a list of claims to verify.",
+    "check": "Unverified terms stay out of the public copy.",
+    "challenge": "Which detail would you want someone else to check?"
+  },
+  "version": "1.0.0",
+  "owner": "kolesarp1",
+  "maker": "Blade Labs",
+  "license": "LicenseRef-PrivatePilot",
+  "entry": "studio",
+  "host": "browser",
+  "permissions": {
+    "reads": [
+      "provided-text"
+    ],
+    "writes": [
+      "download"
+    ],
+    "network": []
+  },
+  "fallback": "markdown",
+  "status": "listed",
+  "ownerId": 22074084
+}

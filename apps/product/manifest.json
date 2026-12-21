@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "product",
+  "title": "Product brief",
+  "category": "Product",
+  "summary": "Explain what you sell, how it works and where its limits are.",
+  "minutes": 5,
+  "file": "product.md",
+  "keywords": "product description features",
+  "fields": [
+    [
+      "Product",
+      "What is the product in plain language?",
+      "Fjord Kayak half-day tour"
+    ],
+    [
+      "User",
+      "Who uses it and for what?",
+      "Beginners who want to see the fjord from the water."
+    ],
+    [
+      "How it works",
+      "What happens from start to finish?",
+      "Meet at the dock, fit gear, practise and paddle with a guide."
+    ],
+    [
+      "Limits",
+      "What is outside the promise?",
+      "No transfers. Routes depend on weather."
+    ],
+    [
+      "Available now",
+      "What can a new user actually do today?",
+      "Book a morning tour and reserve equipment."
+    ],
+    [
+      "Evidence",
+      "Which release, observation or dated source verifies it?",
+      "Booking page checked 8 June · fictional example"
+    ],
+    [
+      "Planned only",
+      "What must stay out of public promises?",
+      "Sunset tours and hotel pickup."
+    ],
+    [
+      "Source and date",
+      "Where can someone check this? Use only approved material.",
+      "Fjord Kayak · fictional example"
+    ]
+  ],
+  "guidance": {
+    "opening": "What can someone use today, and what is still only planned?",
+    "proof": "In a fresh chat, attach the exported file and ask Claude to sort every feature into shipped or promised, quoting your entries.",
+    "check": "No feature appears in both lists, and each shipped item has a date or release you entered.",
+    "challenge": "Pick one 'shipped' feature: could a new user find and use it without your help?"
+  },
+  "version": "1.0.0",
+  "owner": "kolesarp1",
+  "maker": "Blade Labs",
+  "license": "LicenseRef-PrivatePilot",
+  "entry": "studio",
+  "host": "browser",
+  "permissions": {
+    "reads": [
+      "provided-text"
+    ],
+    "writes": [
+      "download"
+    ],
+    "network": []
+  },
+  "fallback": "markdown",
+  "status": "listed",
+  "ownerId": 22074084
+}

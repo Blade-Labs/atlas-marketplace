@@ -1,0 +1,20 @@
+{
+  "name": "atlas-marketplace",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "build": "node publisher/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.4",
+    "playwright-core": "1.61.1"
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
+  }
+}
