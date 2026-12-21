@@ -80,6 +80,10 @@ async function example(view) {
 }
 async function artifact(page, app, expected) {
   await page.goto(origin + '/artifacts/' + app.id + '.html')
+  assert.equal(
+    await page.textContent('header small'),
+    'By ' + app.maker + ' · v' + app.version + ' · Local edition',
+  )
   await size(page, 'artifact')
   await audit(page, app.id + ' input')
   const output = await example(page)

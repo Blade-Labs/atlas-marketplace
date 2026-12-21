@@ -45,6 +45,8 @@ function standalone(app, files) {
   const replacements = {
     '/*APP*/': scriptData(app),
     APP_MINUTES: String(app.minutes),
+    APP_MAKER: app.maker.replaceAll('&', '&amp;'),
+    APP_VERSION: app.version,
     APP_TITLE: app.title.replaceAll('&', '&amp;'),
     '<!--LOGO-->': files['assets/lockup.svg'].toString(),
     '/*OFL*/':
@@ -58,7 +60,7 @@ function standalone(app, files) {
     FONT2: files['assets/jost-latin-wght-normal.woff2'].toString('base64'),
   }
   return template.replace(
-    /\/\*APP\*\/|APP_MINUTES|APP_TITLE|<!--LOGO-->|\/\*OFL\*\/|FONT[12]/g,
+    /\/\*APP\*\/|APP_MAKER|APP_VERSION|APP_MINUTES|APP_TITLE|<!--LOGO-->|\/\*OFL\*\/|FONT[12]/g,
     (key) => replacements[key],
   )
 }
