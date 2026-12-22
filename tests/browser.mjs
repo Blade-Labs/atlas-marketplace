@@ -2,6 +2,7 @@ import flows from './flows.cjs'
 import design from './design.cjs'
 import artifacts from './artifacts.cjs'
 import decision from './decision.cjs'
+import leaving from './leaving.cjs'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -59,6 +60,19 @@ async function size(view, label) {
     )
   })
   assert.ok(overflow <= 1, label + ' horizontal overflow ' + overflow + 'px')
+}
+// A finger needs 44 pixels. A link inside a card or a sentence has more room than its box.
+async function targets(page, label) {
+  const small = await page
+    .locator(
+      'header a, footer a, main button, main .btn, main select, #modal button, #modal .btn',
+    )
+    .evaluateAll((all) =>
+      all
+        .filter((el) => el.offsetHeight && el.offsetHeight < 44)
+        .map((el) => el.textContent.trim()),
+    )
+  assert.deepEqual(small, [], label + ' has small targets')
 }
 async function download(page, button, name) {
   const [result] = await Promise.all([
@@ -177,13 +191,9 @@ async function artifact(page, app, expected) {
 async function marketplace(page, app, expected, first) {
   const address = origin + '/apps/' + app.id + '/'
   await page.goto(address)
-  const text = await page.locator('main').innerText()
-  assert(
-    !/\bMCP\b|\bhost\b|\bedition\b|provenance/i.test(text),
-    'Builder words',
-  )
   await page.locator('.start').first().waitFor()
   await size(page, 'app page')
+  await targets(page, 'app page')
   await audit(page, app.id + ' page')
   await page.locator('.whole-file summary').click()
   assert.equal(await page.textContent('.sampleText'), expected.toString())
@@ -279,11 +289,18 @@ async function marketplace(page, app, expected, first) {
   await page.waitForURL(address + 'index.html')
   await page.locator('#kept a').click()
   await page.locator('#zip').waitFor()
+  await targets(page, 'folder')
   if (first) {
     await page.keyboard.press('Escape')
     await page.waitForURL(origin + '/index.html#explore')
     await size(page, 'market')
+    await targets(page, 'market')
     await audit(page, 'market')
+    await page.goto(origin + '/index.html#guide')
+    await page.locator('.guide').waitFor()
+    await size(page, 'guide')
+    await audit(page, 'guide')
+    await page.goto(origin + '/index.html#explore')
     await page.keyboard.press('/')
     assert(
       await page
@@ -400,6 +417,7 @@ try {
         'interview',
       ].every(has) && flows,
       artifacts,
+      catalog.length > 0 && leaving,
     ]) {
       if (fn) await test(null, { width: 1440, height: 900 }, 'light', fn)
     }

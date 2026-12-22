@@ -4,19 +4,11 @@ import { html, trusted } from './html.mjs'
 import { icon } from '../web/markup.js'
 import { scene } from './scenes.mjs'
 
-const answers = (app) => app.fields.map(([, , answer]) => answer)
 const answerTo = (app, label) =>
   app.fields.find(([name]) => name === label)?.[2]
 const sentence = (text) => text.replace(/[.!?]+$/, '')
 
-function customer(app) {
-  const [buyer, trigger, criteria, quote, poorFit] = [
-    'Buyer',
-    'Trigger',
-    'Buying criteria',
-    'Their words',
-    'Poor fit',
-  ].map((label) => answerTo(app, label))
+function customer([buyer, trigger, criteria, quote, poorFit]) {
   return html`<div class="buyer">
     <div class="buyer-picture">${trusted(scene('customer', 'buyer'))}</div>
     <div class="buyer-words">
@@ -40,10 +32,7 @@ function customer(app) {
   </div>`
 }
 // A photograph of the app's own drawing: the wide road, or the tall one on a phone.
-function decision(app, example, root) {
-  const [question, answer, why] = ['Question', 'Decision', 'Why'].map((label) =>
-    answerTo(app, label),
-  )
+function decision([question, answer, why], { root }) {
   return html`<picture class="road">
     <source
       media="(max-width: 58rem)"
@@ -64,7 +53,7 @@ const colour = (example, role, usual) =>
   example.match(new RegExp(`^\\| ${role} \\| (#[0-9a-f]{6}) `, 'im'))?.[1] ??
   usual
 // The page that the app draws from the example answers.
-function design(app, example, root) {
+function design([headline, action], { example, root }) {
   const colours = [
     colour(example, 'Paper', '#f4e9cb'),
     colour(example, 'Text', '#14372c'),
@@ -76,7 +65,7 @@ function design(app, example, root) {
       src="${root}results/design-wide.png"
       width="2400"
       height="1520"
-      alt="A finished page in the chosen look, with the headline “${answerTo(app, 'Headline')}”, the button “${answerTo(app, 'Action')}” and a drawn kayak scene."
+      alt="A finished page in the chosen look, with the headline “${headline}”, the button “${action}” and a drawn kayak scene."
     />
     <ul class="chips" aria-label="Colours in the example">
       ${colours.map((hex) => html`<li><i style="background:${hex}"></i>${hex}</li>`)}
@@ -84,16 +73,14 @@ function design(app, example, root) {
   </div>`
 }
 
-function voice(app) {
-  const [, feeling, use, avoid, redLines] = answers(app)
+function voice([feeling, use, avoid, redLines]) {
   return html`<div class="tones">
     <p class="never"><span>Never</span><s>${avoid}</s></p>
     <p class="always"><span>Like us</span>${use}</p>
     <p class="tone-note">${feeling} Leave out: ${redLines}</p>
   </div>`
 }
-function offer(app) {
-  const [promise, terms, proof, next, check] = answers(app)
+function offer([promise, terms, proof, next, check]) {
   return html`<div class="ticket">
     <div class="ticket-main">
       <p class="say">${promise}</p>
@@ -106,8 +93,7 @@ function offer(app) {
     <p class="ticket-check"><b>Check first</b> ${check}</p>
   </div>`
 }
-function problem(app) {
-  const [hurts, cost, workaround, , disproof] = answers(app)
+function problem([hurts, cost, workaround, disproof]) {
   return html`<div class="ache">
     <p class="say">${hurts}</p>
     <div class="ache-steps">
@@ -117,8 +103,7 @@ function problem(app) {
     </div>
   </div>`
 }
-function product(app) {
-  const [name, user, how, limits, today, , planned] = answers(app)
+function product([name, user, how, limits, today, planned]) {
   return html`<div class="shelf-pair">
     <div class="today">
       <h3>${trusted(icon('cube'))} Today</h3>
@@ -133,27 +118,25 @@ function product(app) {
     <p class="shelf-name">${name}. ${user}</p>
   </div>`
 }
-function jobs(app) {
-  const answer = answers(app)
+function jobs([situation, motivation, outcome, push, pull, anxiety, habit]) {
   return html`<div class="pull">
     <p class="say">
-      When ${sentence(answer[0])}, I want to ${sentence(answer[1])}, so that
-      ${sentence(answer[2])}.
+      When ${sentence(situation)}, I want to ${sentence(motivation)}, so that
+      ${sentence(outcome)}.
     </p>
     <div class="pull-side toward">
       <h3>Draws them in</h3>
-      <p>${answer[6]}</p>
-      <p>${answer[7]}</p>
+      <p>${push}</p>
+      <p>${pull}</p>
     </div>
     <div class="pull-side back">
       <h3>Holds them back</h3>
-      <p>${answer[8]}</p>
-      <p>${answer[9]}</p>
+      <p>${anxiety}</p>
+      <p>${habit}</p>
     </div>
   </div>`
 }
-function interview(app) {
-  const [who, quote, reading, followUp, where] = answers(app)
+function interview([who, quote, reading, followUp, where]) {
   return html`<div class="heard">
     <blockquote>
       “${quote}”
@@ -165,8 +148,7 @@ function interview(app) {
     </div>
   </div>`
 }
-function company(app) {
-  const [identity, purpose, focus, remember, verify] = answers(app)
+function company([identity, purpose, focus, remember, verify]) {
   return html`<div class="letter">
     <p class="say">${identity}</p>
     <p>${purpose}</p>
@@ -184,21 +166,56 @@ function brief(app) {
     ${rest.map(([label, , answer]) => html`<p class="letter-note"><b>${label}</b>${answer}</p>`)}
   </div>`
 }
+// Each drawing with the labels of the answers it needs, in order.
 const drawings = {
-  company,
-  customer,
-  decision,
-  design,
-  interview,
-  jobs,
-  offer,
-  problem,
-  product,
-  voice,
+  company: [
+    company,
+    ['Identity', 'Purpose', 'Focus', 'Constraints', 'What changes'],
+  ],
+  customer: [
+    customer,
+    ['Buyer', 'Trigger', 'Buying criteria', 'Their words', 'Poor fit'],
+  ],
+  decision: [decision, ['Question', 'Decision', 'Why']],
+  design: [design, ['Headline', 'Action']],
+  interview: [
+    interview,
+    [
+      'Context',
+      'Verbatim quote',
+      'Interpretation',
+      'Follow-up',
+      'Source locator',
+    ],
+  ],
+  jobs: [
+    jobs,
+    ['Situation', 'Motivation', 'Outcome', 'Push', 'Pull', 'Anxiety', 'Habit'],
+  ],
+  offer: [offer, ['Promise', 'Terms', 'Proof', 'Next step', 'Evidence status']],
+  problem: [
+    problem,
+    ['Immediate problem', 'Cost of waiting', 'Workaround', 'Disproof'],
+  ],
+  product: [
+    product,
+    [
+      'Product',
+      'User',
+      'How it works',
+      'Limits',
+      'Available now',
+      'Planned only',
+    ],
+  ],
+  voice: [voice, ['Voice', 'Use', 'Avoid', 'Red lines']],
 }
-export const result = (app, example, root) =>
-  (Object.hasOwn(drawings, app.id) ? drawings[app.id] : brief)(
-    app,
-    example,
-    root,
-  )
+// `pictured` is false when the drawing needs a picture that no longer shows this example.
+export function result(app, example, { root, pictured }) {
+  if (!Object.hasOwn(drawings, app.id)) return brief(app)
+  const [draw, labels] = drawings[app.id]
+  const answers = labels.map((label) => answerTo(app, label))
+  // An app whose questions were renamed is shown like any other app.
+  if (answers.includes(undefined) || !pictured) return brief(app)
+  return draw(answers, { example, root })
+}

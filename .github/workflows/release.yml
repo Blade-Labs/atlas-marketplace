@@ -4,6 +4,11 @@ on:
     branches: [main]
 permissions: {}
 
+# Both workflows build with the same values, or the release would not match the reviewed preview.
+env:
+  MARKETPLACE_ORIGIN: ${{ vars.MARKETPLACE_ORIGIN }}
+  MARKETPLACE_VISIBILITY: ${{ vars.MARKETPLACE_VISIBILITY }}
+
 jobs:
   rebuild:
     if: vars.CI_ALLOWANCE_VERIFIED == 'true' && vars.PUBLISH_PAGES == 'true' && github.ref_protected
@@ -51,7 +56,6 @@ jobs:
         name: Require publication rights and approved Pages destination
         env:
           GH_TOKEN: ${{ github.token }}
-          MARKETPLACE_ORIGIN: ${{ vars.MARKETPLACE_ORIGIN }}
         run: |
           node publisher/rights.mjs
           site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
@@ -90,7 +94,6 @@ jobs:
       - name: Reject superseded releases or changed Pages destinations
         env:
           GH_TOKEN: ${{ github.token }}
-          MARKETPLACE_ORIGIN: ${{ vars.MARKETPLACE_ORIGIN }}
           APPROVED: ${{ needs.rebuild.outputs.origin }}
         run: |
           test -n "$APPROVED" && test "$APPROVED" = "$MARKETPLACE_ORIGIN" || exit 1

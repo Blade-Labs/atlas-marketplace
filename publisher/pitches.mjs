@@ -8,6 +8,7 @@
 //   side      where the object stands in the opening picture: right, left,
 //             centre, or wide for a scene across the whole page
 //   related   the two apps to show next
+//   search    everyday words that should find the app, beside those in its manifest
 const written = {
   company: {
     headline: 'Every new chat starts with you explaining your business.',
@@ -17,6 +18,8 @@ const written = {
     close: 'Explain it one last time.',
     side: 'left',
     related: ['customer', 'voice'],
+    search:
+      'introduce introduction about business background startup agency shop team mission story explain explaining repeat repeating again everything sell do',
   },
   customer: {
     headline: 'Your AI doesn’t know who you sell to.',
@@ -26,6 +29,8 @@ const written = {
     close: 'Introduce your AI to your customer.',
     side: 'wide',
     related: ['interview', 'offer'],
+    search:
+      'buys buyer bought client clients audience target market sell selling people user users persona who want',
   },
   decision: {
     headline: 'What did we actually agree?',
@@ -35,6 +40,8 @@ const written = {
     close: 'Settle it before the next call.',
     side: 'wide',
     related: ['company', 'interview'],
+    search:
+      'choose chose chosen choice decide decided deciding agreed why reason reasons meeting thread email slack forgot forget remember change changed price',
   },
   design: {
     headline: 'Everything your AI designs looks like everyone else’s.',
@@ -44,6 +51,8 @@ const written = {
     close: 'Give your AI your taste.',
     side: 'centre',
     related: ['voice', 'company'],
+    search:
+      'colour colours color colors logo font typography look website slides deck visual generic ugly template pretty',
   },
   interview: {
     headline: 'You kept the summary and lost the quote.',
@@ -53,6 +62,8 @@ const written = {
     close: 'Keep their words.',
     side: 'right',
     related: ['customer', 'problem'],
+    search:
+      'call calls talk talked said say says quotes conversation recording notes summary listen',
   },
   jobs: {
     headline: 'Nobody wakes up wanting your product.',
@@ -62,6 +73,8 @@ const written = {
     close: 'See it from their side.',
     side: 'centre',
     related: ['problem', 'customer'],
+    search:
+      'goal goals hire need needs why want wants buy switch progress reason reasons',
   },
   offer: {
     headline: 'You know it’s good. Your offer doesn’t say so.',
@@ -71,6 +84,8 @@ const written = {
     close: 'Write the offer you would accept.',
     side: 'right',
     related: ['product', 'customer'],
+    search:
+      'sell selling sells cost costs charge package deal pitch proposal landing guarantee discount quote',
   },
   problem: {
     headline: 'Nice to have doesn’t sell.',
@@ -80,6 +95,8 @@ const written = {
     close: 'Find out what hurts.',
     side: 'left',
     related: ['jobs', 'offer'],
+    search:
+      'pains hurt hurts painful struggle complaint complaints annoying frustration urgent pay',
   },
   product: {
     headline: 'Your AI keeps promising things you haven’t built.',
@@ -89,6 +106,8 @@ const written = {
     close: 'Promise only what is real.',
     side: 'right',
     related: ['offer', 'decision'],
+    search:
+      'sell sells app software tool service feature works does build built promise promises launch made',
   },
   voice: {
     headline: 'It reads like AI wrote it.',
@@ -98,6 +117,8 @@ const written = {
     close: 'Sound like yourself again.',
     side: 'centre',
     related: ['design', 'company'],
+    search:
+      'tones sound sounds write writes wrote robotic email emails posts newsletter linkedin social words phrases generic',
   },
 }
 
@@ -112,10 +133,20 @@ function fromManifest(app) {
     close: 'Make your own.',
     side: 'right',
     related: [],
+    search: '',
   }
 }
 export const pitch = (app) =>
   Object.hasOwn(written, app.id) ? written[app.id] : fromManifest(app)
+
+// What the front page and My Atlas need to know about an app, beside its manifest.
+export const pointers = (apps) =>
+  Object.fromEntries(
+    apps.map((app) => {
+      const { headline, search, related } = pitch(app)
+      return [app.id, { headline, search, related }]
+    }),
+  )
 
 export function relatedApps(app, apps) {
   const others = apps.filter((other) => other.id !== app.id)

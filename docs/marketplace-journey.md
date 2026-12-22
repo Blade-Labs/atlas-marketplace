@@ -34,7 +34,7 @@ Public launch, new auth, billing, social features, new runtime installs and outb
 - **Reuse.** The publisher emits reviewed example bytes to the offline catalog. The app pages draw their examples from the same manifest answers. Tests compare downloaded samples to the approved examples.
 - **Purpose.** An example cannot approve an export, submit customer data or initiate a connection. A new review is required after editing. Check both edited answers and changes to the final Markdown.
 - **Simplicity.** Static pages, a small front page script and browser storage cover this release. Introduce no new framework, account or provider.
-- **Debt.** The pictures on the Customer profile, Decision record and Design skill builder pages are taken from the apps. A change to one app's look or example needs `scripts/app-pictures.mjs` and then `scripts/share-pictures.mjs` run again, and the results looked at. No test notices a forgotten run after a change of look. Downloaded Markdown remains portable.
+- **Debt.** The pictures on the Customer profile, Decision record and Design skill builder pages are taken from the apps. A change to one app's look or example needs `scripts/app-pictures.mjs` and then `scripts/share-pictures.mjs` run again, and the results looked at. `scripts/check-pictures.mjs` reports pictures whose words have changed, but not a change of look alone. Downloaded Markdown remains portable.
 - **Parallel work.** A separate contribution can match an existing search term. Exact output names must remain unique. Preserve the existing one-app gate, including refresh after a competing merge.
 
 ## Private trial and rollback

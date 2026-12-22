@@ -4,6 +4,8 @@
 // scripts/share-pictures.mjs after it.
 //   node publisher/build.mjs && node scripts/app-pictures.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { loadDirectory } from '../publisher/manifest.mjs'
+import { photographed, resultHash } from '../publisher/pictures.mjs'
 import { onPage } from './camera.mjs'
 
 const open = async (page, id, width, height) => {
@@ -82,5 +84,11 @@ async function takePictures(page) {
   }
   await open(page, 'design', 1200, 760)
   writeFileSync('web/results/design-wide.png', await page.screenshot())
+
+  const sources = loadDirectory('.')
+    .filter(({ app }) => photographed.includes(app.id))
+    .map(({ app, example }) => [app.id, resultHash(app, example)])
+  const record = JSON.stringify(Object.fromEntries(sources), null, 2) + '\n'
+  writeFileSync('web/results/sources.json', record)
 }
 await onPage({ deviceScaleFactor: 2 }, takePictures)

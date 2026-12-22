@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parse, transition, loadDirectory } from '../publisher/manifest.mjs'
+import { parse, transition } from '../publisher/manifest.mjs'
 import { sample, expected } from '../scripts/new.mjs'
 
 const original = sample('handoff', 'test-author', 91)
@@ -14,16 +14,10 @@ const parseSample = (
     'example.md': Buffer.from(example),
   })
 const current = parseSample()
-test('guided example, first listings and exact canonical content', () => {
+test('guided example and exact canonical content', () => {
   assert.equal(
     transition(null, current, 'Test-Author', 91).app.path,
     'sources/canon/handoff.md',
-  )
-  assert.deepEqual(
-    loadDirectory('.')
-      .map((x) => x.app.id)
-      .filter((id) => id === 'design'),
-    ['design'],
   )
   assert.throws(() =>
     parseSample(

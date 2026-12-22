@@ -14,7 +14,7 @@ slot --name atlas-catalog --port 43319 node scripts/preview.mjs
 
 Open the loopback preview on port 43319 on the same host, or use a private port forward to that port. The server reads only verified files and holds an immutable snapshot. Stop this slot with `slot stop atlas-catalog` and start it again after rebuilding. On another machine without the shared wrappers, run the Node commands directly. Opening a standalone file from dist/artifacts also works offline. Embedded transfers require HTTP.
 
-Run `bash scripts/check.sh` for unit tests, a two-contributor Git rehearsal, the static build and the complete local browser suite. The script uses the shared browser lease where present. Optional focused checks are `bash scripts/browser.sh design` and `bash scripts/browser.sh --regressions`. The latter runs source, stale-edit, skill and recovery regression cases. All test inputs are fictional.
+Run `bash scripts/check.sh` for unit tests, a report on outdated pictures, a two-contributor Git rehearsal, the static build and the complete local browser suite. The script uses the shared browser lease where present. Optional focused checks are `bash scripts/browser.sh design` and `bash scripts/browser.sh --regressions`. The latter runs source, stale-edit, skill and recovery regression cases. All test inputs are fictional.
 
 ## Add a listing
 
@@ -33,4 +33,4 @@ Read report.md and open the preview at `/apps/project-handoff/`. Rebuild main wi
 
 The delivery target is GitHub Pages with a dedicated Blade Labs origin. The proposed address is `marketplace.bladelabs.io`. Domain control, approval, DNS and publication are pending. Nothing here assumes the domain is provisioned. [CI and recovery](docs/CI.md) covers trust bootstrap, Actions, the seven-day preview and deployment. The owner-private planning Site is separate.
 
-Read the [engineering review](docs/architecture.md), [verification notes](verification/README.md), [Atlas reproduction](verification/atlas/README.md) and [reporting policy](SECURITY.md). Only dist/ is a candidate for publication after review. Project source, internal docs, tests, fixtures for review, credentials and execution records stay off the website.
+Read the [engineering review](docs/architecture.md) and [reporting policy](SECURITY.md). The [verification notes](verification/README.md) and [Atlas reproduction](verification/atlas/README.md) are evidence for the older revision b628c24, not for the current apps. Only dist/ is a candidate for publication after review. Project source, internal docs, tests, fixtures for review, credentials and execution records stay off the website.

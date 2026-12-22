@@ -19,6 +19,8 @@ import {
   sitemap,
   startPage,
 } from './pages.mjs'
+import { pointers } from './pitches.mjs'
+import { resultIsCurrent, sharePicture } from './pictures.mjs'
 import { siteSettings } from './site.mjs'
 
 // A reviewed set of static files. Directory contents never determine what gets published.
@@ -66,6 +68,15 @@ const asScript = (path) =>
   Buffer.from(readFileSync('web/' + path, 'utf8').replace(/^export /gm, ''))
 const scriptData = (obj) =>
   JSON.stringify(obj).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e')
+// The plain app files are copies of what an app's page offers, so search engines never list them.
+function unlisted(template) {
+  const charset = '<meta charset="utf-8">'
+  requireThat(template.includes(charset), 'A template needs ' + charset)
+  return template.replace(
+    charset,
+    charset + '<meta name="robots" content="noindex, nofollow">',
+  )
+}
 function standalone(app, files, edition = 'browser') {
   const template = readFileSync(
     'publisher/templates/' +
@@ -94,7 +105,7 @@ function standalone(app, files, edition = 'browser') {
       files['assets/crimson-pro-latin-wght-normal.woff2'].toString('base64'),
     FONT2: files['assets/jost-latin-wght-normal.woff2'].toString('base64'),
   }
-  return template.replace(
+  return unlisted(template).replace(
     /\/\*SHARED\*\/|\/\*APP\*\/|APP_MAKER|APP_VERSION|APP_MINUTES|APP_TITLE|<!--LOGO-->|\/\*OFL\*\/|FONT[12]/g,
     (key) => replacements[key],
   )
@@ -144,11 +155,13 @@ export function build(records, revision = 'local', site = siteSettings()) {
     })
   }
   for (const app of apps) {
-    const own = 'share/' + app.id + '.png'
-    const picture = assets.includes(own) ? own : generalPicture
+    const picture = sharePicture(app)
     const folder = 'apps/' + app.id + '/'
     files[folder + 'index.html'] = Buffer.from(
-      appPage(site, app, apps, examples[app.id], picture),
+      appPage(site, app, apps, examples[app.id], {
+        share: picture,
+        result: resultIsCurrent(app, examples[app.id]),
+      }),
     )
     files[folder + 'start/index.html'] = Buffer.from(
       startPage(site, app, picture),
@@ -163,6 +176,8 @@ export function build(records, revision = 'local', site = siteSettings()) {
       scriptData(apps) +
       ';\nconst examples=' +
       scriptData(examples) +
+      ';\nconst pointers=' +
+      scriptData(pointers(apps)) +
       ';\n',
   )
   if (apps.length)

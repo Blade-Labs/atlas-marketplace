@@ -82,7 +82,8 @@ function publish(receipt, tip) {
 }
 const live = () => JSON.parse(readFileSync(join(dir, 'live/catalog.json')))
 try {
-  for (const name of ['apps', 'web', 'publisher'])
+  // Two of the site's own listings are enough, so no contributed ID or title can clash.
+  for (const name of ['apps/company', 'apps/design', 'web', 'publisher'])
     cpSync(name, join(dir, name), { recursive: true })
   symlinkSync(join(root, 'node_modules'), join(dir, 'node_modules'), 'dir')
   git('init', '-q', '-b', 'main')
