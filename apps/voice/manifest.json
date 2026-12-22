@@ -3,49 +3,49 @@
   "id": "voice",
   "title": "Brand voice",
   "category": "Brand",
-  "summary": "How can I make AI writing sound like us? Gather writing examples and patterns to avoid.",
-  "minutes": 4,
+  "summary": "How can I make AI writing sound like us? Gather the words you keep and the ones you ban.",
+  "minutes": 3,
   "file": "voice.md",
   "keywords": "tone writing copy style guide voice examples red lines",
   "fields": [
     [
-      "Reader",
-      "Who are you writing to?",
-      "A traveller unsure about their first paddle."
+      "Our words",
+      "Which words do you always use?",
+      "Practise, together, guide, dock"
     ],
     [
-      "Voice",
-      "How should the message feel?",
+      "Feeling",
+      "How should it feel to read you?",
       "Calm and direct, like a guide at the dock."
     ],
     [
-      "Use",
-      "Write a sentence you would publish.",
+      "We say",
+      "Write one sentence you would publish.",
       "New to kayaking? We practise together before we set off."
     ],
     [
-      "Avoid",
-      "What would you never say?",
+      "We never say",
+      "Now the same thing the way you would never say it.",
       "Conquer the wild fjords in an epic adventure."
     ],
     [
-      "Red lines",
-      "What phrases or claims must stay out?",
+      "Banned phrases",
+      "Which phrases or claims must stay out?",
       "Guaranteed sightings, once in a lifetime, extreme adventure."
     ],
     [
       "Source and date",
-      "Where can someone check this? Use only approved material.",
-      "Fjord Kayak · fictional example"
+      "Where does this come from, and when?",
+      "Fjord Kayak, a fictional example"
     ]
   ],
   "guidance": {
     "opening": "Give your AI real examples of how you sound and what to avoid.",
-    "proof": "Rewrite a new booking email in my voice.",
-    "check": "Reject any phrase from the red lines.",
-    "challenge": "Which detail would you want someone else to check?"
+    "proof": "Write a short booking email that sounds like the file. Then list any banned phrase you had to avoid.",
+    "check": "It sounds like the sentence under We say, and no banned phrase appears.",
+    "challenge": "Would a regular customer recognise you in this without seeing your name?"
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

@@ -1,51 +1,33 @@
 # Company snapshot
 
-Fictional example, possibly edited. Replace with evidence before use.
+Fictional example, possibly edited. Do not use it as evidence.
 
-## Identity
+## Who we are
 
 Fjord Kayak, a small tour operator in Bergen.
 
-Evidence · Owner statement
-
-## Purpose
+## Why we exist
 
 Make the fjord accessible to new paddlers.
 
-Evidence · Owner statement
-
-## Focus
+## What matters now
 
 Filling weekday morning tours.
 
-Evidence · Owner statement
-
-## Constraints
+## Always remember
 
 We have two guides and cannot promise a route before checking the weather.
 
-Evidence · Owner statement
-
-## What changes
+## Check first
 
 Check the latest availability sheet before quoting dates.
 
-Evidence · Owner statement
-
 ## Source and date
 
-Fjord Kayak · fictional example
+Fjord Kayak, a fictional example
 
-Evidence · Owner statement
+## What a new chat should ask first
 
-## Start a fresh chat (draft)
+How is this going today? Filling weekday morning tours.
 
-Company · Fjord Kayak, a small tour operator in Bergen.
-Priority · Filling weekday morning tours.
-Constraints · We have two guides and cannot promise a route before checking the weather.
-
-Before acting verify — Check the latest availability sheet before quoting dates.
-
-## Reuse check
-
-Check constraints before adding commitments.
+Everything else it needs is in the introduction.

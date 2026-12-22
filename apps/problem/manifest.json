@@ -3,49 +3,49 @@
   "id": "problem",
   "title": "Urgent problem finder",
   "category": "Customers",
-  "summary": "What hurts enough to fix today? Capture the cost of waiting and evidence of urgency.",
-  "minutes": 5,
+  "summary": "What hurts enough to fix today? See what waiting costs and what would prove you wrong.",
+  "minutes": 3,
   "file": "problem.md",
   "keywords": "hair on fire pain point workaround immediate problem urgency",
   "fields": [
     [
-      "Immediate problem",
-      "What is blocked right now?",
+      "Problem",
+      "What is stuck for them right now?",
       "A visitor cannot tell which trips are safe for beginners."
     ],
     [
       "Cost of waiting",
-      "What do they lose if it stays unresolved?",
+      "What do they lose if nothing changes?",
       "The last morning slot may sell out."
     ],
     [
-      "Workaround",
-      "What have they already tried?",
+      "What they do today",
+      "How do they get round it today?",
       "Calling each operator to check the route."
     ],
     [
-      "Urgency test",
-      "What would show this is urgent enough to pay for?",
-      "A novice reserves a place after getting a clear safety briefing."
+      "What competes",
+      "What else bothers them just as much?",
+      "Carrying luggage around until the evening train."
     ],
     [
-      "Disproof",
-      "What observation would lower the priority?",
+      "We are wrong if",
+      "What would show that this is not worth solving?",
       "Visitors choose other tours for reasons unrelated to safety."
     ],
     [
       "Source and date",
-      "Where can someone check this? Use only approved material.",
-      "Fjord Kayak · fictional example"
+      "Where does this come from, and when?",
+      "Fjord Kayak, a fictional example"
     ]
   ],
   "guidance": {
     "opening": "Separate a minor annoyance from a problem worth solving today.",
-    "proof": "Challenge this pain point using the strongest counterexample.",
-    "check": "Distinguish observed loss from a hypothesis.",
-    "challenge": "Which detail would you want someone else to check?"
+    "proof": "Argue against leading with this problem. What is the strongest case, using only the file?",
+    "check": "The answer uses the competing problem and what would prove you wrong, and adds no new facts.",
+    "challenge": "Has anyone paid, or lost money, because of this problem?"
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
