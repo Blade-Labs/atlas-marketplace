@@ -3,8 +3,8 @@
   "id": "design",
   "title": "Design skill builder",
   "category": "Brand",
-  "summary": "How do I get Claude to match my brand? Review your style rules in a reusable SKILL.md.",
-  "minutes": 8,
+  "summary": "How do I make Claude match my brand? Compare four looks for your own business, mix them, and keep the rules in a SKILL.md.",
+  "minutes": 5,
   "file": "SKILL.md",
   "keywords": "style palette fonts claude design system make Claude design like us my AI keeps forgetting our brand",
   "fields": [
@@ -46,11 +46,11 @@
   ],
   "guidance": {
     "opening": "Which of these four visual directions feels closest to your brand?",
-    "proof": "Upload the exported design skill to a fresh chat and ask Claude to restyle a simple pricing card using only that skill.",
-    "check": "The restyled card uses the chosen direction's colors, type, and spacing without you restating them.",
+    "proof": "Attach the exported SKILL.md to a fresh chat and ask Claude to design a simple pricing card using only that file.",
+    "check": "The card uses your colors, type, spacing and picture style, and keeps every word and price you gave, without you repeating the rules.",
     "challenge": "What evidence beyond personal taste shows your chosen direction suits your actual users?"
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
