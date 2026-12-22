@@ -73,7 +73,7 @@ if (atlasInside) {
   document.body.style.paddingTop = '1rem'
 }
 
-// Shows the button that saves the finished text to My Atlas. The page around the app does the
+// Shows the button that saves the finished text to My files. The page around the app does the
 // saving, and asks the user first when a different file is there. `kept` runs once it is saved.
 function atlasKeep(button, text, kept) {
   if (!atlasInside) return

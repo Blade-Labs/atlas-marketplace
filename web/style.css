@@ -1113,7 +1113,7 @@ footer a,
   padding: 1.6rem clamp(1.4rem, 3vw, 2.6rem);
 }
 
-/* My Atlas: the saved files as sheets of paper. */
+/* My files: the saved files as sheets of paper. */
 .papers {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
@@ -1223,7 +1223,7 @@ footer a,
   outline-offset: 3px;
 }
 
-/* When Atlas helps: one folder with three prices, and what Atlas is for. */
+/* When Atlas helps: what Atlas is, in three small pictures. */
 .guide {
   padding: 1.4rem 0;
 }
@@ -1240,94 +1240,69 @@ footer a,
 }
 .scene {
   display: grid;
-  grid-template-columns: 1fr 1.25fr;
+  grid-template-columns: repeat(3, 1fr);
   color: #173e39;
   border-radius: 1.6rem;
   overflow: hidden;
 }
 .scene section {
-  padding: clamp(1.4rem, 3.4vw, 3rem);
+  background: #cfe8df;
+  padding: clamp(1.4rem, 2.6vw, 2.4rem);
 }
-.scene h2 {
-  color: inherit;
-  font-size: 1.8rem;
-  margin-bottom: 1.4rem;
-}
-.scene p {
-  color: inherit;
-}
-.versions {
+.scene section:nth-child(2) {
   background: #f8d999;
 }
-.uses {
-  background: #cfe8df;
+.scene section:nth-child(3) {
+  background: #dbd5f0;
 }
-.pile {
-  list-style: none;
-  margin: 0 0 2rem;
-  padding: 0;
+.scene :is(h2, p) {
+  color: inherit;
 }
-.pile li {
-  width: min(17rem, 84%);
+.scene h2 {
+  font-size: 1.55rem;
+  margin: 1.6rem 0 0.5rem;
+}
+.slip {
   background: #fffdf6;
   border-radius: 0.4rem;
-  padding: 1rem 1.2rem 1.5rem;
   box-shadow: 0 0.5rem 1.2rem #173e3926;
-  font: 560 1.5rem/1.2 var(--title);
-  rotate: -2deg;
+  min-height: 11rem;
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  rotate: -1deg;
 }
-.pile li + li {
-  position: relative;
-  margin-top: -0.5rem;
+.scene section:nth-child(2) .slip {
+  rotate: 0.8deg;
 }
-.pile li:nth-child(2) {
-  margin-left: auto;
-  rotate: 1.6deg;
-}
-.pile li:nth-child(3) {
-  margin-left: 6%;
-}
-.pile span {
-  display: block;
-  margin-bottom: 0.4rem;
-  font:
-    600 0.9rem/1.2 ui-monospace,
-    monospace;
-}
-.talk p {
+.slip :is(p, blockquote) {
   margin: 0;
-  border-radius: 1.2rem;
-  padding: 0.9rem 1.2rem;
-  width: fit-content;
 }
-.talk .question {
-  background: #173e39;
-  color: #fffbe7;
-  margin-left: auto;
-  border-bottom-right-radius: 0.2rem;
+.slip :is(blockquote, .ask, .library) {
+  font: 560 1.45rem/1.2 var(--title);
 }
-.talk .answer {
-  background: #fffdf6;
-  margin-top: 0.8rem;
-  border-bottom-left-radius: 0.2rem;
-}
-.answer b {
-  display: block;
-  font: 560 1.6rem/1.2 var(--title);
-  margin-bottom: 0.4rem;
-}
-.source {
-  display: inline-flex;
+.slip :is(.source, .library) {
+  display: flex;
   align-items: center;
-  gap: 0.35rem;
-  margin-right: 1.2rem;
+  gap: 0.45rem;
 }
 .choice {
   display: inline-block;
   border: 1px solid #9db5a8;
   border-radius: 1rem;
   padding: 0.1rem 0.8rem;
-  margin-left: 0.4rem;
+  margin: 0 0.4rem 0.3rem 0;
+}
+.which {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 3rem;
+}
+.which h2 {
+  font-size: 1.55rem;
+  margin-bottom: 0.4rem;
 }
 
 /* Two files with one name. */
@@ -1345,6 +1320,33 @@ footer a,
   background: #ffe09a;
   color: #173e39;
 }
+.keep-both {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  margin: 1rem 0 1.4rem;
+}
+.keep-both label,
+.keep-both p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.keep-both p:empty {
+  display: none;
+}
+.keep-both .name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-family: ui-monospace, monospace;
+}
+.keep-both input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  margin: 0 0.3rem;
+}
 .working #said {
   display: flex;
   flex-wrap: wrap;
@@ -1360,12 +1362,14 @@ footer a,
   .filler {
     grid-column: span var(--of-two);
   }
-  .scene {
+  .scene,
+  .which {
     grid-template-columns: 1fr;
   }
 }
 @media (max-width: 42rem) {
-  .two-files {
+  .two-files,
+  .keep-both {
     grid-template-columns: 1fr;
   }
   .two-files pre {

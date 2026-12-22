@@ -63,7 +63,7 @@ module.exports = async (p, root, out) => {
     if (id === 'company')
       assert.equal(
         await p
-          .getByRole('link', { name: 'Open My Atlas' })
+          .getByRole('link', { name: 'Open My files' })
           .getAttribute('href'),
         '#folder',
       )
@@ -75,6 +75,12 @@ module.exports = async (p, root, out) => {
     ['why did we choose', 'decision'],
     ['colors', 'design'],
     ['logo', 'design'],
+    ['meeting', 'interview'],
+    ['notes', 'interview'],
+    // One or two wrong letters.
+    ['prise', 'offer'],
+    ['brnad', 'design'],
+    ['custmoer', 'customer'],
   ]) {
     await search.fill('')
     await search.pressSequentially(query)
@@ -158,10 +164,17 @@ module.exports = async (p, root, out) => {
       )
       await click('#modal .close')
     }
-    // Changed text would replace the saved file, so both are shown and the user picks.
     if (id === 'offer') {
+      // An edit of the file that was just saved needs no question.
       await f.locator('#editText').click()
       await f.locator('#output').fill(draft + 'One more line')
+      await f.locator('#transfer').click()
+      await p.waitForFunction(() =>
+        localStorage.atlasFiles.includes('One more line'),
+      )
+      assert(!(await p.locator('#modal').isVisible()))
+      // Another tab changed the saved file, so both are shown and the user picks.
+      await store(id, draft)
       await f.locator('#transfer').click()
       await p.getByText('You already have offer.md').waitFor()
       const marked = p.locator('.two-files mark')
@@ -170,12 +183,12 @@ module.exports = async (p, root, out) => {
       assert.equal(await stored(id), draft)
       await f.locator('#transfer').click()
       // The saved file changes while the question is open: ask again, about that one.
-      await p.waitForSelector('#keepNew')
+      await p.waitForSelector('#replace')
       await store(id, 'another edit')
-      await click('#keepNew')
+      await click('#replace')
       await p.getByText('another edit').waitFor()
       assert.equal(await stored(id), 'another edit')
-      await click('#keepNew')
+      await click('#replace')
       await p.waitForSelector('#modal', { state: 'hidden' })
       assert.equal(await stored(id), draft + 'One more line')
     }
@@ -191,7 +204,7 @@ module.exports = async (p, root, out) => {
   assert.equal(await p.getByText('Start with one file').count(), 0)
   const dl = p.waitForEvent('download')
   await click('#zip')
-  await (await dl).saveAs(out + '/My-Atlas.zip')
+  await (await dl).saveAs(out + '/My-files.zip')
   // A saved file can be changed without a question, unless another tab changed it too.
   await click('[data-edit=customer]')
   await p.locator('.output').fill('My change')

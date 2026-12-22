@@ -3,6 +3,7 @@ import design from './design.cjs'
 import artifacts from './artifacts.cjs'
 import decision from './decision.cjs'
 import leaving from './leaving.cjs'
+import severalFiles from './files.cjs'
 import tick from './tick.cjs'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -239,7 +240,7 @@ async function marketplace(page, app, expected, first) {
   // The page has a header already. Files of their own keep theirs, as checked above.
   assert.equal(await frame.locator('header').count(), 0)
   await frame.locator('#transfer').click()
-  await page.getByText(app.file + ' is in My Atlas').waitFor()
+  await page.getByText(app.file + ' is in My files').waitFor()
   assert(!(await page.locator('#modal').isVisible()))
   const stored = await page.evaluate(() => JSON.parse(localStorage.atlasFiles))
   assert.deepEqual(stored, { [app.id]: expected.toString() })
@@ -279,7 +280,7 @@ async function marketplace(page, app, expected, first) {
   if (first) await audit(page, 'folder')
   async function checkZip(path) {
     const zip = unzipSync(
-      await download(page, page.locator('#zip'), 'My-Atlas.zip'),
+      await download(page, page.locator('#zip'), 'My-files.zip'),
     )
     assert.deepEqual(Object.keys(zip).sort(), [path, 'README.md'].sort())
     assert(expected.equals(zip[path]))
@@ -289,7 +290,7 @@ async function marketplace(page, app, expected, first) {
         .includes('- ' + path + '\n'),
     )
   }
-  const includeSkill = page.locator('#includeSkill')
+  const includeSkill = page.locator('[data-switch]')
   if (app.entry === 'design') {
     assert(!(await includeSkill.isChecked()))
     await checkZip('skill-drafts/brand-design/SKILL.md')
@@ -438,6 +439,7 @@ try {
         'decision',
         'interview',
       ].every(has) && flows,
+      has('decision') && has('design') && severalFiles,
       artifacts,
       catalog.length > 0 && leaving,
     ]) {
