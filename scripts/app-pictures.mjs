@@ -1,11 +1,11 @@
 // Takes the pictures on an app's page from the app itself, so the page shows what the app
-// really draws. Run it after a change to how Customer profile, Decision record or Design
-// skill builder looks, then look at the pictures and commit them. Run
-// scripts/share-pictures.mjs after it.
+// really draws. Run it after a change to how an app looks, then look at the pictures and
+// commit them. Run scripts/share-pictures.mjs after it.
 //   node publisher/build.mjs && node scripts/app-pictures.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { loadDirectory } from '../publisher/manifest.mjs'
 import { photographed, resultHash } from '../publisher/pictures.mjs'
+import { twoWidths } from '../publisher/results.mjs'
 import { onPage } from './camera.mjs'
 
 const open = async (page, id, width, height) => {
@@ -46,6 +46,15 @@ const shapes = (page, selector) =>
       .replaceAll('#sky', '#app-sky')
   })
 
+// Leaves the drawing alone on the page, so that nothing around it shows in the margin.
+const cleared = (page, id) =>
+  id === 'decision' ||
+  page.locator('#canvas').evaluate((canvas) => {
+    for (let at = canvas; at !== document.body; at = at.parentElement)
+      for (const other of at.parentElement.children)
+        if (other !== at) other.style.visibility = 'hidden'
+  })
+
 async function takePictures(page) {
   await page.route('**/*', (route) => {
     const { pathname } = new URL(route.request().url())
@@ -71,17 +80,26 @@ async function takePictures(page) {
     `<rect width="1200" height="900" fill="${ground}"></rect>${road}\n`,
   )
 
-  for (const [name, width, height] of [
-    ['decision-wide', 1100, 760],
-    ['decision-narrow', 420, 1100],
-  ]) {
-    await open(page, 'decision', width, height)
-    const { height: words } = await page.locator('#canvas').boundingBox()
-    const clip = { x: 0, y: 0, width, height: Math.ceil(words) }
-    const picture = await page.screenshot({ clip })
-    writeFileSync('web/results/' + name + '.png', picture)
-    console.log('Took', name, width + 'x' + clip.height)
-  }
+  for (const id of twoWidths)
+    for (const [name, width, margin] of [
+      ['wide', 1100, 44],
+      ['narrow', 420, 18],
+    ]) {
+      await open(page, id, width, 2000)
+      const box = await page.locator('#canvas').boundingBox()
+      // The road of Decision record fills its window. The other drawings get a margin.
+      const edge = id === 'decision' ? 0 : margin
+      const clip = {
+        x: 0,
+        y: box.y - edge,
+        width,
+        height: Math.ceil(box.height) + 2 * edge,
+      }
+      await cleared(page, id)
+      const file = 'web/results/' + id + '-' + name + '.png'
+      writeFileSync(file, await page.screenshot({ clip }))
+      console.log('Took', file, width + 'x' + clip.height)
+    }
   await open(page, 'design', 1200, 760)
   writeFileSync('web/results/design-wide.png', await page.screenshot())
 

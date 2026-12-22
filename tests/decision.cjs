@@ -186,7 +186,6 @@ module.exports = async function testDecision(p, url) {
     await type('#answer', answer)
     await click('#next')
   }
-  await click('#approve')
   const kept = await saved('#save')
   assert(!(await warns()))
   await p.goto(url)

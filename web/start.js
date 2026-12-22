@@ -1,5 +1,5 @@
 // The page an app runs on. The app fills the page inside a frame. It can only hand this page
-// the finished text, and the user reads that text here before anything is saved.
+// the finished text, which the user has just read there. This page keeps it in My Atlas.
 const { app: appId } = document.documentElement.dataset
 const frame = $('iframe')
 const app = byId(appId)
@@ -22,12 +22,19 @@ window.addEventListener('message', (e) => {
     )
     return
   }
-  review(app, text, {
-    expected: known[appId],
-    backLabel: 'Back to the app',
-    back: () => modal.close(),
-  })
+  const back = () => modal.close()
+  if (!keep(app, text, { kept, back }))
+    dialog('Not saved', `<p>${cannotKeep}</p>`)
 })
+function kept() {
+  if (modal.open) modal.close()
+  counts()
+  frame.contentWindow.postMessage({ kind: 'atlas-kept' }, location.origin)
+  const note = $('#said')
+  note.innerHTML = `<span>${esc(app.file)} is in My Atlas, in this browser only.</span><button id="openFolder">Open My Atlas</button><button class="close" aria-label="Close this message">${icon('x')}</button>`
+  $('#openFolder').onclick = showFolder
+  $('#said .close').onclick = () => (note.innerHTML = '')
+}
 $('#folder').onclick = (e) => {
   e.preventDefault()
   showFolder()

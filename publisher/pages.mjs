@@ -209,7 +209,7 @@ export function appPage(site, app, apps, example, pictures) {
         <section class="reuse-it wrap">
           <div class="sheet" aria-hidden="true">
             <span class="sheet-tab">${app.file}</span>
-            <div class="sheet-body">${fileGlance(example)}</div>
+            <div class="sheet-body"><div>${fileGlance(example)}</div></div>
           </div>
           <div class="next-chat">
             <h2>Your next chat starts with this file.</h2>
@@ -250,9 +250,9 @@ export function appPage(site, app, apps, example, pictures) {
           <div class="folder-grows">
             <h2>When the folder grows</h2>
             <p>
-              One file is plenty for now. Once there are many and your AI picks
-              the wrong one, Atlas finds the right one and shows you where it
-              came from.
+              One file is plenty for now. Once several files answer the same
+              question, it is hard to tell which one is meant. Atlas keeps the
+              source and the date with each answer, so you can check.
             </p>
             <a href="${front}#guide">When Atlas helps</a>
           </div>
@@ -329,6 +329,7 @@ export function startPage(site, app, picture) {
           >${glyph('folder')}My Atlas</a
         >
       </header>
+      <div id="said" role="status"></div>
       <main>
         <h1 class="sr-only">Make ${app.file}</h1>
         <iframe

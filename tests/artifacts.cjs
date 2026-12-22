@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict')
+const tick = require('./tick.cjs')
 const ids = require('../dist/catalog.json')
   .filter((a) => a.entry !== 'design' && a.entry !== 'brief')
   .map((a) => a.id)
@@ -119,8 +120,7 @@ async function testArtifacts(p, root, out) {
       const body = await p.inputValue('#output')
       assert(body.includes('Fictional example') && !body.includes('onload='))
 
-      assert(await p.locator('#save').isDisabled())
-      await click('#approve')
+      await tick(p)
       const dl = p.waitForEvent('download')
       await click('#save')
       const d = await dl

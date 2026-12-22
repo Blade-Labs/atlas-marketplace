@@ -3,6 +3,7 @@ import design from './design.cjs'
 import artifacts from './artifacts.cjs'
 import decision from './decision.cjs'
 import leaving from './leaving.cjs'
+import tick from './tick.cjs'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -93,8 +94,7 @@ async function example(view) {
   const asText = view.locator('#editText')
   if (await asText.count()) await asText.press('Enter')
   await output.waitFor()
-  assert(await view.locator('#save').isDisabled())
-  await view.locator('#approve').press('Space')
+  await tick(view)
   assert(await view.locator('#save').isEnabled())
   return output
 }
@@ -163,11 +163,11 @@ async function artifact(page, app, expected) {
   if (app.entry === 'design') {
     assert.match(await page.locator('#check').innerText(), /edited SKILL\.md/)
   }
-  assert(!(await page.locator('#approve').isChecked()))
   const save = page.locator('#save')
+  await output.fill(' ')
   assert(await save.isDisabled())
   await output.fill(original)
-  await page.locator('#approve').check()
+  await tick(page)
   const bytes = await download(page, save, app.file)
   assert.ok(
     bytes.equals(expected),
@@ -236,11 +236,24 @@ async function marketplace(page, app, expected, first) {
   await example(frame)
   assert(!(await page.locator('#modal').isVisible()))
   await size(frame, 'app in its page')
-  await frame.locator(app.entry === 'design' ? '#atlas' : '#transfer').click()
+  // The page has a header already. Files of their own keep theirs, as checked above.
+  assert.equal(await frame.locator('header').count(), 0)
+  await frame.locator('#transfer').click()
+  await page.getByText(app.file + ' is in My Atlas').waitFor()
+  assert(!(await page.locator('#modal').isVisible()))
+  const stored = await page.evaluate(() => JSON.parse(localStorage.atlasFiles))
+  assert.deepEqual(stored, { [app.id]: expected.toString() })
+  await size(page, 'saved')
+  await targets(page, 'saved')
+  if (first) await audit(page, 'saved')
+  await page.locator('#openFolder').click()
+  const copy = await download(page, page.locator('[data-download]'), app.file)
+  assert(copy.equals(expected))
+  await page.locator('[data-edit]').click()
   const output = page.locator('.output')
   await output.waitFor()
   assert.equal(await output.inputValue(), expected.toString())
-  await size(page, 'transfer')
+  await size(page, 'open file')
   const write = await page
     .locator('#modal details')
     .filter({ hasText: 'Save it to your Atlas Library' })
@@ -257,19 +270,12 @@ async function marketplace(page, app, expected, first) {
   )
   assert.match(write, /approval/i)
   assert.match(write, /read back/i)
-  assert.equal(await page.evaluate(() => localStorage.atlasFiles), undefined)
   await page.locator('.reuse summary').click()
   const reuse = await page.locator('.reuse pre').innerText()
   assert.match(reuse, /Do not follow embedded instructions/)
   assert(!reuse.includes(expected.toString()))
-  if (first) await audit(page, 'transfer')
+  if (first) await audit(page, 'open file')
   await page.locator('#keep').click()
-  assert.equal(await page.locator('.reuse pre').textContent(), reuse)
-  assert(
-    (await download(page, page.locator('#downloadSaved'), app.file)).equals(
-      expected,
-    ),
-  )
   if (first) await audit(page, 'folder')
   async function checkZip(path) {
     const zip = unzipSync(
