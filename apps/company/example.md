@@ -29,5 +29,3 @@ Fjord Kayak, a fictional example
 ## What a new chat should ask first
 
 How is this going today? Filling weekday morning tours.
-
-Everything else it needs is in the introduction.

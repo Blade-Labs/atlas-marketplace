@@ -89,14 +89,14 @@ textarea{display:block;resize:vertical}
 .places .role{margin-bottom:auto;padding-bottom:1rem}
 .places .poster{background:var(--deep);color:#fff7e6}.poster .role,.poster .sign{color:#d2dfd9}.poster .blank{color:#ffd58a}.poster .value{font-size:clamp(1.6rem,2.7vw,2.4rem);line-height:1.08}
 .places .chat{background:var(--soft)}.chat .value{align-self:end;font:1.08rem/1.4 Jost;letter-spacing:0;background:var(--surface);padding:.8rem 1rem;border-radius:1.2rem 1.2rem .2rem 1.2rem}
-.places .mail{background:var(--surface);border:1px solid var(--line)}.mail .value{font:1.05rem/1.6 Jost;letter-spacing:0;margin-bottom:auto}.mail .value:before{content:"Hello,";display:block;margin-bottom:.5rem}
+.places .mail{background:var(--surface);border:1px solid var(--line)}.mail .value{font:1.05rem/1.6 Jost;letter-spacing:0;margin-bottom:auto}
 .places>.part:hover,.places>.part[aria-current]{outline:2px solid var(--accent);outline-offset:3px}
-.kept{background:none;color:inherit;text-decoration:underline;text-decoration-color:#ca9232;text-decoration-thickness:.14em;text-underline-offset:.16em}
+.banned{background:none;color:inherit;text-decoration:underline wavy var(--brick);text-underline-offset:.2em}
 .never .value{text-decoration:line-through;text-decoration-color:var(--brick);text-decoration-thickness:2px}
 .under{margin-top:1.4rem}
 
 /* jobs: the statement, the walk, and the forces */
-.job{margin-bottom:1.2rem}.job .part{display:grid;grid-template-columns:7rem 1fr;align-items:baseline;padding-block:.25rem}
+.job{margin-bottom:1.2rem}.job .part{display:grid;grid-template-columns:8.5rem 1fr;align-items:baseline;padding-block:.25rem}
 .job .role{font-style:italic;font-size:1.2rem;color:var(--accent)}.job .value{font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.12}.job .sign{grid-column:2}
 .walker{transition:transform .9s cubic-bezier(.3,.9,.4,1);transform:translateX(calc(var(--step,0)*52px))}
 .force{margin-top:.4rem}.force .role:before{content:"→ ";color:light-dark(#2b7a68,#8fd0bd)}.force.back .role:before{content:"← ";color:var(--brick)}
@@ -153,7 +153,7 @@ textarea{display:block;resize:vertical}
 }
 @container(max-width:42rem){
  .two,.three,.printed,.built,.heard{grid-template-columns:minmax(0,1fr)}
- .job .part{grid-template-columns:5rem 1fr}
+ .job .part{display:block;padding-block:.4rem}.job .role{font-size:1.05rem}
  .places>.part{min-height:9rem}
  .plan{border:2px dashed var(--muted);border-top:0;border-radius:0 0 1.4rem 1.4rem}
 }
@@ -243,16 +243,19 @@ function list(s){
 
 /* ---------- The draft ---------- */
 const blank=()=>({version:3,id:app.id,at:order[0],example:false,values:fields.map(()=>''),notes:fields.map(()=>''),locators:fields.map(()=>''),leftovers:[],edited:'',generated:''})
-const exampleDraft=()=>({...blank(),example:true,values:fields.map(f=>f[2]),notes:fields.map((_,i)=>look.guesses?.includes(i)?GUESS:'')})
+const exampleDraft=()=>({...blank(),example:true,values:fields.map(f=>f[2]),notes:fields.map((_,i)=>look.exampleNotes?.[i]||'')})
 const known=i=>{const text=clean(draft.values[i]);return text!==''&&!UNSURE.test(text)}
 const guessed=i=>known(i)&&draft.notes[i]===GUESS
 const checked=i=>known(i)&&!guessed(i)
-const said=i=>!known(i)?'':i===look.quote?clean(draft.values[i]):clean(draft.values[i]).replace(HEDGE,'')
+// The user said how they know it. Silence is not a yes.
+const vouched=i=>known(i)&&(draft.notes[i]===KNOWN||draft.notes[i]===CITED&&draft.locators[i].trim()!=='')
+const said=i=>known(i)?clean(draft.values[i]):''
 const answered=()=>fields.some((_,i)=>known(i))
 const names=list=>list.map(i=>fields[i][0]).join(', ')
 function howKnown(i){
  if(draft.notes[i]===CITED)return draft.locators[i].trim()?'from '+clean(draft.locators[i]):'which source?'
- return guessed(i)?look.unsure||'a guess':''
+ if(guessed(i))return look.unsure||'a guess'
+ return look.strict&&matters.includes(i)&&!vouched(i)?'how do you know?':''
 }
 
 /* ---------- Building the result ---------- */
@@ -285,15 +288,17 @@ function others(){
  const rest=order.filter(i=>!shown.has(i)&&!(i===SOURCE&&draft.example))
  const have=rest.filter(known), open=rest.filter(i=>!known(i))
  const box=el('div','others',...have.map(i=>part(i,{role:fields[i][0]})))
- if(open.length)box.append('Still open:',...open.map(i=>part(i,{prompt:fields[i][0]})))
+ const offer=(words,list)=>{if(list.length)box.append(words,...list.map(i=>part(i,{prompt:fields[i][0]})))}
+ offer('Still open:',open.filter(i=>!optional.includes(i)))
+ offer('If you like:',open.filter(i=>optional.includes(i)))
  return box.childNodes.length?[box]:[]
 }
 const items=text=>list(text).map(s=>el('span','item',capital(shorten(s,120))))
-// The user's words with some of them marked. `words` come from another answer.
+// The user's words, with the phrases they banned themselves marked.
 function marked(text,words){
  const found=words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).filter(Boolean)
  if(!found.length)return [text]
- return text.split(new RegExp('((?<!\\p{L})(?:'+found.join('|')+')(?!\\p{L}))','giu')).map((s,i)=>i%2?el('mark','kept',s):s)
+ return text.split(new RegExp('((?<!\\p{L})(?:'+found.join('|')+')(?!\\p{L}))','giu')).map((s,i)=>i%2?el('mark','banned',s):s)
 }
 
 /* ---------- The drawings ---------- */
@@ -335,34 +340,24 @@ function setScene(){
   ask              the order of the questions, when it differs from the manifest
   matters          answers where it matters how the user knows
   unsure           what stands beside a guess
-  guesses          answers that the example marks as a guess
+  strict           those answers count only when the user says how they know
+  optional         questions that wait until the user wants them
+  exampleNotes     how the example knows its answers
   quote            an answer that holds someone's exact words
   scene, move      a drawing, and how the answers move it
   top, rest        what stands above and below the drawing
   closing          the last word: a heading, a text and a reason go into the file. A tip is for
                    the user and stays on the page. */
 const MONEY=/(?:\b(?:from|about|under|up to)\s)?(?:(?:[€$£¥₹]|\b(?:USD|EUR|GBP|AED|NOK|SEK|DKK|CHF|MYR|RM)\b)\s?\d[\d.,]*\d?k?\b|\b\d[\d.,]*\s?(?:€|£|\$|(?:k|kr|euros?|dollars?|pounds?|USD|EUR|GBP|AED|NOK|SEK|DKK|CHF)\b))(?:\s?\/\s?\p{L}+|\s(?:a|an|per)\s\p{L}+)?/iu
+// An answer to "what must you check" that leaves nothing to check.
+const ALL_CLEAR=/^(?:no|none|nothing(?: (?:left|else|more))?|all (?:good|done|clear|checked)|done)[\s.!]*$/i
 const weight=i=>known(i)?guessed(i)?.5:1:0
 const forces=()=>weight(6)+weight(7)-weight(8)-weight(9)
 const redLines=()=>list(said(4))
-const usedRedLines=()=>redLines().filter(s=>s.length>2&&said(2).toLowerCase().includes(s.toLowerCase()))
-const wishOf=s=>s.replace(/^(?:(?:i|we|they|he|she)\s+)?(?:(?:want|need|would like)s?\s+)?/i,'')
-const reasonOf=s=>s.replace(/^so (?:that )?/i,'')
-// Someone may answer "to get fit", "I want to get fit" or "a cake". All three must read as one sentence.
-function jobSentence(){
- if(![0,1,2].every(known))return ''
- const [when,want,so]=[0,1,2].map(i=>lower(bare(said(i).replace(/\s+/g,' '))))
- const others=/^(?:so (?:that )?|when(?:ever)? )?(?:they|she|he|the|their)\b/i
- const moment=when.replace(/^when(?:ever)?\s+/i,'')
- const time=/^(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|weekend|morning|evening|night|summer|winter|spring|autumn|christmas|january|february|march|april|may|june|july|august|september|october|november|december)\b/i.test(moment)
- const clause=!time&&(/^(?:i|we|they|he|she|you|it|there)\b/i.test(moment)||/\s(?:is|are|was|has|have|had|need|needs|want|wants|gets?|\w{3,}(?:ed|es))\b/i.test(moment))
- const wish=wishOf(want)
- const thing=/^(?:to|an?|the|my|our|their|some|more|less|no|\d+|\w+ing)\b/i.test(wish)
- return `When ${clause?'':'it is '}${moment}, ${others.test(when)||others.test(want)||others.test(so)?'they':'I'} want ${thing?'':'to '}${wish}, so that ${reasonOf(so)}.`
-}
+const usedRedLines=()=>redLines().filter(s=>s.length>2&&[0,1,2].some(i=>said(i).toLowerCase().includes(s.toLowerCase())))
 const COMPOSITIONS={
  offer:{
-  headline:'An offer worth a yes',begin:'Tell us what you sell',matters:[0,1,2],unsure:'check first',guesses:[1],
+  headline:'An offer worth a yes',begin:'Tell us what you sell',matters:[0,1,2],strict:true,unsure:'check first',exampleNotes:{0:KNOWN,1:GUESS,2:KNOWN},
   top:()=>{
    const price=said(1).match(MONEY)?.[0]
    return [el('div','printed',
@@ -372,39 +367,44 @@ const COMPOSITIONS={
     el('div','note',part(4,{role:'Before it goes out',prompt:'What still needs checking?'})))]
   },
   closing:()=>{
-   const ready=[0,1,2,3].filter(checked), held=[0,1,2,3].filter(guessed)
-   return {title:'Ready to publish',text:ready.map(i=>capital(ended(said(i)))).join('\n'),tip:ready.length?'':'Nothing yet. Start with the promise.',why:held.length?'Not checked yet, so leave it out: '+names(held)+'.':''}
+   const title='Ready to publish?', claims=[0,1,2].filter(known), ready=claims.filter(vouched)
+   const unsaid=claims.filter(i=>!vouched(i)&&!guessed(i)), guesses=claims.filter(guessed)
+   const why=[guesses.length?'Still a guess: '+names(guesses)+'.':'',unsaid.length?'We have not said how we know this: '+names(unsaid)+'.':''].filter(Boolean).join('\n')
+   if(!claims.length)return {title,tip:'Nothing yet. Start with the promise.'}
+   if(known(4)&&!ALL_CLEAR.test(said(4)))return {title,text:'Not yet. Check this first: '+ended(lower(said(4))),why}
+   if(!ready.length)return {title,text:'Not yet.',why,tip:unsaid.length?'Open a line and choose how you know it.':''}
+   return {title,text:ready.map(i=>capital(ended(said(i)))).join('\n'),why}
   },
  },
  voice:{
-  headline:'Sound like yourself',begin:'Write one sentence',ask:[2,3,0,1,4,5],
+  headline:'Sound like yourself',begin:'Paste a line you like',
   top:()=>{
-   const show=text=>marked(capital(shorten(text)),list(said(0)))
-   return [el('div','three places',...[['poster','On your website'],['chat','In a message'],['mail','In an email']].map(([kind,role])=>part(2,{kind,role,show,prompt:'Your sentence goes here'}))),
-    el('div','two under',part(3,{kind:'never',role:'We never say',prompt:'What would you never say?'}),part(4,{kind:'never',role:'These stay out',prompt:'Which phrases are banned?',show:text=>list(text).flatMap((s,i)=>i?[el('br',''),capital(s)]:[capital(s)])}),
-     part(0,{role:'Words that are ours',prompt:'Which words do you always use?'}),part(1,{role:'It should feel',prompt:'How should it feel?'}))]
+   const show=text=>marked(capital(shorten(text)),redLines())
+   return [el('div','three places',part(0,{kind:'poster',role:'On your website',show,prompt:'A line from your site'}),part(1,{kind:'mail',role:'In an email',show,prompt:'Something you really sent'}),part(2,{kind:'chat',role:'In a message',show,prompt:'How you text a customer'})),
+    el('div','two under',part(3,{kind:'never',role:'We never say',prompt:'What would you never say?'}),part(4,{kind:'never',role:'These stay out',prompt:'Which phrases are banned?',show:text=>list(text).flatMap((s,i)=>i?[el('br',''),capital(s)]:[capital(s)])}))]
   },
   closing:()=>{
-   const used=usedRedLines()
-   if(used.length)return {title:'Look again',tip:`Your own sentence says “${used[0]}”, and you banned it. Change one of the two.`}
-   return {title:'How to check a new text',text:known(4)?'Look for these first: '+redLines().map(lower).join(', ')+'.':known(2)?'Read it aloud after our own sentence. It should sound like the same person.':'',why:known(2)?'If it could come from anyone, write it again.':'',tip:known(2)?'':'Write one sentence you would publish.'}
+   const [used]=usedRedLines(), own=[0,1,2].some(known)
+   if(used)return {title:'Look again',tip:`One of your own lines says “${used}”, and you banned it. Change one of the two.`}
+   if(!own)return {title:'How to check a new text',tip:'Paste one real line of yours. It does not have to be perfect.'}
+   return {title:'How to check a new text',text:'Read it aloud after our own lines. It should sound like the same person.',why:known(4)?'Look for these first: '+redLines().map(lower).join(', ')+'.':''}
   },
  },
  jobs:{
-  headline:'Why would they switch?',begin:'Think of one customer',ask:[0,1,2,3,6,7,8,9,4,5,10,11],matters:[6,7,8,9],guesses:[8],scene:CROSSING,
+  headline:'Why would they switch?',begin:'Think of one customer',ask:[0,1,2,3,6,7,8,9,11],optional:[4,5,10],matters:[6,7,8,9],exampleNotes:{8:GUESS},scene:CROSSING,
   move:style=>style.setProperty('--step',2*forces()),
-  top:()=>[el('div','job',part(0,{role:'When',prompt:'what happens?'}),part(1,{role:'I want to',prompt:'do what?',show:text=>[shorten(wishOf(text).replace(/^to\s/i,''))]}),part(2,{role:'so that',prompt:'what gets better?',show:text=>[shorten(reasonOf(text))]}))],
+  top:()=>[el('div','job',part(0,{role:'What happens',prompt:'When does the need come up?'}),part(1,{role:'They want',prompt:'What do they want to do?'}),part(2,{role:'What it gives',prompt:'What gets better?'}))],
   rest:()=>[el('div','two',
    el('div','',el('h2','','The old way'),part(3,{prompt:'What would they do without you?'}),part(6,{kind:'force',role:'Pushes them away',prompt:'What annoys them about it?'}),part(9,{kind:'force back',role:'Habit keeps them there',prompt:'What makes it easy to stay?'})),
    el('div','',el('h2','','Your way'),part(7,{kind:'force',role:'Draws them in',prompt:'What do they like about it?'}),part(8,{kind:'force back',role:'Worry holds them back',prompt:'What feels risky?'})))],
   closing:()=>{
    const ask=[[8,'What nearly stopped you?'],[6,'What was wrong with the way you did it before?'],[7,'What made this one look better?'],[9,'What did you have to give up?']]
    const next=ask.find(([i])=>!known(i))||ask.find(([i])=>guessed(i))||[0,'When did you first think about changing?']
-   return {title:'The job in one sentence',text:jobSentence(),tip:jobSentence()?'Ask someone who switched: '+next[1]:'Three answers make the sentence: when, what they want, and why.'}
+   return {title:'Ask someone who switched',tip:next[1]}
   },
  },
  problem:{
-  headline:'What hurts enough?',begin:'Name the problem',matters:[0,1,2,3],guesses:[3],scene:BALANCE,
+  headline:'What hurts enough?',begin:'Name the problem',matters:[0,1,2,3],exampleNotes:{3:GUESS},scene:BALANCE,
   move:style=>style.setProperty('--tilt',Math.max(-8,Math.min(8,4*(1.6*weight(3)-weight(0)-weight(1)-weight(2))))),
   rest:()=>[el('div','two',
    el('div','',part(0,{kind:'big',prompt:'What is stuck right now?'}),part(1,{role:'If they wait',prompt:'What does waiting cost?'}),part(2,{role:'What they do today',prompt:'How do they cope?'})),
@@ -419,7 +419,7 @@ const COMPOSITIONS={
   },
  },
  product:{
-  headline:'What is real today?',begin:'Name your product',ask:[0,1,4,6,5,3,2,7],matters:[4],
+  headline:'What is real today?',begin:'Name your product',ask:[0,1,4,6,5,3,2,7],matters:[4],strict:true,exampleNotes:{4:KNOWN},
   top:()=>[el('div','two',part(0,{kind:'big',prompt:'What is it called?'}),part(1,{role:'For',prompt:'Who uses it?'})),
    el('div','built',
     el('div','real',el('h2','','Works today'),part(4,{prompt:'What can someone do right now?',show:items}),part(2,{role:'How it goes',prompt:'What happens, start to finish?'}),part(5,{role:'How we know',prompt:'Who checked, and when?'})),
@@ -428,6 +428,7 @@ const COMPOSITIONS={
   closing:()=>{
    if(!known(4))return {title:'What you can say today',tip:'Nothing yet. Write down what works.'}
    if(!checked(4)||!checked(5))return {title:'What you can say today',text:'Hold it back. Nobody has checked that it works yet.',tip:'Add who checked it, and when.'}
+   if(!vouched(4))return {title:'What you can say today',text:'Hold it back. We have not marked this as something we know.',tip:'Open Works today and choose how you know.'}
    return {title:'What you can say today',text:capital(ended(said(4))),why:known(6)?'Only planned, so do not promise it: '+ended(lower(said(6))):'',tip:known(6)?'':'Write down what is only planned, so nobody promises it.'}
   },
  },
@@ -446,11 +447,11 @@ const COMPOSITIONS={
  company:{
   headline:'Introduce your business once',begin:'Say what you do',
   top:()=>[el('div','talk',
-   el('div','mine',part(0,{kind:'big',prompt:'We are…'}),part(1,{prompt:'Why do you exist?'}),part(2,{role:'What matters now',prompt:'What matters most right now?'}),part(3,{role:'Always remember',prompt:'What must your AI never forget?'})),
+   el('div','mine',part(0,{kind:'big',prompt:'What is it called, what do you do, and where?'}),part(1,{prompt:'Why do you exist?'}),part(2,{role:'What matters now',prompt:'What matters most right now?'}),part(3,{role:'Always remember',prompt:'What must your AI never forget?'})),
    el('div','reply',drawing(SPARK),el('div','',part(4,{role:'Before I start, should I check this?',prompt:'What must it check with you first?'}))))],
   closing:()=>{
    const gap=[0,2,3,1].find(i=>!known(i))
-   return {title:'What a new chat should ask first',text:gap!==undefined?fields[gap][1]:known(4)?'How is this going today? '+capital(ended(said(2))):fields[4][1],why:gap===undefined?'Everything else it needs is in the introduction.':''}
+   return {title:'What a new chat should ask first',text:gap!==undefined?fields[gap][1]:known(4)?'How is this going today? '+capital(ended(said(2))):fields[4][1]}
   },
  },
 }
@@ -460,7 +461,9 @@ const GENERAL={
  closing:()=>({title:'Before you use this',tip:app.guidance.challenge}),
 }
 const look=Object.hasOwn(COMPOSITIONS,app.id)?COMPOSITIONS[app.id]:GENERAL
-const order=look.ask||fields.map((_,i)=>i)
+const optional=look.optional||[]
+const asked=look.ask||fields.map((_,i)=>i)
+const order=[...asked,...optional]
 const matters=look.matters||(look===GENERAL?order.filter(i=>i!==SOURCE):[])
 let draft=exampleDraft(), past=[], typing=false, unsaved=false
 
@@ -484,14 +487,15 @@ function remember(){
 }
 // One undo step covers one stretch of typing.
 function rememberTyping(){if(!typing){remember();typing=true}}
+const isLast=i=>i===asked.at(-1)||i===optional.at(-1)
 function step(i){
- const place=order.indexOf(i), last=place===order.length-1
+ const group=optional.includes(i)?optional:asked, place=group.indexOf(i), last=isLast(i)
  draft.at=i;typing=false
- $('count').textContent=(place+1)+' of '+order.length
+ $('count').textContent=(group===optional?'If you like, ':'')+(place+1)+' of '+group.length
  $('question').textContent=fields[i][1]
  $('answer').value=draft.values[i]
  $('answer').placeholder='Like: '+(i===SOURCE?'A call with Sara, 12 March':fields[i][2])
- $('back').disabled=!place
+ $('back').disabled=i===order[0]
  $('next').textContent=last?'See the file':'Next'
  $('finish').hidden=last;$('more').open=false
  showChoices();render()
@@ -536,12 +540,14 @@ function correct(i){
 function startWith(next){remember();draft=next;unsaved=false;say('');edit();$('answer').focus({preventScroll:true});window.scrollTo(0,0)}
 function move(by){
  const next=order[order.indexOf(draft.at)+by]
- if(next===undefined)return finish()
+ if(by>0&&isLast(draft.at))return finish()
  say('');step(next);$('answer').focus({preventScroll:true})
 }
 
 /* ---------- Pasted notes ---------- */
 const LEFTOVERS=30
+// Prose becomes one line for each sentence. "Dr. Amina" stays together.
+const sentences=line=>line.split(/(?<=[.!?…]["”')]?)(?<!\b(?:dr|mr|mrs|ms|st|prof|approx|e\.g|i\.e|vs|\p{L})\.)\s+/iu)
 function useNotes(){
  const lines=clean($('source').value).split('\n').map(s=>s.replace(/^\s*(?:[-*•>]|\d+[.)])\s*/,'').trim()).filter(Boolean), where=$('where').value.trim()
  if(!lines.length)return say('Paste a line or two first.')
@@ -549,7 +555,7 @@ function useNotes(){
  for(const line of lines){
   const cut=line.indexOf(':'), name=line.slice(0,cut).trim().toLowerCase(), text=line.slice(cut+1).trim()
   const i=cut>0&&text?fields.findIndex(([label])=>label.toLowerCase()===name):-1
-  if(i<0)left.push(line);else found.push([i,text])
+  if(i<0)left.push(...sentences(line));else found.push([i,text])
  }
  if(new Set(found.map(([i])=>i)).size!==found.length)return say('Conflicting lines. Two of them answer the same question, so keep one.')
  if([...left,...found.map(([,text])=>text)].some(text=>text.length>3000))return say('One line is very long. Keep each under 3,000 characters.')
@@ -564,7 +570,7 @@ function useNotes(){
  edit(found[0]?.[0]??order[0])
  window.scrollTo(0,0)
  say(found.length?'We placed '+found.length+(found.length===1?' line':' lines')+' from your notes. Check each one.':'Your notes are under the question. Tap the line that answers it.')
- if(waiting.length)say('We took '+(lines.length-waiting.length)+' lines. The other '+waiting.length+' are still in the box, so nothing is lost.')
+ if(waiting.length)say('We took '+(found.length+LEFTOVERS)+' lines. The other '+waiting.length+' are still in the box, so nothing is lost.')
 }
 
 /* ---------- The file ---------- */

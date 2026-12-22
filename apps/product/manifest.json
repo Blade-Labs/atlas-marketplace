@@ -55,7 +55,7 @@
     "check": "Nothing from Only planned is promised, and each feature that works today has a check behind it.",
     "challenge": "Could a new user find and use this today without your help?"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

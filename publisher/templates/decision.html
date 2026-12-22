@@ -398,38 +398,44 @@ const NAME="\\p{L}[\\p{L}'’.-]*(?: \\p{L}[\\p{L}'’.-]*){0,3}"
 
 const HEDGE=/\b(?:maybe|might|perhaps|possibly|probably|could|should|what if|how about|what about|thinking (?:of|about)|considering|leaning|suggest(?:ed|ing)?|propos(?:e|ed|ing)|not sure|tentative(?:ly)?|hopefully|i think)\b/i
 const UNDECIDED=/\b(?:not|never|haven['’]?t|hasn['’]?t|didn['’]?t|did (?:we|you|they)|have we|nothing|no one|nobody|until|once|if|before|when) (?:\w+ ){0,3}(?:decided?|agreed?|settled?|final|chosen?)\b|\b(?:can['’]?t|cannot|need to|needs to|have to|has to|had to|must|let me|who|to|you) (?:still )?(?:decides?|agree|choose|pick)\b|\bnothing (?:is |was )?(?:agreed|decided)|\bto be decided\b|\btbd\b|\b(?:say|pretend|imagine|assume) (?:that )?we\b|\bstill (?:need|have) to\b|^need to\b/i
-const FIRM=/\b(?:decided?|agreed (?:to|on|that|we)|we (?:all )?agreed?|settled on|signed off|approved|chose|picked|opted for|went with|hired|final decision)\b/i
-const GO=/\blet['’]?s go\b|\b(?:go|going|stick|sticking) with\b|\bgoing for\b|\b[\p{L}\d]+ it is\b|\bswitch(?:ing|ed)? to\b/iu
+const FIRM=/\b(?:decided?|agreed (?:to|on|that|we)|we (?:all )?agreed?|settled on|signed off|approved|choo?se|picked|opted for|went with|hired|final decision)\b/i
+const GO=/\blet['’]?s go\b|\b(?:go|going|stick|sticking) with\b|\bgoing for\b|\bgo ahead\b|\b[\p{L}\d]+ it is(?= then|[\s.!]*$|,)|\bswitch(?:ing|ed)? to\b/iu
 const LETS=/\blet['’]?s (?!go\b|see\b|talk|look|meet\b|discuss|wait|check|think|decide|call|chat|ask\b|revisit|review|hope|not decide)\w+/i
-const WILL=/\bwe(?:['’]?ll| will| are going to|['’]?re going to| are gonna|['’]?re gonna| go| take| keep| stay| use)\b|\bmov(?:ing|ed) to\b/i
+const WILL=/\bwe(?:['’]?ll| will| are going to|['’]?re going to| are gonna|['’]?re gonna| go| take| keep| stay| use| hire| buy| sell| open| close| start| stop| drop| move| raise)\b|(?<!\bwe )\bwe['’]?re \w+ing\b|\bmov(?:ing|ed) to\b/i
 // "ok hiring Anna", "great, moving it to 8": the doing form right after a yes.
 const DOING=/^(?!thinking|looking|sending|calling|checking|waiting|asking|coming|leaving|trying|talking|working|writing|running|driving|nothing|something|anything|morning|evening)[a-z]{2,}ing\b/i
-const LEAD=/^(?:(?:ok(?:ay|ey)?|k|alright|all right|right|fine(?: by me)?|great|good|perfect|cool|deal|yes|yeah|yep|sure|agreed|done|so|then|well|and|hmm+|true|actually|in the end|for now)\b[\s,.!:–-]*)+/i
+const LEAD=/^(?:(?:hey|guys|lads|folks|team|everyone|grand|ok(?:ay|ey)?|k|alright|all right|right|fine(?: by me)?|great|good|perfect|cool|deal|yes|yeah|yep|sure|agreed|done|so|then|well|and|hmm+|true|actually|in the end|for now)\b[\s,.!:–-]*)+/i
 // Small jobs and plain replies are never the decision.
-const ERRAND=/^(?:i['’]?(?:ll| will| can)\b|that works)|\b(?:tell|send|ask|call|let) (?:me|you|them)\b/i
+const ERRAND=/^(?:i['’]?(?:ll| will| can)\b|that works|think about|fair enough|i['’]?m in\b)|\b(?:tell|send|ask|call|let) (?:me|you|them)\b|\bwe (?:talk|speak|meet)\b|\blet['’]?s ask\b/i
+// "Let's do that" only means something together with the line it answers.
+const POINTS_BACK=/^(?:(?:do|doing|go|go ahead|take|try|have|make|be|keep) )?(?:with |for )?(?:that|this|it|so|the same)(?: one)?(?: then| instead| please)?(?:,.*)?$|^go ahead$/i
+const OPINION=/\bi(?:['’]?d)? (?:really |also |still |would )?(?:like|love|prefer|want|vote)\b/i
+// "We hire Anna, agreed?" is a decision waiting for a yes, not a question.
+const TAG=/[\s,.]*\b(?:agreed|ok(?:ay)?|right|yes|deal)\s*\?+$/i
+const CHANGE=/\b(?:inst(?:ea|e)d(?! of)|scrap|change of plan|changed (?:my|our) mind)\b/i
 const YES=/^\W*(?:ok(?:ay|ey)?|k|yes|yep|yup|yeah|sure|deal|done|agreed?|perfect|great|cool|fine|good|sounds good|works for me|that works|lgtm|go for it|do it|love it|same|exactly|true|i['’]?m (?:in|ok|fine)|im (?:in|ok|fine)|happy with)\b(?!,? but\b)|^\s*(?:👍|👌|✅|🙌|💯|🎉|\+1)/iu
 const PAST=/\b(?:last (?:week|month|quarter|year|spring|summer|autumn|fall|winter|time)|previous(?:ly)?|earlier|originally|used to|back then|back in)\b/i
 const DISAGREES=/\b(?:disagree[sd]?|not (?:\w+ )?convinced|against (?:it|this|that)|(?:i['’]?d|would) (?:still )?(?:rather|prefer|keep)|still (?:thinks?|prefers?|wants?|worried)|(?:don['’]?t|doesn['’]?t|do not|does not) (?:like|agree|love|want)|(?:not|isn['’]?t|un) ?happy|worried|hates?|bad idea|won['’]?t work)\b/i
 const REVIEW=/\b(?:revisit|review|re-?evaluate|reconsider|look at (?:it|this|that) again|look (?:\w+ )?again|check (?:back|again))\b/i
-const TOPIC=/^(?:(?:should|do|shall|are|can) we\b|which\b|what should|what do we|who should|where should|how much|when should)|^(?!or\b|who|what|when|where|how|why|did|can|could|is|does)[^?]*\bor\b/i
-const PROPOSAL=/\bwe (?:\w+ )?(?:might|could|should)\s+(.+)|^(?:maybe|perhaps|probably)\s+(.+)|\b(?:what if|how about|what about|thinking (?:of|about)|considering|leaning (?:towards?|to)|propos(?:e|ed|ing)(?: that| to)?|suggest(?:ed|ing)?(?: that| to)?)\s+(.+)/i
+const TOPIC=/^(?:(?:should|do|shall|are|can) we\b|which\b|what (?:should|do we|are we|shall)|who should|where should|how much|when should)|^(?!or\b|they|he|she|you|i\b|who|what|when|where|how|why|did|can|could|is|does)[^?]*\bor\b/i
+const PROPOSAL=/\bwe (?:\w+ )?(?:might|could|should)\s+(.+)|^(?:maybe|perhaps|probably)\s+(?!\d)(.+)|^could (?:we )?(.+)|\bproposal (?:is|would be) (?:that |to )?(.+)|\b(?:what if|how about|what about|thinking (?:of|about)|considering|leaning (?:towards?|to)|propos(?:e|ed|ing)(?: that| to)?|suggest(?:ed|ing)?(?: that| to)?)\s+(.+)/i
 const OPTION=/^(?:maybe )?(.+?) (?:is|was|would be) (?:also |another |still )*an? (?:option|possibility)\b[\s,]*(?:but )?(.*)/i
 const SIGNED=/\b(?:decided|agreed|approved)(?: on)? (?:this|it|that)\b(?! \w+ (?:should|will))/i
-const CHOSEN=/\b(?:(?:decided?|agreed?|settled|signed off)(?: (?:that|to|on|for)\b)*|let['’]?s(?: go(?: with| for)?\b)?|(?:went|go|going|stick|sticking) (?:with|for)|chose(?: to\b)?|picked|opted for|approved|final decision(?: is)?|switch(?:ing|ed)? to|mov(?:ing|ed) to|we(?:['’]?ll| will|['’]?re going to| are going to)|(?=hired\b)):?\s+/i
-const BECAUSE=/\s*[,;–—-]?\s*\b(?:mainly |mostly |only |simply )?(?:because|bc|b\/c|bcs|cuz|coz|cos|since(?! (?:last|then|\d|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))|as(?= (?:we|it|they|the|nobody|he|she) )|so that|due to|the reason (?:is|was)(?: that)?)\b[:,]?\s+/i
+const CHOSEN=/\b(?:(?:decided?|agreed?|settled|signed off)(?: (?:that|to|on|for)\b)*|let['’]?s(?: go(?: with| for)?\b)?|(?:went|go|going|stick|sticking) (?:with|for)|choo?se(?: to\b)?|picked|opted for|approved|final decision(?: is)?|switch(?:ing|ed)? to|mov(?:ing|ed) to|we(?:['’]?ll| will|['’]?re going to| are going to)|(?<!we )we['’]?re(?= \w+ing\b)|(?=hired\b))[:,]?\s+/i
+const BECAUSE=/\s*[,;–—-]?\s*\b(?:mainly |mostly |only |simply )?(?:because|bc|b\/c|bcs|cuz|coz|cos|since(?! (?:last|then|christmas|xmas|easter|\d|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))|as(?= (?:we|it|they|nobody|he|she) )|so that|due to|the reason (?:is|was)(?: that)?)\b[:,]?\s+/i
 // "Ok hiring Anna, shes cheaper": people often leave out the word because.
-const IMPLIED=/\s*,\s*(?=(?:it['’]?s?|its|is|she['’]?s|he['’]?s|they['’]?re|that['’]?s|too)\s|[^,]*\b(?:is|are) (?:\w+er|better|less|more|too)\b)/i
-const INSTEAD=/\s*,?\s*\b(?:instead of|rather than|over(?! (?:\d|the next|time|to|two|three|next|email|phone|half)\b)|and not)\s+/i
+const IMPLIED=/\s*,\s*(?=(?:it['’]?s?|its|is|she['’]?s|he['’]?s|they['’]?re|that['’]?s|too)\s|[^,]*\b(?:is|are) (?:\w+er|better|less|more|too|not)\b)/i
+const INSTEAD=/\s*,?\s*\b(?:instead of|rather than|over(?! (?:[\d$€£]|the next|time|to|two|three|next|email|phone|half\b))|and not)\s+/i
 const NOT=/\s*,?\s+not\s+(?=\S)/i
 const NEGATIVE=/\b(?:too|expensive|costs?|costly|slow|can['’]?t|cannot|won['’]?t|risky?|loses?|lost|nobody|only|hard|never)\b/i
-const LABELS={decision:'choice',decided:'choice',agreed:'choice',outcome:'choice',reason:'reason',why:'reason',because:'reason',question:'question',topic:'question',options:'path',option:'path',alternatives:'path',alternative:'path',considered:'path',who:'who','decided by':'who',when:'when',date:'when',revisit:'again',review:'again','look again':'again',open:'open','still open':'open',todo:'open',disagreement:'disagree',objection:'disagree',replaces:'before',previously:'before',source:'source'}
-const NOT_NAMES=/^(?:update|note|notes|ps|fyi|re|subject|hi|hello|budget|price|cost)$/i
+const LABELS={decision:'choice',proposal:'proposal',suggestion:'proposal',idea:'proposal',decided:'choice',agreed:'choice',outcome:'choice',reason:'reason',why:'reason',because:'reason',question:'question',topic:'question',options:'path',option:'path',alternatives:'path',alternative:'path',considered:'path',who:'who','decided by':'who',when:'when',date:'when',revisit:'again',review:'again','look again':'again',open:'open','still open':'open',todo:'open',disagreement:'disagree',objection:'disagree',replaces:'before',previously:'before',source:'source'}
+const NOT_NAMES=/^(?:update|note|notes|ps|fyi|re|subject|hi|hello|budget|price|cost|plan|goal|agenda|action|next|today|tomorrow|status|summary|problem|background)$/i
 
 // Puts a speaker and a date on every line of a WhatsApp, Slack, Teams or email copy.
 // Email quotes the older message below the newer one, so quoted lines are moved up.
 function linesOf(message){
-  const stamp=new RegExp('^\\[?((?:'+DATE+'|\\d{1,2}[./-]\\d{1,2}(?:[./-]\\d{2,4})?)?),?\\s*'+TIME+'\\]?\\s*[-–]?\\s*','i')
-  const header=new RegExp('^('+NAME+')(?:\\s+APP)?[\\s,]*[\\[(]?(?:(?:today|yesterday|\\p{L}+day)(?: at)?,? )?('+DATE+'|\\d{1,2}[./-]\\d{1,2}(?:[./-]\\d{2,4})?)?,?\\s*'+TIME+'[\\])]?$','iu')
+  const stamp=new RegExp('^\\[?((?:'+DATE+'|\\d{1,2}[./-]\\d{1,2}(?:[./-]\\d{2,4})?)?),?\\s*(?:at )?'+TIME+'\\]?\\s*[-–]?\\s*','i')
+  const header=new RegExp('^('+NAME+')(?:\\s+APP)?[\\s,]*[\\[(]?(?:(?:today|yesterday|\\p{L}+day)(?: at)?,? )?('+DATE+'|\\d{1,2}[./-]\\d{1,2}(?:[./-]\\d{2,4})?)?,?\\s*(?:at )?'+TIME+'[\\])]?$','iu')
   const prefix=new RegExp('^('+NAME+'):(?:\\s+|$)','u')
   const isName=text=>text&&!LABELS[text.toLowerCase()]&&!NOT_NAMES.test(text)
   const rows=message.replace(/^(>*\s*On .+)\n(?=.*wrote:$)/gm,'$1 ').split('\n')
@@ -452,7 +458,12 @@ function linesOf(message){
     const stamped=text.match(stamp)
     if(stamped){
       text=text.slice(stamped[0].length);when=stamped[1]||''
-      if(!text)continue
+      if(!text){
+        // Teams on the web puts the name on its own line, above the time.
+        const above=out.at(-1)
+        if(above?.text===rows[index-1]?.trim()&&new RegExp('^'+NAME+'$','u').test(above?.text||''))who=out.pop().text
+        continue
+      }
       const next=text.match(prefix)
       // Teams puts the name alone behind the time, and the words on the next line.
       if(!next&&new RegExp('^'+NAME+'$','u').test(text)&&rows[index+1]?.trim()&&!stamp.test(rows[index+1].trim())){who=text;continue}
@@ -476,15 +487,15 @@ function sentencesOf(message){
     if(key){out.push({...row,text:label[2],key,raw:row.text});continue}
     if(greeting.test(row.text))polite=true
     const last=index===lines.length-1||lines[index+1].depth!==row.depth
-    for(let part of row.text.replace(greeting,'').split(/(?<=[.!?])\s+|\s*,\s*(?:or )?(?=(?:maybe|perhaps)\b)|\s*[,;]\s*(?=(?:and |but )?(?:(?:we|let)['’\w]* (?:should |will )?)?(?:revisit|review|look at (?:it|this|that) again)\b)/i)){
+    for(let part of row.text.replace(greeting,'').split(/(?<=[.!?])\s+|(?<=\b(?:maybe|perhaps)\b.*)\s*,\s*(?:or )?(?=(?:maybe|perhaps)\b)|\s*[,;]\s*(?=(?:and |but )?(?:(?:we|let)['’\w]* (?:should |will )?)?(?:revisit|review|look at (?:it|this|that) again)\b)/i)){
       const bye=goodbye.test(part)
       part=part.replace(goodbye,'').trim()
       if(bye)polite=true
-      if(last&&polite&&/^\p{Lu}\p{L}+(?: \p{Lu}\p{L}+)?$/u.test(part)){
-        for(const said of out)if(said.depth===row.depth&&!said.who)said.signed=part
+      if(last&&polite&&/^\p{Lu}\p{L}+(?: \p{Lu}\p{L}+)?(?: x+)?$/u.test(part)){
+        for(const said of out)if(said.depth===row.depth&&!said.who)said.signed=part.replace(/ x+$/,'')
         continue
       }
-      if(part)out.push({...row,text:part})
+      if(part)out.push({...row,row:index,text:part})
     }
     if(last)polite=false
   }
@@ -496,15 +507,15 @@ function splitChoice(text){
   let rest=text
   rest=rest.replace(/[,.] *\b(?:what do you (?:all )?think|right|ok|okay|no|agreed)\??$/i,'')
   ;[rest,parts.reason]=around(rest,BECAUSE)
-  ;[rest,parts.but]=around(rest,/\s*,?\s+but\s+/i)
+  ;[rest,parts.but]=around(rest,/\s*,?\s+but\s+(?!only\b)/i)
   if(!parts.but)[parts.reason,parts.but]=around(parts.reason,/\s*,?\s+but\s+(?=(?:\p{Lu}|not everyone|some))/u)
-  const named=rest.replace(LEAD,'').match(/^(.+?) it is\b(.*)$/i)
+  const named=rest.replace(LEAD,'').match(/^(.+?) it is(?= then|[\s.!]*$|,)(.*)$/i)
   const chosen=!named&&rest.match(CHOSEN)
-  rest=named?named[1]+named[2]:chosen?rest.slice(chosen.index+chosen[0].length):rest.replace(LEAD,'')
+  rest=named?named[1].split(', ').at(-1)+named[2]:chosen?rest.slice(chosen.index+chosen[0].length):rest.replace(LEAD,'')
   if(!parts.reason)[rest,parts.reason]=around(rest,IMPLIED)
   const dated=rest.match(new RegExp('^(?:on )?('+DATE+'(?=\\s*(?:to|that|on|:|,)\\s)|\\p{L}+day(?= (?:to|that) ))\\s*(?:to|that|on|:|,)\\s+','iu'))
   if(dated){parts.date=dated[1];rest=rest.slice(dated[0].length)}
-  rest=rest.replace(/^(?:that |to |on )?(?:we(?:['’]?ll| will| are going to|['’]?re going to| should)? )?(?:(?:go|going) (?:with|for) |just )?/i,'').replace(/ then$/i,'')
+  rest=rest.replace(/^(?:that |to |on )?(?:we(?:['’]?ll| will| are going to|['’]?re going to| should)? )?(?:(?:go|going) (?:with|for) |just )?/i,'').replace(/ then[.!]*$/i,'').replace(/,?\s+(?:even|although|though)\b.*$/i,'').replace(/ then(?=,)/i,'').replace(/,\s*i(?:['’]?ll?|['’]?m)?\s.*$/i,'').replace(/^i(?:['’]?d)? (?:really |also |still |would )?(?:like|love|prefer|want|vote for)\s+/i,'')
   ;[parts.choice,parts.over]=around(rest,INSTEAD)
   if(!parts.over&&/\b(?:go|going|went) with\b/i.test(text))[parts.choice,parts.over]=around(rest,NOT)
   for(const key of Object.keys(parts))parts[key]=capital(bare(parts[key]).replace(/^[,:;]\s*/,''))
@@ -539,37 +550,53 @@ function leftOut(message,facts,used=[]){
 }
 
 // What a line is, before asking whether it is the decision.
-function kindOf(text){
+function kindOf(said){
+  const text=said.replace(TAG,'')
   const core=text.split(BECAUSE)[0], head=core.split(/ but /i)[0], asks=/\?["”)]*$/.test(text)
   const strong=FIRM.test(head)||GO.test(head)
   if(SIGNED.test(core))return 'signature'
   if(REVIEW.test(core)&&!strong)return 'review'
   if((asks||/ or /i.test(core))&&TOPIC.test(core.replace(LEAD,''))&&(asks||/^(?:should|do|shall|are) we\b/i.test(core.replace(LEAD,''))))return 'topic'
+  if(/^(?:\w+ )?so\b.+ or /i.test(core)&&!strong)return 'topic'
   if(UNDECIDED.test(core))return 'undecided'
+  if(/\bpropos(?:e|ed|ing|al)\b/i.test(head)&&PROPOSAL.test(head))return 'proposal'
   if(DISAGREES.test(core)&&!/\b(?:no one|nobody)\b/i.test(core)&&!strong)return 'disagree'
   if(OPTION.test(core))return 'option'
+  // What an accountant or a brother thinks is not a proposal from the user.
+  if(/\b(?:thinks|says?|said|wants|wanted)\b/i.test(head)&&!strong)return 'unsure'
   if(PROPOSAL.test(head))return 'proposal'
+  if(OPINION.test(head)&&!strong)return 'opinion'
   if(asks)return 'question'
   if(/\bno longer\b|\bused to\b|^this replaces\b/i.test(core)||(PAST.test(core)&&(strong||WILL.test(core))))return 'past'
   return HEDGE.test(head)?'unsure':''
 }
-const POINTS=[[5,FIRM],[4,GO],[3,LETS],[2,WILL],[2,INSTEAD],[1,LEAD],[1,/ then[.!]?$/i],[1,BECAUSE],[1,IMPLIED]]
+const POINTS=[[5,FIRM],[3,CHANGE],[2,TAG],[4,GO],[3,LETS],[2,WILL],[2,INSTEAD],[1,LEAD],[1,/ then$/i],[1,BECAUSE],[1,IMPLIED]]
 // What a proposal proposes, without the maybe.
 const idea=s=>splitChoice(s.text.match(PROPOSAL).slice(1).find(Boolean).replace(/\?+$/,''))
 // How much a line sounds like the decision. The lines around it count too.
 function points(s,index,lines,topic){
   if(s.kind)return 0
-  const act=s.text.split(BECAUSE)[0], plain=act.replace(LEAD,'')
+  const act=s.text.split(BECAUSE)[0].split(/\bif\b/i)[0].replace(/[.!]+$/,''), plain=act.replace(LEAD,'')
+  const yes=answers(s,index,lines).length>0, onTopic=topic&&shares(topic.text,plain)
+  // A line needs a word of deciding, or a short answer that fits the question or gets a yes.
+  if(!POINTS.some(([value,sign])=>value>1&&sign.test(act))&&!(plain!==act&&(DOING.test(plain)||yes||onTopic))&&!(onTopic&&yes&&words(plain).size<=3))return 0
   let sum=POINTS.reduce((total,[value,sign])=>total+(sign.test(sign===BECAUSE||sign===IMPLIED?s.text:act)?value:0),0)
   if(plain!==act&&DOING.test(plain))sum+=2
-  if(!sum||ERRAND.test(plain)||!splitChoice(s.text).choice)return 0
-  if(topic&&shares(topic.text,plain))sum+=2
-  if(answers(s,index,lines).length)sum+=2
-  if(earlierYes(s,index,lines).length)sum+=2
-  return sum
+  if(ERRAND.test(plain)||!splitChoice(s.text).choice||(pointsBack(s)&&!meant(s,index,lines)))return 0
+  if(onTopic)sum+=2
+  // "Full time or part time?" "Part time."
+  const before=lines[index-1]
+  if(onTopic&&before===topic&&before.who!==s.who&&words(plain).size<=3)sum+=1
+  if(yes)sum+=2
+  if(earlierYes(s,index,lines).length||pointsBack(s))sum+=2
+  // One soft word such as "ok" is not enough to call a line the decision.
+  return sum>1?sum:0
 }
+const pointsBack=s=>POINTS_BACK.test(splitChoice(s.text).choice)
+// The proposal that "let's do that" answers: the nearest one before it from somebody else.
+const meant=(s,index,lines)=>lines.slice(Math.max(0,index-8),index).findLast(p=>p.kind==='proposal'&&(!s.who||p.who!==s.who))
 // Lines right after this one in which somebody else says yes.
-const answers=(s,index,lines)=>s.who?lines.slice(index+1,index+4).filter(next=>next.who&&next.who!==s.who&&YES.test(next.text)&&!/\?$/.test(next.text)):[]
+const answers=(s,index,lines)=>!s.who?lines.slice(index+1,index+2).filter(next=>!next.who&&next.row!==s.row&&YES.test(next.text)):lines.slice(index+1,index+4).filter(next=>next.who&&next.who!==s.who&&YES.test(next.text)&&next.kind!=='opinion'&&!/\?$/.test(next.text))
 // "What about moving it to 8?" "Yes." "Moving it to 8 then." The yes came before the decision was said.
 const earlierYes=(s,index,lines)=>lines.slice(0,index).flatMap((p,i)=>p.kind==='proposal'&&alike(idea(p).choice,s.text)?answers(p,i,lines):[])
 const together=names=>names.join(', ').replace(/, ([^,]+)$/,' and $1')
@@ -594,54 +621,66 @@ function readMessage(message,picked){
   for(const s of all.filter(s=>s.key)){
     if(s.key==='path')s.text.split(/\s*(?:[,;/]| or )\s*/).forEach(name=>addPath(name))
     else if(s.key==='choice'){const p=splitChoice(s.text);set('choice',p.choice);set('reason',p.reason);if(p.over)addPath(p.over);facts.status??=say(HEDGE.test(s.text)||UNDECIDED.test(s.text)?'proposed':'agreed','reading')}
+    else if(s.key==='proposal'){const p=splitChoice(s.text);set('choice',p.choice);set('reason',p.reason);if(p.over)addPath(p.over);facts.status??=say('proposed','reading');if(s.who||s.signed)set('who',s.who||s.signed)}
     else set(s.key,s.text)
   }
   const lines=all.filter(s=>!s.key&&/[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(s.text)).map(s=>({...s,kind:kindOf(s.text)}))
+  // What somebody adds right after an objection belongs to the objection.
+  lines.forEach((s,i)=>{if(i&&!s.kind&&s.who&&lines[i-1].kind==='disagree'&&lines[i-1].who===s.who&&lines[i-1].row===s.row&&!YES.test(s.text)&&!FIRM.test(s.text)&&!GO.test(s.text)&&!LETS.test(s.text))s.kind='disagree'})
   const of=name=>lines.filter(s=>s.kind===name)
 
   // The question is the first real one with alternatives, or else the first real one.
   const asked=of('topic').find(s=>/\bor\b/i.test(s.text))||of('topic')[0]
   const ranked=lines.map((s,index)=>({s,index,points:points(s,index,lines,asked)})).filter(c=>c.points).sort((a,b)=>b.points-a.points||b.index-a.index)
-  const rival=ranked.find(c=>!alike(splitChoice(c.s.text).choice,splitChoice(ranked[0].s.text).choice))
-  const ahead=ranked[0]&&(rival?ranked[0].points>=5&&ranked[0].points-rival.points>=2:ranked[0].points>=4)
-  const proposals=of('proposal')
+  const rival=ranked.slice(1).find(c=>!alike(splitChoice(c.s.text).choice,splitChoice(ranked[0].s.text).choice))
+  // "Scrap Friday, we do Saturday instead" wins over everything said before it.
+  const turn=ranked.find(c=>CHANGE.test(c.s.text)&&c.points>=4&&ranked.every(other=>other.index<=c.index))
+  if(turn)ranked.unshift(...ranked.splice(ranked.indexOf(turn),1))
+  const ahead=turn||ranked[0]&&(rival?ranked[0].points>=5&&ranked[0].points-rival.points>=2:ranked[0].points>=4)
+  const proposals=of('proposal').filter(s=>!POINTS_BACK.test(idea(s).choice))
   const pressed=picked&&lines.find(s=>quote(s)===picked)
   const alone=!ahead&&lines.length===1&&['','unsure'].includes(lines[0].kind)&&words(lines[0].text).size&&lines[0].text.length<=160
   const settled=pressed||(ahead?ranked[0].s:alone?lines[0]:!ranked.length&&of('past').find(s=>FIRM.test(s.text)))
-  const offer=!settled&&!ranked.length&&proposals.length===1?proposals[0]:null
+  // A proposal that got a yes may be more than a proposal, so then the user picks the line.
+  const last=proposals.at(-1), oneIdea=last&&proposals.every(s=>s===last||alike(idea(s).choice,idea(last).choice))
+  const offer=!settled&&!ranked.length&&oneIdea&&!answers(last,lines.indexOf(last),lines).length?last:null
   const decision=facts.choice?null:settled||offer
-  const at=lines.indexOf(decision)
+  const at=lines.indexOf(decision), source=decision&&pointsBack(decision)?meant(decision,at,lines):null
 
   if(decision){
-    const p=decision.kind==='proposal'?idea(decision):splitChoice(decision.text)
-    set('choice',p.choice);set('reason',p.reason);if(p.over)addPath(p.over)
-    const said=[...answers(decision,at,lines),...earlierYes(decision,at,lines)], report=FIRM.test(decision.text)
+    const p=source?idea(source):decision.kind==='proposal'?idea(decision):splitChoice(decision.text)
+    if(!pointsBack(decision)||source)set('choice',p.choice)
+    set('reason',p.reason);if(p.over)addPath(p.over)
+    const said=pressed?[]:[...answers(decision,at,lines),...earlierYes(decision,at,lines),...(source?[source]:[])], report=FIRM.test(decision.text)
     const speaker=decision.who||decision.signed
     if(decision.kind==='proposal'){
-      if(!said.length)facts.status=say('proposed','reading')
-      chips.status=new Set([said.length?said[0].who+' said yes. Is that agreed?':'The words say “'+decision.text.match(HEDGE)[0]+'”, so it stays a proposal until you say otherwise.'])
-    }else if(!alone&&!of('undecided').some(s=>/\b(?:decided?|agreed?)\b(?! (?:whether|if|on|about|who|what|how|which|when|where)\b)/i.test(s.text))&&(report||said.length||/^(?:fine by me|deal|agreed)\b/i.test(decision.text)||(speakers.length<2&&!/\blet['’]?s\b/i.test(decision.text)&&(GO.test(decision.text)||!WILL.test(decision.text)))))facts.status=say('agreed','reading')
+      const yes=answers(decision,at,lines)[0]
+      if(!yes)facts.status=say('proposed','reading')
+      chips.status=new Set([yes?yes.who+' said yes. Is that agreed?':'The words say “'+(decision.text.match(HEDGE)||decision.text.match(PROPOSAL))[0].split(' ').slice(0,3).join(' ')+'”, so it stays a proposal until you say otherwise.'])
+    }else if(!pressed&&!alone&&!of('undecided').some(s=>/\b(?:decided?|agreed?)\b(?! (?:whether|if|on|about|who|what|how|which|when|where)\b)/i.test(s.text))&&(report||said.length||/^(?:fine by me|deal|agreed|yes)\b/i.test(decision.text)||(speakers.length<2&&!/\blet['’]?s\b/i.test(decision.text)&&(GO.test(decision.text)||!WILL.test(decision.text)))))facts.status=say('agreed','reading')
     else chips.status=new Set(['Did everyone agree to “'+short(p.choice)+'”?'])
     // "We agreed" does not say who. A name counts when it stands with the decision itself.
-    if(speaker&&!report)set('who',together([...new Set([speaker,...said.map(s=>s.who)])]),'reading')
+    if(speaker&&(pressed||!report))set('who',together([...new Set([speaker,...said.map(s=>s.who)].filter(Boolean))]),'reading')
     if(p.date||decision.when)set('when',p.date||decision.when)
     for(const s of [decision,...of('signature')])readSignature(s,set)
     if(p.but)DISAGREES.test(p.but)?set('disagree',p.but):suggest('open',p.but)
     used.push(quote(decision),...said.filter(s=>words(s.text.replace(YES,'')).size<1).map(quote))
-    const next=lines[at+1]
-    if(next&&!next.kind&&next.who===decision.who)suggest('reason',next.text)
   }
   if(asked&&(!decision||lines.indexOf(asked)<at)){
     set('question',asked.text.replace(LEAD,''))
     const options=asked.text.replace(LEAD,'').replace(TOPIC,start=>/^(?:should|do|shall|are|can) we$/i.test(start)?'':start).replace(/\?.*$/,'').split(/,? or /)
-    if(options.length>1&&!/^not\b/i.test(options[1]))options.forEach(name=>addPath(name))
+    options[0]=options[0].split(/[,:] /).at(-1)
+    // The option that sounds like the choice is the road taken, however it was put.
+    const common=name=>[...words(name)].filter(w=>words(facts.choice?.text||'').has(w)).length
+    const most=Math.max(...options.map(common))
+    if(options.length>1&&!/^not\b/i.test(options[1]))options.filter(name=>!most||common(name)<most).forEach(name=>addPath(name))
   }
   for(const s of of('past'))if(s!==decision&&!facts.before){
     const p=splitChoice(s.text)
     const gone=s.text.match(/(?:\bno longer\b|\bused to\b|^this replaces\b)\s+(.+)/i)
     set('before',gone?gone[1].split(BECAUSE)[0]:p.choice);set('beforeWhy',p.reason)
   }
-  for(const s of proposals)if(s!==decision&&(!decision||lines.indexOf(s)<at))addPath(idea(s).choice)
+  for(const s of proposals)if(s!==decision&&(!decision||lines.indexOf(s)<at))if(s!==source)addPath(idea(s).choice)
   for(const s of of('option')){const [,name,why]=s.text.match(OPTION);addPath(name,why)}
   for(const s of lines){
     const tried=s.text.match(/\b(?:considered|looked at|thought about|talked about)\s+(.+)/i)
@@ -661,7 +700,7 @@ function readMessage(message,picked){
     used.push(quote(s))
   }
   // Somebody who objected and later said yes no longer disagrees.
-  const cameRound=s=>s.who&&lines.slice(lines.indexOf(s)+1).some(later=>later.who===s.who&&later.kind!=='disagree'&&(later===decision||YES.test(later.text)))
+  const cameRound=s=>s.who&&decision?.kind!=='proposal'&&lines.slice(lines.indexOf(s)+1).some(later=>later.who===s.who&&later.kind!=='disagree'&&(later===decision||YES.test(later.text)))
   for(const s of of('disagree').filter(cameRound)){const wanted=s.text.match(/\b(?:think|thinks) (?:the )?(.+?) (?:is|would be) (?!not\b|too\b|bad\b)/i);if(decision&&wanted)addPath(wanted[1])}
   const objections=of('disagree').filter(s=>!cameRound(s)).map(quote).join('\n')
   if(objections&&!facts.disagree)facts.disagree=say(objections,'quoted')
@@ -669,13 +708,28 @@ function readMessage(message,picked){
   const open=lines.filter(s=>(s.kind==='undecided'&&(!s.who||late(s)))||(s!==asked&&s.kind==='topic'&&late(s))||(decision&&late(s)&&(s.kind==='question'||s.kind==='topic'))).map(quote).join('\n')
   if(open&&!facts.open)facts.open=say(open,'quoted')
 
-  for(const s of lines)if(s!==decision){const [,why]=around(s.text,BECAUSE);suggest('reason',why||(/^because /i.test(s.text)?s.text.slice(8):''))}
+  if(decision||facts.choice)for(const why of reasonLines(lines,at,texts(facts)))suggest('reason',why)
+  // Something settled earlier in the same thread may be what this decision replaces.
+  const earlier=ranked.filter(c=>c.index<at&&c.points>=5&&!alike(splitChoice(c.s.text).choice,facts.choice?.text||'')).sort((a,b)=>b.index-a.index)[0]
+  if(earlier)suggest('before',splitChoice(earlier.s.text.replace(TAG,'')).choice)
   // The likeliest lines, best first, so a poor reading costs one press.
   const others=[...ranked.map(c=>c.s),...proposals].filter(s=>s!==decision).map(quote)
   if(others.length)chips.choice=new Set(others)
   if(speakers.length)suggest('who',together(speakers))
   for(const date of message.match(new RegExp('\\b'+DATE+'\\b','gi'))||[])suggest('when',date)
   return {facts,used,chips:Object.fromEntries(Object.entries(chips).map(([key,set])=>[key,[...set].slice(0,3)]))}
+}
+// Lines that may hold the reason, likeliest first. They are only offered, never filed.
+const GROUNDS=/\b(?:too|cheaper|better|easier|faster|safer|more|less|than|never|always|every|only|late|nobody|no one|not|can['’]?t|cannot|won['’]?t|don['’]?t|doesn['’]?t|costs?|afford|at least|breaks?|brakes?|lose|loses|lost|\d+ ?%)\b/i
+function reasonLines(lines,at,f){
+  const score=(s,index)=>{
+    if(index===at||['topic','question','signature','review','proposal','option','undecided'].includes(s.kind)||words(s.text).size<3||ERRAND.test(s.text.replace(LEAD,''))||/\b(?:will|can|could|did) (?:u|you)\b/i.test(s.text))return 0
+    const near=at<0||Math.abs(index-at)<=8, follows=index===at+1&&s.who===lines[at]?.who
+    return (BECAUSE.test(' '+s.text)?4:0)+(GROUNDS.test(s.text)?2:0)+(/^(?:its|it['’]s|that way|this way)\b/i.test(s.text)?2:0)
+      +(shares(s.text,[f.choice,...paths(f).map(p=>p.name)].join(' '))?1:0)+(near?1:0)+(follows?2:0)-(s.kind==='disagree'?2:0)
+  }
+  return lines.map((s,index)=>({s,index,score:score(s,index)})).filter(c=>c.score>0).sort((a,b)=>b.score-a.score||b.index-a.index)
+    .map(({s})=>around(s.text,BECAUSE)[1]||s.text.replace(LEAD,'').replace(/^(?:because|but)\s+/i,''))
 }
 // Who and when, but only where the words tie a name or a date to the decision itself.
 function readSignature(s,set){
@@ -719,10 +773,10 @@ function mark(step,className,{lead,text,ghost,detail}){
 }
 const statusWords={agreed:'Agreed',proposed:'Proposed, not agreed yet','':'Agreed, or still a proposal?'}
 // The blanks worth showing: the one being asked about, then the most useful. Two at most.
-const BLANKS=['choice','reason','who','question','path1','again']
+const BLANKS=['choice','reason','before','who','question','path1','again']
 function blanksNow(f){
   const asked=started&&({when:'who',path2:'path1',path3:'path1'}[key]||key)
-  const empty=name=>name==='who'?!f.who&&!f.when:!f[name]&&(name!=='reason'||f.choice)
+  const empty=name=>name==='before'?!f.before&&f.choice&&chips.before:name==='who'?!f.who&&!f.when:!f[name]&&(name!=='reason'||f.choice)
   return [...new Set([asked,...BLANKS])].filter(name=>BLANKS.includes(name)&&empty(name)).slice(0,2)
 }
 function drawWords(){
@@ -730,7 +784,7 @@ function drawWords(){
   // A fact nobody asks about right now leaves its space empty.
   const spot=(name,className,parts)=>list.push(parts.text||blanks.includes(name)?mark(name,className,parts):el('div','mark gap '+className))
   spot('question','question serif',{text:f.question,ghost:'What were you deciding?'})
-  if(f.before)list.push(mark('before','before',{lead:'Earlier decision'+(f.beforeWhen?', '+f.beforeWhen:''),text:f.before,detail:f.beforeWhy}))
+  if(f.before||blanks.includes('before'))list.push(mark('before','before',{ghost:f.before?'':'Did this replace “'+short(chips.before[0])+'”?',lead:f.before&&'Earlier decision'+(f.beforeWhen?', '+f.beforeWhen:''),text:f.before,detail:f.beforeWhy}))
   const party=f.who||f.when
   const lead=f.choice?f.status==='agreed'?'Decided by':'Raised by':'Still to decide'
   const signpost={lead:party?lead:'',text:f.who||(f.when?'Who? Not said':''),ghost:'Who, and when?',detail:[f.when,(f.source||'').replace(/^Fictional example: /,'').replace(', '+f.when,'')].filter(Boolean).join(', ')}
@@ -751,7 +805,7 @@ function drawWords(){
   const canvas=$('canvas')
   const before=new Map([...canvas.querySelectorAll('.mark')].map(node=>[node.dataset.step,node.textContent]))
   canvas.replaceChildren(...list)
-  canvas.classList.toggle('has-before',Boolean(f.before))
+  canvas.classList.toggle('has-before',Boolean(canvas.querySelector('.before')))
   canvas.classList.toggle('proposed',f.status!=='agreed')
   if(started)for(const node of canvas.querySelectorAll('.mark:not(.ghost)'))if(before.get(node.dataset.step)!==node.textContent)node.classList.add('new')
   drawLand()
@@ -1046,12 +1100,12 @@ function pick(row){
   const mine=Object.entries(facts).filter(([name,fact])=>name!=='choice'&&name!=='status'&&old[name]?.text!==fact.text)
   const found=readMessage(text,row)
   facts={...found.facts,...Object.fromEntries(mine)}
-  if(!has('choice'))facts.choice=say(capital(bare(row)),'quoted')
   chips=found.chips;heard={text,picked:row}
   const others=text===row?left.filter(other=>other!==row):leftOut(text,facts,[...found.used,row])
   left=[];leave(others)
-  tell('Got it. The rest of the picture now follows that line.')
-  show('edit');go('status')
+  const clear=has('choice')
+  tell(clear?'Got it. The rest of the picture now follows that line.':'That line points at something said before it. What did you choose?')
+  show('edit');go(clear?'status':'choice');seeQuestion()
 }
 function keepNotes(){
   remember()
@@ -1087,7 +1141,7 @@ function drawQuestion(){
   const ask=typeof step.ask==='function'?step.ask(f):step.ask
   const picks=key==='status'
   $('question').textContent=ask
-  $('hint').textContent=picks?statusHint():key==='choice'&&choiceLines().length?has('choice')?'Not right? Press the line that says it.':'Press the line that says it, or write your own.':step.hint||''
+  $('hint').textContent=picks?statusHint():key==='choice'&&choiceLines().length?has('choice')?'Not right? Press the line that says it.':'Press the line that says it, or write your own.':key==='reason'&&!has(key)&&chips.reason?'Press the line that gives the reason, or write your own.':step.hint||''
   $('answer').hidden=picks;$('choices').hidden=!picks
   $('answer').value=f[key]||''
   $('agreed').setAttribute('aria-pressed',String(f.status==='agreed'));$('proposed').setAttribute('aria-pressed',String(f.status==='proposed'))
@@ -1115,7 +1169,7 @@ function drawChips(){
   const list=has(key)||key==='status'||key==='choice'?[]:[...(chips[key]||[]),...(key==='when'?[today]:[])]
   $('chips').replaceChildren(...list.map(text=>{
     const button=el('button','',text===today&&key==='when'?'Today, '+today:short(text,120))
-    button.onclick=()=>{remember();facts[key]=say(text);left=left.filter(row=>bare(row)!==bare(text));forward()}
+    button.onclick=()=>{remember();facts[key]=say(text);left=left.filter(row=>!row.toLowerCase().includes(text.toLowerCase()));forward()}
     return button
   }))
 }
@@ -1151,7 +1205,9 @@ function sortChoice(){
 }
 function openFrom(step){
   if(!own())loadExample()
-  tell('');show('edit');go(step)
+  tell('');show('edit');go(step);seeQuestion()
+}
+function seeQuestion(){
   $('edit').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
 }
 function loadExample(){
@@ -1177,7 +1233,7 @@ function drawMessage(){
   else if(has('choice')&&blank('status'))key='status'
   else key=stepsNow().find(step=>!has(step.key))?.key||'question'
   const extra=left.length?' Below the picture: '+left.length+(left.length>1?' lines':' line')+' we left out.':''
-  tell((!added.length?'We found no decision in those words. Tell us in your own.':!has('choice')&&chips.choice?(chips.choice.length>1?'Which of these lines is':'Is this line')+' the decision? One press is enough.':kept?'Added what was blank. Your own answers did not change.':'Here is what your message says. Correct anything in the picture.')+extra)
+  tell((!has('choice')&&chips.choice?(chips.choice.length>1?'Is it one of these?':'Is it this one?')+' One press is enough.':!added.length?'We found no decision in those words. Tell us in your own.':kept?'Added what was blank. Your own answers did not change.':'Here is what your message says. Correct anything in the picture.')+extra)
   show('edit');focusAnswer()
 }
 function decideAgain(){

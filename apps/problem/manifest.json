@@ -45,7 +45,7 @@
     "check": "The answer uses the competing problem and what would prove you wrong, and adds no new facts.",
     "challenge": "Has anyone paid, or lost money, because of this problem?"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

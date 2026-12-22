@@ -3,29 +3,29 @@
   "id": "voice",
   "title": "Brand voice",
   "category": "Brand",
-  "summary": "How can I make AI writing sound like us? Gather the words you keep and the ones you ban.",
+  "summary": "How can I make AI writing sound like us? Show it real lines of yours and the phrases you ban.",
   "minutes": 3,
   "file": "voice.md",
   "keywords": "tone writing copy style guide voice examples red lines",
   "fields": [
     [
-      "Our words",
-      "Which words do you always use?",
-      "Practise, together, guide, dock"
-    ],
-    [
-      "Feeling",
-      "How should it feel to read you?",
-      "Calm and direct, like a guide at the dock."
-    ],
-    [
-      "We say",
-      "Write one sentence you would publish.",
+      "On our website",
+      "Paste a line from your website that sounds like you.",
       "New to kayaking? We practise together before we set off."
     ],
     [
+      "In an email",
+      "Paste a few lines from an email you really sent.",
+      "The wind picks up after lunch, so we moved you to nine. Wear wool, not cotton."
+    ],
+    [
+      "In a message",
+      "Paste a short message you wrote to a customer.",
+      "Running late? No stress. We wait ten minutes at the dock."
+    ],
+    [
       "We never say",
-      "Now the same thing the way you would never say it.",
+      "What would you never say?",
       "Conquer the wild fjords in an epic adventure."
     ],
     [
@@ -42,10 +42,10 @@
   "guidance": {
     "opening": "Give your AI real examples of how you sound and what to avoid.",
     "proof": "Write a short booking email that sounds like the file. Then list any banned phrase you had to avoid.",
-    "check": "It sounds like the sentence under We say, and no banned phrase appears.",
+    "check": "It sounds like the three lines of yours, and no banned phrase appears.",
     "challenge": "Would a regular customer recognise you in this without seeing your name?"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
