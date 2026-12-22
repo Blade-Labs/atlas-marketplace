@@ -45,7 +45,7 @@ const written = {
   },
   design: {
     headline: 'Everything your AI designs looks like everyone else’s.',
-    line: 'Choose your colours, type and layout once. Your AI works from them every time.',
+    line: 'Choose your colours, type and layout once. Attach the file, and your AI has them to work from.',
     result: 'A page that looks like you',
     ask: 'Design a price card in our style.',
     close: 'Give your AI your taste.',
@@ -63,11 +63,11 @@ const written = {
     side: 'right',
     related: ['customer', 'problem'],
     search:
-      'call calls talk talked said say says quotes conversation recording notes summary listen',
+      'call calls talk talked said say says quotes conversation recording note notes meeting meetings summary listen',
   },
   jobs: {
-    headline: 'Nobody wakes up wanting your product.',
-    line: 'Find what they are trying to get done, what draws them to you and what holds them back.',
+    headline: 'What are your customers trying to get done?',
+    line: 'Write down what draws them to you and what holds them back.',
     result: 'What they are really trying to do',
     ask: 'What might stop this customer from switching?',
     close: 'See it from their side.',
@@ -88,8 +88,8 @@ const written = {
       'sell selling sells cost costs charge package deal pitch proposal landing guarantee discount quote',
   },
   problem: {
-    headline: 'Nice to have doesn’t sell.',
-    line: 'Find what hurts enough to pay for today, and what waiting costs.',
+    headline: 'Would anyone pay to fix this today?',
+    line: 'Write down what hurts, what they do about it now and what waiting costs.',
     result: 'The problem worth solving first',
     ask: 'Argue against this. What is the strongest case?',
     close: 'Find out what hurts.',
@@ -139,7 +139,7 @@ function fromManifest(app) {
 export const pitch = (app) =>
   Object.hasOwn(written, app.id) ? written[app.id] : fromManifest(app)
 
-// What the front page and My Atlas need to know about an app, beside its manifest.
+// What the front page and My files need to know about an app, beside its manifest.
 export const pointers = (apps) =>
   Object.fromEntries(
     apps.map((app) => {

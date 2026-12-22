@@ -75,7 +75,7 @@ function siteHeader(root, front) {
           >${glyph('save')}Saved apps</a
         >
         <a class="btn primary" id="folder" href="${front}#folder"
-          >${glyph('folder')}My Atlas</a
+          >${glyph('folder')}My files</a
         >
       </div>
     </div>
@@ -106,7 +106,7 @@ export function frontPage(site) {
       root: '',
       title: siteName + ' · ' + invitation,
       description:
-        'Small free apps. Answer a few questions and keep a file that any AI chat can read.',
+        'Small free apps. Answer a few questions and keep a plain text file you can attach to an AI chat.',
       address: site.address + '/',
       picture: generalPicture,
       pictureText: invitation,
@@ -123,7 +123,7 @@ export function frontPage(site) {
       ${siteFooter('', '')}
       <dialog id="modal" aria-labelledby="modalTitle"></dialog>
       <div id="toast" role="status"></div>
-      ${scripts('', ['markup', 'art', 'prompts', 'catalog', 'files', 'shelf', 'home'])}
+      ${scripts('', ['markup', 'art', 'prompts', 'catalog', 'files', 'names', 'shelf', 'home'])}
     </body>`,
   )
 }
@@ -192,8 +192,8 @@ export function appPage(site, app, apps, example, pictures) {
             ${startLink('Make mine')}
             <p class="small">About ${minutes(app)}. Free, no account.</p>
             <p class="small" id="kept" hidden>
-              You already saved ${app.file}.
-              <a href="${front}#folder">Open it</a>
+              You already saved a file from this app.
+              <a href="${front}#folder">Open My files</a>
             </p>
           </div>
         </section>
@@ -250,9 +250,9 @@ export function appPage(site, app, apps, example, pictures) {
           <div class="folder-grows">
             <h2>When the folder grows</h2>
             <p>
-              One file is plenty for now. Once several files answer the same
-              question, it is hard to tell which one is meant. Atlas keeps the
-              source and the date with each answer, so you can check.
+              One file is plenty for now. Atlas is a separate app for your own
+              computer, for when you use more than one AI app or your facts are
+              spread over many files.
             </p>
             <a href="${front}#guide">When Atlas helps</a>
           </div>
@@ -326,7 +326,7 @@ export function startPage(site, app, picture) {
           >${glyph('back')}<span>${app.title}</span></a
         >
         <a class="btn" id="folder" href="${root}index.html#folder"
-          >${glyph('folder')}My Atlas</a
+          >${glyph('folder')}My files</a
         >
       </header>
       <div id="said" role="status"></div>
@@ -339,7 +339,7 @@ export function startPage(site, app, picture) {
         ></iframe>
       </main>
       <dialog id="modal" aria-labelledby="modalTitle"></dialog>
-      ${scripts(root, ['markup', 'art', 'prompts', 'catalog', 'files', 'shelf', 'start'])}
+      ${scripts(root, ['markup', 'art', 'prompts', 'catalog', 'files', 'names', 'shelf', 'start'])}
     </body>`,
   )
 }
