@@ -101,7 +101,7 @@ async function artifact(page, app, expected) {
   await page.goto(url)
   assert.equal(
     await page.textContent('header small'),
-    'By ' + app.maker + ' · v' + app.version + ' · Local edition',
+    'By ' + app.maker + ' · v' + app.version + '',
   )
   await size(page, 'artifact')
   await audit(page, app.id + ' input')

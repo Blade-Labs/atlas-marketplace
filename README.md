@@ -27,7 +27,7 @@ capbuild node publisher/review.mjs "$(git rev-parse HEAD)" "$(git rev-parse demo
 bash scripts/browser.sh project-handoff
 ```
 
-Read report.md and open the preview at `#app/project-handoff`. Rebuild main with `capbuild node publisher/build.mjs` afterwards. Local arguments model the authenticated GitHub event. They grant no approval. Do not copy the repository or the private Site to a public host.
+Read report.md and open the preview at `/apps/project-handoff/`. Rebuild main with `capbuild node publisher/build.mjs` afterwards. Local arguments model the authenticated GitHub event. They grant no approval. Do not copy the repository or the private Site to a public host.
 
 ## Delivery
 
