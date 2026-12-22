@@ -269,7 +269,13 @@ function route() {
     showFolder()
     return
   }
-  if (modal.open) modal.close()
+  if (modal.open) {
+    if (!mayLeave()) {
+      history.pushState(null, '', '#folder')
+      return
+    }
+    modal.close()
+  }
   // Leaving My Atlas keeps the search the user had underneath it.
   if (shown === key) return
   shown = key

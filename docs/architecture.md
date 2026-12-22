@@ -32,27 +32,33 @@ The independent technical review identified mutable owner names, approval timing
 
 Every listed app has two static pages. `/apps/<id>/` is its shop window and is complete without JavaScript. `/apps/<id>/start/` is where the app runs. publisher/pages.mjs writes both from the manifest and the example. Hand-written words for the ten first-party apps live in publisher/pitches.mjs. Any other app is presented from its manifest alone, with a colour chosen from its ID.
 
-**The app runs in a frame that fills the start page.** Opening the app file directly would be simpler, but then the app would have to write to My Atlas itself. In a frame it can only offer finished text to the page around it. That page accepts a message only from its own frame, on its own origin, for its own app and under 300,000 characters. It then shows the exact text, and nothing is saved until the user presses Save. The frame has the same origin as the page, so it is a boundary for reviewed templates, not a sandbox for unknown code. Contributors still supply data only.
+**The app runs in a frame that fills the start page.** Opening the app file directly would be simpler, but then the app would have to write to My Atlas itself. In a frame it can only offer finished text to the page around it. That page accepts a message only from its own frame, on its own origin, and for its own app. It then shows the exact text, and nothing is saved until the user presses Save. Text over 300,000 characters is refused with a message. The review asks before changed text is lost, whichever way the user closes it. An app that warns about unsaved answers from inside its frame also holds back links, reload and Back on the page around it. The frame has the same origin as the page, so it is a boundary for reviewed templates, not a sandbox for unknown code. Contributors still supply data only.
 
 **Text is escaped in one place.** publisher/html.mjs escapes every value put in a page. Only drawings from this repository pass through `trusted`. The example's colours reach a style attribute only as six-digit hex values.
 
 **Shared scripts.** web/markup.js, web/art.js and web/prompts.js are used by the publisher and by browsers. The build drops the word `export` so that browsers get ordinary scripts and the front page still opens straight from a folder.
 
-**Addresses.** Links between pages are relative and name `index.html`, so the site works under any path. The canonical address, the sitemap and the share pictures use one constant in publisher/site.mjs, `https://marketplace.bladelabs.io`. It is a proposal and is not live. On the live address the page tidies `index.html` out of the address bar.
+**Addresses.** Links between pages are relative and name `index.html`, so the site works under any path. The canonical address, the sitemap and the share pictures use one origin, set in publisher/site.mjs to `https://marketplace.bladelabs.io`. It is a proposal and is not live. On the live address the page tidies `index.html` out of the address bar.
 
 | Build setting | Default | Effect |
 | --- | --- | --- |
-| `MARKETPLACE_URL` | the proposed address | The address in canonical links, share tags and the sitemap |
+| `MARKETPLACE_ORIGIN` | the proposed address | The origin in canonical links, share tags and the sitemap. The release also checks it against the approved origin. |
 | `MARKETPLACE_VISIBILITY` | private | Only the exact word `public` lets search engines list the site |
 
-A private build marks the front page, app pages and start pages noindex, and robots.txt turns all crawlers away. This asks search engines to stay out. It does not stop anyone who has the address. A public build lists the front page and the app pages. The start pages stay noindex, and robots.txt keeps the plain app files out.
+Both workflows read the two settings from repository variables of the same names. Change them only between releases: a release built with other values than its preview has another digest and is refused.
+
+**Private means unlisted, not secret.** A private build puts noindex on every HTML file. A public build lists the front page and the app pages only. Start pages and the plain app files under artifacts/ and claude/ stay noindex in both, and the build adds that line, not the templates. robots.txt lets crawlers open every page, because a crawler that is turned away never sees the noindex and may still list the bare address. It closes only files that cannot carry a noindex: the examples, catalog.json, release.json and the ZIP. All of this is a request to search engines. Anyone with the address can open the site. Only access control in front of the site keeps it private.
 
 **Pictures from the apps.** `node scripts/app-pictures.mjs` takes pictures of three built apps. The scenes of Customer profile and Decision record go into publisher/scenes as plain SVG shapes, for the opening. The finished decision, wide and tall, and the finished design go into web/results. The page shows pictures and not a live frame, so it is complete without JavaScript and the Decision picture is never cut down to fit.
 
-**Share pictures.** Social sites do not take SVG, so `node scripts/share-pictures.mjs` photographs a card for each first-party app into web/share. The build publishes only the pictures in its own list. Another app gets the general picture. A test fails when a headline or drawing has changed since the pictures were drawn. It does not notice a change to the styles.
+**Share pictures.** Social sites do not take SVG, so `node scripts/share-pictures.mjs` photographs a card for each first-party app into web/share. Another app gets the general picture.
+
+**Old pictures.** Both scripts record a hash of the words each picture was made from. When a contribution changes those words, the build uses the general share picture, or lays the example out as text, and the contribution goes ahead. `node scripts/check-pictures.mjs`, part of scripts/check.sh, names the pictures to make again. publisher/pictures.mjs holds the rule. It does not notice a change to the page styles or to an app's look.
+
+**Tests and the catalog.** Both workflows run the unit tests on the live catalog. Those tests use fixtures whose IDs and titles the manifest rules refuse, so no listing can break them by being added, renamed or withdrawn.
 
 ## Ownership and migration
 
-The ten imported records use the pilot account as a provisional maintainer and 1.0.0 as their first manifest versions. Confirm rights and permanent ownership before publishing. The Design app's specialized interactive renderer has its own six design controls and compositions. Existing bookmarks and local files keep their keys. Old `#app/<id>` and `#app/<id>/sample` links lead to the new pages. An origin change requires user export and import. Never transfer browser storage silently.
+The ten imported records use the pilot account as a provisional maintainer and 1.0.0 as their first manifest versions. Confirm rights and permanent ownership before publishing. Customer, Decision and Design each have a renderer of their own. The other seven share publisher/templates/studio.html, and publisher/templates/shared.js holds what every app has in common: saving, guarding user text and the warning about unsaved answers. Existing bookmarks and local files keep their keys. Old `#app/<id>` and `#app/<id>/sample` links lead to the new pages. An origin change requires user export and import. Never transfer browser storage silently.
 
 Use the protected baseline procedure in CI.md for changes to templates, licenses, workflow files or the site itself. An owner-approved production revision must resolve the domain, terms, independent code owners and support contact. GitHub enforces branch and environment rules outside the codebase. Report unavailable or unverified protections before enabling automation.

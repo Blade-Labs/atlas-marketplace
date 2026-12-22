@@ -158,7 +158,9 @@ function relatedCard(app) {
   >`
 }
 
-export function appPage(site, app, apps, example, picture) {
+// `pictures.share` is the picture for social sites. `pictures.result` is false when the
+// app's own picture of its finished example is out of date.
+export function appPage(site, app, apps, example, pictures) {
   const root = '../../'
   const front = root + 'index.html'
   const words = pitch(app)
@@ -169,8 +171,9 @@ export function appPage(site, app, apps, example, picture) {
         title: app.title + ' · ' + siteName,
         description: app.summary,
         address: appAddress(site, app),
-        picture,
-        pictureText: picture === generalPicture ? invitation : words.headline,
+        picture: pictures.share,
+        pictureText:
+          pictures.share === generalPicture ? invitation : words.headline,
       })} <link rel="stylesheet" href="${root}page.css" />`,
     html`<body>
       ${siteHeader(root, front)}
@@ -197,7 +200,7 @@ export function appPage(site, app, apps, example, picture) {
 
         <section class="example wrap" id="example">
           <h2>${words.result}</h2>
-          ${result(app, example, root)}
+          ${result(app, example, { root, pictured: pictures.result })}
           <p class="small invented">
             An invented example. Yours will be about you.
           </p>
@@ -380,12 +383,13 @@ ${html`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 >`}
 `
 }
+// Crawlers may read every page, because a crawler that is turned away never sees its noindex.
+// The files named here cannot carry a noindex of their own.
 export function robots(site) {
-  if (!site.listed) return 'User-agent: *\nDisallow: /\n'
-  const base = new URL(site.address + '/').pathname
   return `User-agent: *
-Disallow: ${base}artifacts/
-Disallow: ${base}claude/
-Sitemap: ${site.address}/sitemap.xml
-`
+Disallow: /artifacts/Atlas-artifacts.zip
+Disallow: /catalog.json
+Disallow: /examples/
+Disallow: /release.json
+${site.listed ? `Sitemap: ${site.address}/sitemap.xml\n` : ''}`
 }

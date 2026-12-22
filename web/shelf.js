@@ -7,6 +7,27 @@ const frontPage = document.documentElement.dataset.home ?? ''
 const appPage = (id) =>
   frontPage.replace('index.html', '') + 'apps/' + id + '/index.html'
 
+// Whether the open review holds text that the user changed and has not saved.
+let hasEdits = () => false
+const mayLeave = () =>
+  !hasEdits() || confirm('Leave without your changes to this text?')
+function closeDialog() {
+  if (mayLeave()) modal.close()
+}
+modal.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return
+  e.preventDefault()
+  closeDialog()
+})
+// The back gesture on a phone. A file picker inside the dialog sends the same event.
+modal.addEventListener('cancel', (e) => {
+  if (e.target === modal && !mayLeave()) e.preventDefault()
+})
+modal.addEventListener('close', () => (hasEdits = () => false))
+window.addEventListener('beforeunload', (e) => {
+  if (hasEdits()) e.preventDefault()
+})
+
 window.addEventListener('storage', (e) => {
   if (e.key === 'atlasFiles' || !e.key) {
     folder = currentFiles() || Object.create(null)
@@ -20,6 +41,7 @@ function counts() {
     icon('folder') + 'My Atlas' + (kept ? ' (' + kept + ')' : '')
 }
 function dialog(title, html) {
+  hasEdits = () => false
   modal.innerHTML =
     '<div class="top row"><h2 id="modalTitle">' +
     esc(title) +
@@ -28,7 +50,7 @@ function dialog(title, html) {
     '</button></div><div class="content">' +
     html +
     '<div role="status" class="feedback"></div></div>'
-  $('.close').onclick = () => modal.close()
+  $('.close').onclick = closeDialog
   if (!modal.open) modal.showModal()
   modal.scrollTop = 0
   $('.close').focus({ preventScroll: true })
@@ -70,13 +92,13 @@ function review(a, text, { expected, backLabel, back }) {
   $('.output').value = text
   bindPrompts()
   const value = () => $('.output').value
+  hasEdits = () => value() !== text
   $('.output').oninput = () => {
     for (const id of ['keep', 'dl', 'picker', 'copy'])
       $('#' + id).disabled = !value().trim()
   }
   $('#back').onclick = () => {
-    if (value() === text || confirm('Leave without your changes to this text?'))
-      back()
+    if (mayLeave()) back()
   }
   $('#copy').onclick = () => copy(value())
   $('#dl').onclick = () => download(a.file, value())

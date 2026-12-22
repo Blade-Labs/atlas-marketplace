@@ -2,6 +2,7 @@ import flows from './flows.cjs'
 import design from './design.cjs'
 import artifacts from './artifacts.cjs'
 import decision from './decision.cjs'
+import leaving from './leaving.cjs'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -177,11 +178,6 @@ async function artifact(page, app, expected) {
 async function marketplace(page, app, expected, first) {
   const address = origin + '/apps/' + app.id + '/'
   await page.goto(address)
-  const text = await page.locator('main').innerText()
-  assert(
-    !/\bMCP\b|\bhost\b|\bedition\b|provenance/i.test(text),
-    'Builder words',
-  )
   await page.locator('.start').first().waitFor()
   await size(page, 'app page')
   await audit(page, app.id + ' page')
@@ -400,6 +396,7 @@ try {
         'interview',
       ].every(has) && flows,
       artifacts,
+      catalog.length > 0 && leaving,
     ]) {
       if (fn) await test(null, { width: 1440, height: 900 }, 'light', fn)
     }

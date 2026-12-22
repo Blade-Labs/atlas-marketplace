@@ -3,6 +3,7 @@
 const { app: appId } = document.documentElement.dataset
 const frame = $('iframe')
 const app = byId(appId)
+const longest = 300000
 
 window.addEventListener('message', (e) => {
   if (e.source !== frame.contentWindow || e.origin !== location.origin) return
@@ -11,10 +12,16 @@ window.addEventListener('message', (e) => {
     kind !== 'atlas-review' ||
     id !== appId ||
     typeof text !== 'string' ||
-    !text.trim() ||
-    text.length > 300000
+    !text.trim()
   )
     return
+  if (text.length > longest) {
+    dialog(
+      'Too long to save here',
+      '<p>This text is too long for My Atlas. Download it instead.</p>',
+    )
+    return
+  }
   review(app, text, {
     expected: known[appId],
     backLabel: 'Back to the app',
