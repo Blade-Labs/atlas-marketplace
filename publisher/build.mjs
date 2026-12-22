@@ -74,7 +74,7 @@ function standalone(app, files, edition = 'browser') {
     'utf8',
   )
   const replacements = {
-    '/*SAVE*/': readFileSync('publisher/templates/save.js', 'utf8').replace(
+    '/*SHARED*/': readFileSync('publisher/templates/shared.js', 'utf8').replace(
       'HOST_EDITION',
       edition,
     ),
@@ -95,7 +95,7 @@ function standalone(app, files, edition = 'browser') {
     FONT2: files['assets/jost-latin-wght-normal.woff2'].toString('base64'),
   }
   return template.replace(
-    /\/\*SAVE\*\/|\/\*APP\*\/|APP_MAKER|APP_VERSION|APP_MINUTES|APP_TITLE|<!--LOGO-->|\/\*OFL\*\/|FONT[12]/g,
+    /\/\*SHARED\*\/|\/\*APP\*\/|APP_MAKER|APP_VERSION|APP_MINUTES|APP_TITLE|<!--LOGO-->|\/\*OFL\*\/|FONT[12]/g,
     (key) => replacements[key],
   )
 }

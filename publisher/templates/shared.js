@@ -1,3 +1,6 @@
+// Shared by every template: how a file leaves an app, how user text enters a file, and how
+// unsaved answers are protected.
+
 // How a finished file leaves an app. Every template uses this and nothing else.
 // In the browser it asks for a download. In the Claude edition the page runs inside Claude,
 // where ordinary downloads are blocked, so it uses Claude's own save prompt instead.
@@ -40,3 +43,18 @@ const atlasSave = (() => {
   }
   return { edition: claude ? 'claude' : 'browser', download }
 })()
+
+// Text from a user may span lines, but it must stay inside its own answer. A line that Markdown
+// would read as a heading, a rule or a code fence is escaped, so it cannot start a new section.
+const atlasText = {
+  inside: (text) =>
+    String(text).replace(/^([ \t]*)(?=#{1,6}(?:\s|$)|```|~~~|=+[ \t]*$|-{2,}[ \t]*$)/gm, '$1\\'),
+}
+
+// Answers live only in this page. Ask before they are lost to a reload, a closed tab or a link.
+const atlasUnsaved = {
+  warnWhile: (hasUnsaved) =>
+    addEventListener('beforeunload', (event) => {
+      if (hasUnsaved()) event.preventDefault()
+    }),
+}
