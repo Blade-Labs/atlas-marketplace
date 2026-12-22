@@ -45,22 +45,24 @@ textarea{display:block;resize:vertical}
 .lead{display:grid;gap:1rem;margin:.6rem 0 1.4rem}
 .lead p{max-width:36rem;font-size:1.2rem;color:var(--muted)}
 .lead .row{align-items:flex-start}
-.editing .lead{margin:0 0 1rem}.editing .lead h1,.editing .lead p:not(#restored){display:none}
+.editing .lead{margin:0 0 .6rem}.editing .lead h1,.editing .lead p:not(#restored),.reviewing .lead{display:none}
 .paste[open]{flex-basis:100%}.paste>summary{width:fit-content;display:flex;align-items:center;list-style:none}.paste>summary::-webkit-details-marker{display:none}
 .paste>div{display:grid;gap:.8rem;max-width:44rem;padding:1rem 0}
 .paste label{display:grid;gap:.3rem}
 #restored:empty,#status:empty,#ask div:empty{display:none}#restored,#status{color:var(--accent);font-weight:500}
 
-.work{display:grid;gap:0 2rem;grid-template-areas:"scene" "canvas" "opening"}
-.editing .work{grid-template-columns:minmax(17rem,22rem) minmax(0,1fr);grid-template-areas:"ask scene" "ask canvas" "ask opening";grid-template-rows:auto auto 1fr}
-#ask{grid-area:ask;position:sticky;top:1rem;align-self:start;display:grid;gap:.85rem}
+.editing .work,.reviewing .work{display:grid;gap:0 2rem;grid-template-columns:minmax(17rem,22rem) minmax(0,1fr);align-items:start}
+.reviewing .work{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 3rem}
+#result{container-type:inline-size}#finish{display:block;margin:0 0 .6rem auto}
+#more>summary{display:flex;align-items:center;width:fit-content;color:var(--muted);list-style:none}#more>summary:after{content:"▾";margin-left:.35rem}#more>summary::-webkit-details-marker{display:none}
+#ask{position:sticky;top:1rem;display:grid;gap:.85rem}
 #question{display:block;font-size:clamp(1.7rem,3vw,2.2rem);margin-top:.2rem}
 #ask select{max-width:100%}
 #leftovers,#supports{display:grid;gap:.4rem;justify-items:start}
 #leftovers button,#supports button{text-align:left;border-radius:.9rem;font-size:.98rem;line-height:1.3}
 #supports button[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}
 
-#scene{grid-area:scene;position:relative;border-radius:1.4rem;overflow:hidden;background:var(--sky)}
+#scene{position:relative;border-radius:1.4rem;overflow:hidden;background:var(--sky)}
 #art svg{display:block;width:100%;height:auto}
 #scene ul{display:none;list-style:none}
 #scene[data-place=calm]{--ground:light-dark(#eadfc8,#2f3346)}
@@ -75,7 +77,6 @@ textarea{display:block;resize:vertical}
 .turn{animation:turn .9s ease both}@keyframes turn{from{opacity:0}}
 .drift{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(-24px)}}
 
-#canvas{grid-area:canvas}
 .people{display:grid;grid-template-columns:repeat(5,1fr);gap:0 .5rem;margin-top:.5rem}
 .part{display:block;width:100%;min-height:2.75rem;border:0;border-radius:.8rem;background:none;padding:.6rem .7rem;text-align:left}
 .part:hover,.part[aria-current]{background:var(--soft)}
@@ -93,7 +94,7 @@ textarea{display:block;resize:vertical}
 .said.loose:before{display:none}.said .value{font-size:1.18rem;font-style:italic}
 .source{margin-top:.6rem;border-top:1px solid var(--line)}.source .part{color:var(--muted);font-size:.98rem}
 
-#opening{grid-area:opening;margin-top:1.2rem;background:var(--deep);color:#fff7e6;border-radius:1.4rem;padding:clamp(1.2rem,2.4vw,1.8rem);align-self:start}
+#opening{margin-top:1.2rem;background:var(--deep);color:#fff7e6;border-radius:1.4rem;padding:clamp(1.2rem,2.4vw,1.8rem)}
 #opening h2{margin-bottom:.7rem}
 .lines{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 2.4rem}
 .lines>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-items:start}
@@ -106,8 +107,10 @@ textarea{display:block;resize:vertical}
 #ideas button{font-size:.95rem}
 .next{margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid #ffffff3b}.next p{color:#d2dfd9}.next blockquote{font-size:1.35rem;margin-top:.2rem}
 
-#review{display:grid;gap:1.1rem;max-width:52rem;margin:1rem auto}
-#output{font:.97rem/1.6 ui-monospace,monospace;min-height:24rem}
+#review{display:grid;gap:1rem}
+#paper{margin:.6rem .8rem;padding:clamp(1.2rem,3vw,2.2rem);background:var(--surface);transform:rotate(-.7deg);box-shadow:0 1px 2px #0002,0 14px 40px #00000024;outline:1px solid var(--line)}
+#paper h3{font-size:1.7rem}#paper h4{margin:1.1rem 0 .15rem;color:var(--accent);font:600 1.1rem/1.3 Crimson,Georgia,serif}#paper p{white-space:pre-line}#paper h3+p{color:var(--muted);font-size:.95rem;margin-top:.3rem}
+#output{font:.97rem/1.6 ui-monospace,monospace;min-height:26rem;margin-top:.4rem}
 .approve{display:flex;align-items:center;gap:.6rem;min-height:2.75rem}.approve input{width:1.3rem;height:1.3rem;flex:none}
 #proof{display:grid;gap:.7rem;justify-items:start;margin-top:.8rem;padding-top:1.3rem;border-top:1px solid var(--line)}
 #task{padding:.9rem 1.1rem;background:var(--soft);border-radius:.9rem;white-space:pre-wrap;font-size:.98rem}
@@ -117,28 +120,29 @@ textarea{display:block;resize:vertical}
  .lead h1{grid-row:1/3}#restored{grid-column:1/-1}
 }
 @media(max-width:60rem){
- .editing .work{grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "ask" "canvas" "opening";grid-template-rows:none}
- #ask{position:static;margin:1rem 0 .4rem}
+ .editing .work,.reviewing .work{display:flex;flex-direction:column;align-items:stretch}
+ #ask{position:static;margin-bottom:1.2rem}#review{margin-bottom:2rem}
 }
 @media(max-width:48rem){
- .lead{margin-bottom:1rem;gap:.8rem}.lead p{font-size:1.08rem}
+ .lead{margin-bottom:1rem;gap:.8rem}.lead p{font-size:1.08rem}header small{font-size:.85rem;text-align:right}
+}
+@container(max-width:42rem){
  #scene ul{display:grid;grid-template-columns:repeat(5,1fr);background:var(--ground);text-align:center;font-size:.8rem;line-height:1.1;padding:.15rem 0 .45rem}
  .origin{position:static;display:block;background:var(--ground);color:var(--ink);border-radius:0;text-align:center;font-size:.85rem}
  .people{grid-template-columns:1fr;margin-top:.4rem}
  .people .part{text-align:left;border-bottom:1px solid var(--line);border-radius:0}
- .lines{grid-template-columns:minmax(0,1fr)}.lines>div+div{margin-top:1rem}header small{font-size:.85rem;text-align:right}
+ .lines{grid-template-columns:minmax(0,1fr)}.lines>div+div{margin-top:1rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head>
 <body><header><!--LOGO--><small>By APP_MAKER · vAPP_VERSION</small></header>
 <main>
-<div id="edit">
 <div class="lead">
 <h1>Meet your customer</h1>
 <p>Answer a few short questions and watch them appear, with the first thing to say to them. You keep one small file that any AI can read.</p>
 <div class="row">
 <button class="primary" id="begin">Tell us about your last sale</button>
-<details class="paste helper"><summary>Paste notes or resume</summary><div>
+<details class="paste helper"><summary>Paste notes or open a draft</summary><div>
 <label for="source">Your notes, as messy as they are<textarea id="source" rows="5" placeholder="Lines from a call, an email or your head"></textarea></label>
 <label for="where">Where are they from? <input id="where" maxlength="250" placeholder="Call with a customer, 3 June"></label>
 <div class="row"><button class="primary" id="cite">Use these notes</button></div>
@@ -160,9 +164,23 @@ textarea{display:block;resize:vertical}
 <div class="row"><label for="trust" class="quiet">How do you know?</label><select id="trust">
 <option value="Owner statement">I was there</option><option value="Cited source">It is in a source</option><option value="Interpretation">It is a guess</option><option value="Unknown">Not known yet</option></select></div>
 <label id="citationWrap" class="quiet" hidden>Which source?<input id="citation" maxlength="250" placeholder="Call with a customer, 3 June"></label>
-<div class="row"><button class="primary" id="next">Next</button><button id="skip">Skip</button><button id="back">Back</button><button id="undo">Undo</button></div>
-<div class="row"><button id="finish">See the file</button><button class="plain" id="suspend">Save a draft</button><button class="plain" id="reset">Start over</button></div>
+<div class="row"><button class="primary" id="next">Next</button><button class="plain" id="skip">Skip</button></div>
+<details id="more"><summary>More</summary><div class="row"><button id="back">Back</button><button id="undo">Undo</button><button id="suspend">Save a draft</button><button id="reset">Start over</button></div></details>
 </section>
+<section id="review" aria-labelledby="filename" hidden>
+<div class="row apart"><h2 id="filename" tabindex="-1"></h2><button class="plain" id="revise">Back to the questions</button></div>
+<p id="unplaced" class="quiet" hidden></p>
+<p id="changed" class="row" hidden><span>Your answers changed after you edited this text.</span><button id="refresh">Use the new text</button></p>
+<div id="paper"></div>
+<label for="output" id="outputWrap" hidden>Change any word you like.<textarea id="output" spellcheck="false"></textarea></label>
+<div class="row"><button id="editText" aria-expanded="false">Edit the text</button></div>
+<label class="approve"><input type="checkbox" id="approve"> I have read it and it is right</label>
+<div class="row"><button class="primary" id="save">Download</button><button id="copy">Copy text</button><button hidden id="transfer">Review in My Atlas</button></div>
+<div id="status" role="status"></div>
+<div id="proof"><h3>Try it in a fresh chat</h3><p id="testInstructions"></p><blockquote id="task"></blockquote><button id="copyTask">Copy this prompt</button><p id="check" class="quiet"></p></div>
+</section>
+<div id="result">
+<button id="finish" hidden>See the file</button>
 <div id="scene"><div id="art"></div><small class="origin" id="origin">Fjord Kayak, an invented example</small>
 <ul aria-hidden="true"><li>What happened</li><li>Pays</li><li>Uses it</li><li>Can say no</li><li>Not for</li></ul></div>
 <div id="canvas"></div>
@@ -177,15 +195,6 @@ textarea{display:block;resize:vertical}
 </section>
 </div>
 </div>
-<section id="review" hidden>
-<div class="row apart"><h2 id="filename" tabindex="-1"></h2><button id="revise">Back to the picture</button></div>
-<p id="changed" class="row" hidden><span>Your answers changed after you edited this text.</span><button id="refresh">Use the new text</button></p>
-<label for="output">This is the whole file. Change any word you like.</label><textarea id="output" spellcheck="false"></textarea>
-<label class="approve"><input type="checkbox" id="approve"> I have read it and it is right</label>
-<div class="row"><button class="primary" id="save">Download</button><button id="copy">Copy text</button><button hidden id="transfer">Review in My Atlas</button></div>
-<div id="status" role="status"></div>
-<div id="proof"><h3>Try it in a fresh chat</h3><p id="testInstructions"></p><blockquote id="task"></blockquote><button id="copyTask">Copy this prompt</button><p id="check" class="quiet"></p></div>
-</section>
 </main>
 <script>
 /*SHARED*/
@@ -194,7 +203,9 @@ const $=id=>document.getElementById(id)
 const fields=app.fields
 // The order of the questions in the manifest.
 const BUYER=0,TRIGGER=1,CRITERIA=2,QUOTE=3,USER=4,BLOCKER=5,POOR=6,SOURCE=7
-const SAID='Owner statement',CITED='Cited source',GUESS='Interpretation',MISSING='Unknown'
+// How the user knows an answer. Nothing is assumed until they say so.
+const SAW='Owner statement',CITED='Cited source',GUESS='Interpretation'
+const TRUST=[['','Choose one'],[SAW,'I was there'],[CITED,'It is in a source'],[GUESS,'It is a guess']]
 
 /* ---------- Reading what the user typed ---------- */
 const UNSURE=/^(?:(?:i|we)\s+)?(?:(?:really|honestly)\s+)?(?:don['’]?t know|do not know|dunno|idk|(?:am )?not sure|unsure|no idea|no clue|unknown|n\/?a|tbd|[?.\-–—]+)(?:\s+(?:yet|really|honestly|sorry))*[\s.!?…]*$/i
@@ -238,6 +249,15 @@ function agree(verb){
  if(/(?:ss|sh|ch|x|zz)es$/.test(verb))return verb.slice(0,-2)
  if(/\w{2}ies$/.test(verb))return verb.slice(0,-3)+'y'
  return /[^su]s$/.test(verb)?verb.slice(0,-1):verb
+}
+// A user may write as the customer ("my boiler broke") or about one ("we sent them an offer").
+// "I" and "we" mean the customer only when the sentence names nobody else.
+const SOMEONE_ELSE=/\b(?:they|them|their|she|he|her|him|his|customers?|clients?|buyers?|guests?)\b/i
+function asCustomer(text){
+ if(SOMEONE_ELSE.test(text))return text
+ return text
+  .replace(/\b(?:i['’]?m|i am|we['’]re)\b/gi,'you are').replace(/\b(?:i|we)['’]ve\b/gi,'you have').replace(/\bi was\b/gi,'you were')
+  .replace(/\b(?:i|we|me|us)\b/gi,'you').replace(/\b(?:my|our)\b/gi,'your').replace(/\b(?:mine|ours)\b/gi,'yours').replace(/\b(?:myself|ourselves)\b/gi,'yourself')
 }
 function toYou(text,buyer){
  const name=sayable(buyer).replace(/^(?:an?|the|our|my)\s+/i,'').split(/,|\s(?:who|at|with|in|from|for|and|of|on|running|travelling|traveling)\s|\(/)[0].trim()
@@ -283,7 +303,7 @@ function aboutTrigger(raw,buyer){
  if(UNSURE.test(clean(raw)))return ''
  let text=sayable(raw).replace(/^(?:well|so|because of|because|since|when|after|once)[\s,]+/i,'')
  if(!text)return ''
- text=toYou(text,buyer)
+ text=toYou(asCustomer(text),buyer)
  if(startsWithVerb(text))text='you '+text.charAt(0).toLowerCase()+text.slice(1).replace(/^as\b/,w=>/^was\b/i.test(text)?'ere':w)
  if(isClause(text)){
   if(pick('we|our|i|my',text))return capital(text)+'.'
@@ -295,49 +315,47 @@ function aboutTrigger(raw,buyer){
  return 'Was it '+withArticle(text)+' that got you looking?'
 }
 
-const ADJECTIVES=/^(?:(?:very|really|super|quite|not|not too|more) )*(?:cheap|cheaper|fast|faster|quick|easy|easier|simple|simpler|reliable|local|fresh|friendly|safe|affordable|flexible|secure|good|better|clean|modern|nice|small|organic|expensive|tasty|beautiful|pretty|professional|personal|honest|close|nearby|custom|handmade|healthy|private|compliant|\w+[ -]free)(?: (?:to|for|with|on) .+)?$/i
-const DOES='works|fits|does|has|lets|saves|looks|feels|keeps|makes|gives|helps|comes|runs|handles|is|connects|integrates|supports|lasts|tastes|arrives'
+// "Price" and "a guide who teaches beginners" can follow "you care about". "Its cheap" and "works offline" cannot.
+const DESCRIBES='cheap|cheaper|cheapest|fast|faster|quick|quicker|easy|easier|simple|simpler|reliable|local|fresh|friendly|safe|affordable|flexible|secure|good|better|best|clean|modern|nice|small|big|organic|expensive|tasty|beautiful|pretty|professional|honest|close|nearby|custom|handmade|healthy|private|compliant|trustworthy|calm|short|clear'
+const NOT_THINGS=/^(?:its?|it['’]s|to|how|that|this|when|if|because|not|just|only|very|really|super|quite|on|in|at|by|with|for|we|they|he|she|i|you|everything|works?|fits?|does|has|have|lets?|saves?|looks?|feels?|keeps?|makes?|gives?|helps?|comes?|runs?|handles?|is|was|connects?|integrates?|supports?|lasts?|tastes?|arrives?|get|gets|see|use|know|knows|can|same)$|\w{3,}(?:able|ible|ful|less|ly)$/i
+const LOOSE=/\b(?:also|too|etc|me|my|our|us|don['’]?t|told|free|its)\b/i
+function isThing(text){
+ const words=text.split(' '), described=pick(DESCRIBES,text)
+ const whoDoesIt=/^(?:an?|the) \p{L}+ (?:who|that) /iu.test(text)
+ if(words.length>5||LOOSE.test(text)||NOT_THINGS.test(words[0])||startsWithVerb(text)||!whoDoesIt&&isClause(text))return false
+ // "Small groups" is a thing. "Cheap" and "easy to use" are not.
+ return !described||words.length>1&&!/^(?:and|or|to|for|with|on|in|enough|but|as)$/i.test(words[1])
+}
 function criteria(raw){
  if(UNSURE.test(clean(raw)))return []
- const lines=clean(raw).replace(HEDGE,'').split(/[\n;]+/)
- return lines.flatMap(line=>isClause(line.trim())?[line]:line.split(/,|\s(?:and|&)\s/i))
+ const lines=clean(raw).replace(HEDGE,'').split(/[\n;]+|(?<=[.!?])\s+/)
+ const whole=(line,pieces)=>isClause(line.trim())&&pieces.some(s=>s.trim().split(/\s+/).length>5)
+ return lines.flatMap(line=>{const pieces=line.split(/,|\s(?:and|&)\s/i);return whole(line,pieces)?[line]:pieces})
   .map(s=>s.replace(/^\s*(?:[-*•]|and\s|or\s|\d+[.)])\s*/i,'').replace(/[\s.,]+$/,'').trim()).filter(Boolean).slice(0,6)
 }
 const join=list=>list.length<2?list.join(''):list.slice(0,-1).join(', ')+' and '+list.at(-1)
-// What to say about their reasons. `settled` marks a sentence about the last sale instead of a guess about this one.
-function aboutCriteria(raw,buyer,guessed){
- const items=criteria(raw).map(sayable).filter(Boolean).slice(0,3)
- if(!items.length)return null
- const all=join(items.map(lowerFirst)).replace(/^(?:because (?:of )?|that (?=we |they |it |i ))/i,'')
- const who="(?:(?:they|he|she|the (?:customer|client|buyer)|customers?|clients?) )?(?:(?:really|just|only|mostly) )?"
- const must=all.match(/^it (?:has|had|needs|needed) to (.+)$/i)
- if(must)return {text:'you want it to '+toYou(must[1],buyer)}
- const want=all.match(new RegExp('^'+who+'(?:want(?:s|ed)?|need(?:s|ed)?) (.+)$','i'))
- if(want)return {text:'you want '+toYou(want[1],buyer)}
- const like=all.match(new RegExp('^'+who+'(?:(?:were|was|are|is) )?(?:looking for|look(?:s|ed) for|care[sd]? (?:most )?about|lik(?:ed|es)|lov(?:ed|es)|(?:chose|picked) (?:us|me|it) for) (?!that\\b)(.+)$','i'))
- if(like)return {text:'you care about '+toYou(like[1],buyer)}
- if(isClause(all)||startsWithVerb(all))return {settled:true,text:(guessed?'I think this is what matters: ':'What settled it for our last customer: ')+all+'.'}
- if(items.every(s=>ADJECTIVES.test(s)))return {text:'you want something '+all}
- const phrases=items.map(lowerFirst).map(s=>ADJECTIVES.test(s)?'something '+s:s.includes(' ')&&pick(DOES,s)?'something that '+s:s)
- return {text:(pick('no|less|fewer|more|to',all)?'you want ':'you care about ')+toYou(join(phrases),buyer)}
+// Real things can be named back to the customer. Anything looser is asked about instead.
+function aboutCriteria(raw){
+ const items=criteria(raw).map(sayable).filter(Boolean).slice(0,3).map(lowerFirst)
+ return items.length&&items.every(isThing)?'My guess is you care about '+join(items)+'.':''
 }
-function opening({trigger,reasons,buyer,guessed}){
- const hook=aboutTrigger(trigger,buyer), matters=aboutCriteria(reasons,buyer,guessed)
- if(!hook&&!matters)return {hook:'What made you start looking,',rest:'and what matters most to you?'}
- let rest='What matters most to you when you choose?'
- if(matters)rest=matters.settled?matters.text+' Does that matter to you too?':'My guess is that '+matters.text+'. Is that right, or does something else matter more?'
- return {hook:hook||'What got you looking?',rest}
+function opening({trigger,reasons,buyer}){
+ const hook=aboutTrigger(trigger,buyer), matters=aboutCriteria(reasons)
+ if(!hook)return matters?{hook:'What got you looking?',rest:matters}:{hook:'What got you looking,',rest:'and what matters most to you?'}
+ // One question is enough.
+ if(hook.endsWith('?'))return {hook,rest:matters}
+ return {hook,rest:matters?matters+' Am I close?':'What matters most to you when you choose?'}
 }
 
 /* ---------- The draft ---------- */
 const EXAMPLE_OTHER='An old friend invited them to a cabin by the fjord.'
-const blank=()=>({version:2,id:app.id,at:0,example:false,hoped:false,values:fields.map(()=>''),notes:fields.map(()=>SAID),locators:fields.map(()=>''),support:-1,other:'',leftovers:[],edited:'',generated:''})
+const blank=()=>({version:3,id:app.id,at:0,example:false,hoped:false,values:fields.map(()=>''),notes:fields.map(()=>''),locators:fields.map(()=>''),support:-1,other:'',leftovers:[],edited:'',generated:''})
 function exampleDraft(){
- const notes=fields.map((_,i)=>i===BLOCKER?GUESS:SAID)
+ const notes=fields.map((_,i)=>i===BLOCKER?GUESS:'')
  return {...blank(),example:true,values:fields.map(f=>f[2]),notes,support:2,other:EXAMPLE_OTHER}
 }
-let draft=exampleDraft(), past=[], typing=false
-const known=i=>{const text=clean(draft.values[i]);return text!==''&&!UNSURE.test(text)&&draft.notes[i]!==MISSING}
+let draft=exampleDraft(), past=[], typing=false, unsaved=false
+const known=i=>{const text=clean(draft.values[i]);return text!==''&&!UNSURE.test(text)}
 const guessed=i=>draft.notes[i]===GUESS
 const answered=()=>fields.some((_,i)=>known(i))
 const same=()=>known(USER)&&/^(?:the )?(?:same\b|(?:buyer|they do|them(?:selves|self)?|(?:him|her)self)[.!]?$)/i.test(clean(draft.values[USER]))
@@ -371,12 +389,13 @@ function nextQuestion(){
  if(guess)return {why:'You are guessing '+guess[1]+'. Ask a real customer:',ask:guess[2]}
  return {why:'You know a lot already. Ask a real customer:',ask:'What nearly stopped you from buying?'}
 }
-const openingFor=trigger=>opening({trigger,reasons:known(CRITERIA)?draft.values[CRITERIA]:'',buyer:draft.values[BUYER],guessed:guessed(CRITERIA)||draft.hoped})
-const spoken=trigger=>{const {hook,rest}=openingFor(trigger);return hook+' '+rest}
+const openingFor=trigger=>opening({trigger,reasons:known(CRITERIA)?draft.values[CRITERIA]:'',buyer:draft.values[BUYER]})
+const spoken=trigger=>{const {hook,rest}=openingFor(trigger);return (hook+' '+rest).trim()}
 const triggerText=()=>known(TRIGGER)?draft.values[TRIGGER]:''
 const supported=()=>known(QUOTE)?criteria(draft.values[CRITERIA])[draft.support]:undefined
 
 /* ---------- Sorting pasted notes ---------- */
+const LEFTOVERS=30
 const LABELS=[[BUYER,'buyer|customer|who pays'],[TRIGGER,'trigger|what happened'],[CRITERIA,'buying criteria|criteria|chose because'],[QUOTE,'their words|quote|evidence'],[USER,'user|who uses it'],[BLOCKER,'can say no|blocker'],[POOR,'poor fit|not for'],[SOURCE,'source and date|source']]
 const CLUES=[
  [BLOCKER,/sign(?:s|ed)?[ -]?off|approv|veto|sa(?:y|id) no|cfo|finance|legal|procurement|\bboss\b|sceptic|skeptic|against it|\bthinks\b|waste of money|too expensive|worri(?:ed|es)|object/gi],
@@ -427,12 +446,7 @@ function useNotes(){
  edit(found[0]?.[0]??BUYER)
  window.scrollTo(0,0)
  say(found.length?'We placed '+found.length+(found.length===1?' line':' lines')+' from your notes. Check each one.':'We could not sort these lines. Tap one under a question to use it.')
-}
-// Suggest the reason that shares a word with the quote. The user can change it.
-function likelySupport(){
- const stems=s=>(s.toLowerCase().match(/\p{L}{4,}/gu)||[]).map(w=>w.slice(0,5))
- const words=new Set(stems(draft.values[QUOTE]))
- return criteria(draft.values[CRITERIA]).findIndex(s=>stems(s).some(w=>words.has(w)))
+ if(waiting.length)say('We took '+(found.length+LEFTOVERS)+' lines. The other '+waiting.length+' are still in the box, so nothing is lost.')
 }
 
 /* ---------- The drawing ---------- */
@@ -632,11 +646,13 @@ function showChoices(){
  $('leftovers').replaceChildren(...(draft.leftovers.length?[el('span','quiet','Still in your notes. Tap a line to use it here.')]:[]),...draft.leftovers.map((s,n)=>button(shorten(s,120),()=>useLeftover(n))))
 }
 function setAnswer(text){
- const i=draft.at
+ const i=draft.at, linked=supported()
+ unsaved=true
  draft.values[i]=text
- if([CITED,MISSING].includes(draft.notes[i])||draft.locators[i]){draft.notes[i]=draft.notes[i]===MISSING&&!draft.hoped?SAID:GUESS;draft.locators[i]=''}
- if(draft.hoped&&i!==QUOTE&&i!==SOURCE||HEDGE.test(clean(text)))draft.notes[i]=GUESS
- if(i===QUOTE||i===CRITERIA)draft.support=likelySupport()
+ // A link the user made holds only while the reason still reads the same.
+ if(supported()!==linked)draft.support=-1
+ if(draft.notes[i]===CITED||draft.locators[i]){draft.notes[i]=GUESS;draft.locators[i]=''}
+ if(draft.hoped&&i!==SOURCE||HEDGE.test(clean(text)))draft.notes[i]=GUESS
 }
 function answer(text){remember();setAnswer(text);step(draft.at);$('answer').focus()}
 function useLeftover(n){
@@ -645,7 +661,12 @@ function useLeftover(n){
  setAnswer((current?current+'\n':'')+line)
  step(draft.at);$('answer').focus()
 }
-function hopeFor(){remember();draft.hoped=true;showChoices();say('Good. We will mark your answers as guesses until you check them.');$('answer').focus()}
+function hopeFor(){
+ remember();draft.hoped=true
+ draft.notes=draft.notes.map((note,i)=>i===SOURCE?note:GUESS)
+ showChoices();render()
+say('Good. We will mark your answers as guesses until you check them.');$('answer').focus()
+}
 function say(text){$('restored').textContent=text}
 function edit(i=draft.at){
  document.body.classList.add('editing')
@@ -665,16 +686,20 @@ function move(by){
 }
 
 /* ---------- The file ---------- */
-// A pasted line that looks like a heading must stay inside its own answer.
-const inFile=s=>clean(s).replace(/^(\s*)(#{1,6}\s)/gm,'$1\\$2')
+const inFile=s=>atlasText.inside(clean(s))
 function fileNote(i){
- if(i===QUOTE&&supported())return 'Supports: '+supported()
+ if(i===QUOTE&&supported())return 'Supports: '+inFile(supported())
  if(guessed(i))return draft.locators[i].trim()?'Our reading of '+inFile(draft.locators[i])+'. Check it.':'A guess. Check it with a customer.'
  if(draft.notes[i]===CITED)return draft.locators[i].trim()?'From: '+inFile(draft.locators[i]):'Source still missing.'
  return ''
 }
+function whoWrote(){
+ if(draft.example)return 'Fictional example, possibly edited. Do not use it as evidence.'
+ const marked=fields.some((_,i)=>known(i)&&guessed(i))?' Guesses are marked.':''
+ return (draft.hoped?'A customer the owner hopes for. Nothing here comes from a sale yet.':'Written by the owner.')+marked
+}
 function fileText(){
- const parts=['# '+app.title,draft.example?'Fictional example, possibly edited. Do not use it as evidence.':'Written by the owner. Guesses are marked.']
+ const parts=['# '+app.title,whoWrote()]
  fields.forEach(([label],i)=>{if(known(i))parts.push('## '+label,inFile(i===QUOTE?unquote(draft.values[i]):draft.values[i]),fileNote(i))})
  const gaps=fields.filter((_,i)=>!known(i)).map(([label])=>label)
  if(gaps.length)parts.push('## Not known yet',gaps.join(', '))
@@ -716,7 +741,7 @@ function readDraft(text){
  const lists=['values','notes','locators'].every(k=>strings(data[k],fields.length)&&data[k].length===fields.length)
  const typed=Object.keys(empty).every(k=>typeof data[k]===typeof empty[k])
  const inRange=Number.isInteger(data.at)&&data.at>=0&&data.at<fields.length&&Number.isInteger(data.support)
- if(data.version!==empty.version||data.id!==app.id||!typed||!lists||!strings(data.leftovers,30)||!inRange||!data.notes.every(x=>[SAID,CITED,GUESS,MISSING].includes(x)))throw Error('Not a draft from this app')
+ if(data.version!==empty.version||data.id!==app.id||!typed||!lists||!strings(data.leftovers,LEFTOVERS)||!inRange||!data.notes.every(x=>TRUST.some(([key])=>key===x)))throw Error('Not a draft from this app')
  return Object.fromEntries(Object.keys(empty).map(k=>[k,data[k]]))
 }
 async function resume(e){
@@ -742,7 +767,7 @@ $('trust').onchange=e=>{remember();draft.notes[draft.at]=e.target.value;showChoi
 $('citation').oninput=e=>{rememberTyping();draft.locators[draft.at]=e.target.value;render()}
 $('next').onclick=()=>move(1)
 $('back').onclick=()=>move(-1)
-$('skip').onclick=()=>{remember();draft.values[draft.at]='';draft.notes[draft.at]=draft.hoped?GUESS:SAID;draft.locators[draft.at]='';move(1)}
+$('skip').onclick=()=>{remember();draft.values[draft.at]='';draft.notes[draft.at]=draft.hoped?GUESS:'';draft.locators[draft.at]='';move(1)}
 $('undo').onclick=()=>{draft=past.pop();say('');step(draft.at)}
 $('other').oninput=e=>{rememberTyping();draft.other=e.target.value;render()}
 $('swap').onclick=()=>{
