@@ -45,11 +45,11 @@
     "check": "Confirmed terms have explicit agreement with a dated source and section. Keep proposed or disputed terms open and name who should ask the next question. Mark an unknown owner.",
     "challenge": "Check each confirmed term against the exact source. Keep silence and conflicting accounts unresolved. Confirm the follow-up owner and next question before exporting."
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
-  "entry": "studio",
+  "entry": "decision",
   "host": "browser",
   "permissions": {
     "reads": [

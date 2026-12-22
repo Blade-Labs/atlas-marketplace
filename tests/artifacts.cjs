@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const ids = require('../dist/catalog.json')
-  .filter((a) => a.entry === 'studio')
+  .filter((a) => a.entry !== 'design' && a.entry !== 'brief')
   .map((a) => a.id)
 async function testArtifacts(p, root, out) {
   const errors = []

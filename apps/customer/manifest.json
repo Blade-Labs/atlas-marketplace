@@ -55,11 +55,11 @@
     "check": "Every claim names buyer or user and cites evidence from your own notes, or is marked unverified.",
     "challenge": "Which buyer-versus-user claim rests only on your guess, with no conversation or data behind it?"
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
-  "entry": "studio",
+  "entry": "customer",
   "host": "browser",
   "permissions": {
     "reads": [

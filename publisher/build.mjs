@@ -35,14 +35,18 @@ const assets = [
 ]
 const scriptData = (obj) =>
   JSON.stringify(obj).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e')
-function standalone(app, files) {
+function standalone(app, files, edition = 'browser') {
   const template = readFileSync(
     'publisher/templates/' +
-      (app.entry === 'design' ? 'design' : 'studio') +
+      (app.entry === 'brief' ? 'studio' : app.entry) +
       '.html',
     'utf8',
   )
   const replacements = {
+    '/*SAVE*/': readFileSync('publisher/templates/save.js', 'utf8').replace(
+      'HOST_EDITION',
+      edition,
+    ),
     '/*APP*/': scriptData(app),
     APP_MINUTES: String(app.minutes),
     APP_MAKER: app.maker.replaceAll('&', '&amp;'),
@@ -60,7 +64,7 @@ function standalone(app, files) {
     FONT2: files['assets/jost-latin-wght-normal.woff2'].toString('base64'),
   }
   return template.replace(
-    /\/\*APP\*\/|APP_MAKER|APP_VERSION|APP_MINUTES|APP_TITLE|<!--LOGO-->|\/\*OFL\*\/|FONT[12]/g,
+    /\/\*SAVE\*\/|\/\*APP\*\/|APP_MAKER|APP_VERSION|APP_MINUTES|APP_TITLE|<!--LOGO-->|\/\*OFL\*\/|FONT[12]/g,
     (key) => replacements[key],
   )
 }
@@ -95,6 +99,10 @@ export function build(records, revision = 'local') {
     bundles[app.id + '.html'] = body
     files['artifacts/' + app.id + '.html'] = body
     files['examples/' + app.id + '.md'] = Buffer.from(example)
+    const claude = existsSync('publisher/templates/' + app.entry + '.html')
+      ? Buffer.from(standalone(app, files, 'claude'))
+      : null
+    if (claude) files['claude/' + app.id + '.html'] = claude
     listings.push({
       id: app.id,
       version: app.version,

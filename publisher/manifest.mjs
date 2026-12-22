@@ -120,12 +120,14 @@ export function parse(id, files) {
     'Browser only. Declare provided-text, download and no network',
   )
   requireThat(
-    ['design', 'studio', 'brief'].includes(a.entry),
+    ['design', 'customer', 'decision', 'studio', 'brief'].includes(a.entry),
     'Unknown renderer',
   )
   requireThat(
-    (id === 'design') === (a.entry === 'design'),
-    'Design renderer is reserved',
+    ['design', 'customer', 'decision'].every(
+      (name) => (id === name) === (a.entry === name),
+    ),
+    'This renderer is reserved for its own app',
   )
   requireThat(
     a.file ===

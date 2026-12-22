@@ -10,7 +10,8 @@ import { chromium } from 'playwright-core'
 import axe from 'axe-core'
 import { unzipSync } from 'fflate'
 
-const origin = 'http://127.0.0.1:48884'
+const port = Number(process.env.TEST_PORT || 48884)
+const origin = 'http://127.0.0.1:' + port
 const dist = new URL('../dist/', import.meta.url)
 const files = new Set(readdirSync(dist, { recursive: true }))
 const read = (path) => readFileSync(new URL(path, dist))
