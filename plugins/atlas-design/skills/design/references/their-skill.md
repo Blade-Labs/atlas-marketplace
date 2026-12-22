@@ -5,6 +5,7 @@ A folder named `{company}-design`:
 - `SKILL.md`: with a `name` and a `description` that says when to use it, then:
   - their world in one paragraph that would fit nobody else;
   - three or four firm rules about colour, picture and composition, each with its reason;
+  - who their visitors are, what they come to do, and which layout that asks for: one line each for the pages, decks and one-pagers they are likely to need;
   - the one idea their pages are built around, and how to vary it;
   - what they chose, what they refused, and why, in their own words;
   - how to check a new design, in five questions.

@@ -23,22 +23,26 @@ Then decide what the site is for you:
 - **Give them a new look.** They say they don't like their site, ask for something fresh, or have no site. The site then tells you only what the business does, for whom, and in which words. Its colours, typefaces, pictures and layout are what they came to leave. Follow [new-look.md](references/new-look.md).
 - **You can't tell.** Don't ask. Make the first idea a much better version of what they have, and the other two a new look. Their pick is the answer.
 
-Tell them in two or three lines what you understood: what they do, for whom, what makes it worth wanting, and whether you are keeping or replacing the look.
+## 2. Work out the job
 
-## 2. Three ideas
+Before any idea, decide what this page, deck or one-pager is for, following [job.md](references/job.md): who opens it, what they came to get done, what they must see and in which order. The job chooses the layout. A marketplace, one product, a hotel and an investor deck each need a different first screen.
 
-Think of twelve ideas, one sentence each, and keep the best three. An idea is the one thing a visitor would still remember tomorrow. If the sentence describes a layout, it is not an idea yet.
+Tell the user in a few lines what they do, what the visitor comes to do, what the first screen must therefore show, and whether you keep or replace the look.
+
+## 3. Three ideas
+
+All three do the same job for the visitor. Think of twelve ideas, one sentence each, drop those that get in the way of the job, and keep the best three. An idea is the one thing a visitor would still remember tomorrow. If the sentence describes a layout, it is not an idea yet.
 
 When you keep the look, all three belong unmistakably to this company. With a new look, each is its own complete world. Either way they differ in what leads:
 - a real moment from the product, made huge;
 - one familiar object, changed in one surprising way that tells the promise;
 - the thing itself or its place, as a whole scene.
 
-Lay at least two of them out as the calm hero in [build.md](references/build.md): people came for a landing page they can use tomorrow, not for three posters.
+Take the layout from the job, not from the idea. People came for something they can use tomorrow, not for three posters.
 
 Build the first screen of each, following [build.md](references/build.md). Put the three in one artifact, large, one under the other, each with its number, its name and its idea in one sentence. Ask which one, and what they would change. Any answer is fine: "2, but calmer".
 
-## 3. Build the one they picked, and let them watch
+## 4. Build the one they picked, and let them watch
 
 Build the whole thing in the same artifact, following [build.md](references/build.md). Update the artifact after each big step, first screen first, so that the user sees it grow.
 
@@ -46,13 +50,13 @@ Then improve it in at least three rounds, following [look.md](references/look.md
 
 Show the result and ask: "What would you change?" Change it until they are happy. Notice what they keep and what they refuse, and why.
 
-## 4. Turn their taste into their own skill
+## 5. Turn their taste into their own skill
 
-When they like the design, write their design skill, following [their-skill.md](references/their-skill.md). It is made from the finished design and their choices, not from general advice.
+When they like the design, write their design skill, following [their-skill.md](references/their-skill.md). It is made from the finished design and their choices, not from general advice. It keeps the reasoning about the job too, so that the next page gets the layout it needs and not a copy of this one.
 
 Prove it: use only that skill to make something small they need next, such as a social picture or a price list, and show both side by side.
 
-## 5. Put it in their folder
+## 6. Put it in their folder
 
 Follow [my-atlas.md](references/my-atlas.md). Show the list of files first and save only after a yes. Then help them add the skill to Claude, so that it works in every new chat.
 
