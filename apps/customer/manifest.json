@@ -3,14 +3,14 @@
   "id": "customer",
   "title": "Customer profile",
   "category": "Customers",
-  "summary": "Who buys this, and why now? Capture the buyer, buying trigger, and evidence gaps.",
-  "minutes": 5,
+  "summary": "See the people around a purchase, what made them look, and the first thing to say to them.",
+  "minutes": 3,
   "file": "customer.md",
   "keywords": "buyer persona ideal customer ICP who pays buying criteria buyer versus user purchasing",
   "fields": [
     [
       "Buyer",
-      "Who made the last purchase? Describe their role and situation.",
+      "Think of your last sale. Who paid?",
       "A first-time paddler travelling with a friend"
     ],
     [
@@ -20,42 +20,42 @@
     ],
     [
       "Buying criteria",
-      "What settled the choice?",
+      "What settled it for them?",
       "Small groups, calm water and a guide who teaches beginners."
     ],
     [
-      "Poor fit",
-      "Who would need something different?",
-      "Experienced paddlers looking for an expedition."
-    ],
-    [
-      "User",
-      "Who uses the product? How does their role differ from the buyer?",
-      "The paddler and the friend who joins them."
-    ],
-    [
-      "Evidence",
-      "What did the buyer actually say? Leave blank if you have no quote.",
+      "Their words",
+      "What did they say, word for word?",
       "I nearly booked the cruise because I had never paddled."
     ],
     [
-      "Confidence",
-      "Which parts are assumptions?",
-      "The importance of small groups needs more interviews."
+      "User",
+      "Who uses it?",
+      "The paddler and the friend who joins them."
+    ],
+    [
+      "Can say no",
+      "Who could have said no?",
+      "The friend, who worries about cold water."
+    ],
+    [
+      "Poor fit",
+      "Who is it not for?",
+      "Experienced paddlers looking for an expedition."
     ],
     [
       "Source and date",
-      "Where can someone check this? Use only approved material.",
-      "Fjord Kayak · fictional example"
+      "Where does this come from, and when?",
+      "Fjord Kayak, a fictional example"
     ]
   ],
   "guidance": {
-    "opening": "Who pays for this, and who actually uses it day to day?",
-    "proof": "List the buyer and day-to-day user separately. Cite the evidence for each role and flag claims that the record leaves unverified.",
-    "check": "Every claim names buyer or user and cites evidence from your own notes, or is marked unverified.",
-    "challenge": "Which buyer-versus-user claim rests only on your guess, with no conversation or data behind it?"
+    "opening": "Who pays, who uses it, and what happened just before they started looking?",
+    "proof": "Who pays, who uses it and who can say no? Write a two-sentence opening for the trigger in the file. Then list every part that is a guess or not known yet.",
+    "check": "A good answer names each role as the file does, adds no new facts and repeats what is still a guess or not known yet.",
+    "challenge": "Which part of this profile is only your guess, and which customer could you ask about it?"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
