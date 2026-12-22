@@ -56,6 +56,7 @@ module.exports = async function testDecision(p, url) {
     return path
   }
 
+  let text
   // A real group chat: times and names become who and when, and a change of mind counts.
   const { text: shop } = threads.find((t) => t.name === 'web shop, WhatsApp')
   await paste(shop)
@@ -74,8 +75,10 @@ module.exports = async function testDecision(p, url) {
   assert(!(await canvas()).includes('Simplybook'))
   assert((await blanks()) <= 2)
   assert(await p.locator('#lines button').first().evaluate((b) => b === document.activeElement))
+  assert.match(await p.innerText('#restored'), /Is it this one\?/)
   await p.keyboard.press('Enter')
-  assert.match(await canvas(), /Olu and Hana Kim[^]*Simplybook/)
+  assert.match(await canvas(), /Olu[^]*Simplybook/)
+  assert.equal(await p.locator('#choices [aria-pressed=true]').count(), 0)
   assert.match(await p.innerText('#question'), /agreed, or still a proposal/)
   await click('#agreed')
   assert.match(await file(), /Agreed: Simplybook\n/)
@@ -90,6 +93,25 @@ module.exports = async function testDecision(p, url) {
   await click('#editText')
   assert.match(await p.innerText('#paper'), /Ask Hana first/)
 
+  // An opinion that is pressed stays one user's view until the user says it is agreed.
+  await paste(threads.find((t) => t.name.startsWith('label design')).text)
+  await p.locator('#leftLines .line', { hasText: 'blue one' }).click()
+  await p.getByRole('button', { name: 'What we chose', exact: true }).click()
+  assert.match(await canvas(), /Raised by\s+Femi[^]*Agreed, or still a proposal\?\s+The blue one/)
+  assert.match(await file(), /Not confirmed as agreed: The blue one/)
+
+  // A later choice replaces an earlier one, and the reason is offered, not guessed.
+  await paste(threads.find((t) => t.name.startsWith('first hire')).text)
+  assert.match(await canvas(), /Did this replace “Hire Paul as the full time cook”\?/)
+  await click('#canvas .reason')
+  await p.locator('#chips button', { hasText: 'we cant pay a full time' }).click()
+  await click('#canvas .before')
+  await p.locator('#chips button', { hasText: 'Paul' }).click()
+  text = await file()
+  assert.match(text, /Agreed: Take Mina 3 evenings a week instead/)
+  assert.match(text, /## Why\n\n.*we cant pay a full time/)
+  assert.match(text, /## Replaces\n\n- Hire Paul/)
+
   // A left-out line can be the decision too, and it is the first place on offer.
   await paste(shop)
   await p.locator('#leftLines .line', { hasText: 'woocomerce' }).click()
@@ -103,7 +125,7 @@ module.exports = async function testDecision(p, url) {
     'We decided to raise the price from 29 to 39 euros because support costs doubled. We looked at a free plan but it brings too many questions. We will revisit if signups drop by a third.',
   )
   await click('#agreed')
-  let text = await file()
+  text = await file()
   assert.match(text, /Agreed: Raise the price from 29 to 39 euros\n/)
   assert.match(text, /## Why\n\nSupport costs doubled\n/)
   assert.match(text, /- Free plan · Why not: It brings too many questions/)
