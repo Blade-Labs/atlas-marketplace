@@ -1,6 +1,7 @@
 import flows from './flows.cjs'
 import design from './design.cjs'
 import artifacts from './artifacts.cjs'
+import decision from './decision.cjs'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -131,35 +132,12 @@ async function artifact(page, app, expected) {
     )
     const { file, task } = JSON.parse(data)
     assert.equal(file, app.file)
-    if (app.id === 'decision') {
-      assert.match(task, /Was weekend support accepted\?.*missing approval/)
-      await page.locator('#exampleSources summary').click()
-      const sources = await copy('#copySources', '#sourceExcerpts')
-      assert.match(
-        sources,
-        /§4 Support — We propose weekend support after launch/,
-      )
-      assert.match(
-        sources,
-        /§2 Launch date — The client said, “We confirm the 14 June launch.”/,
-      )
-      assert.match(
-        await page.locator('#check').innerText(),
-        /§2 confirm 14 June.*§4 only proposes weekend support/,
-      )
-    } else {
-      assert.equal(task, app.guidance.proof)
-    }
+    assert.equal(task, app.guidance.proof)
   }
   const original = await output.inputValue()
   await output.fill('Changed')
   if (app.entry === 'design') {
     assert.match(await page.locator('#check').innerText(), /edited SKILL\.md/)
-  }
-  if (app.id === 'decision') {
-    assert.equal(await page.locator('#check').innerText(), app.guidance.check)
-    assert(!(await page.locator('#exampleSources').isVisible()))
-    assert.match(await copy('#copyTask', '#task'), /What did we agree\?/)
   }
   assert(!(await page.locator('#approve').isChecked()))
   const save = page.locator('#save')
@@ -194,29 +172,16 @@ async function artifact(page, app, expected) {
     )
     assert.equal(await page.getByRole('button').count(), 0)
   }
-  if (app.id === 'decision') {
-    await page.locator('#revise').click()
-    await page.locator('#answer').fill('Was the follow-up approved?')
-    await page.locator('#finish').click()
-    assert(!(await page.locator('#exampleSources').isVisible()))
-    assert.match(await copy('#copyTask', '#task'), /What did we agree\?/)
-    assert.equal(await page.locator('#check').innerText(), app.guidance.check)
-    assert(!original.includes('only proposes weekend support'))
-    await page.goto(url + '#sample')
-    await page.reload()
-    assert(await page.locator('#inlineSources').isVisible())
-    assert.match(
-      await page.locator('#inlineSources').innerText(),
-      /§4 Support — We propose weekend support after launch/,
-    )
-    assert.equal(await page.getByRole('button').count(), 0)
-  }
+  if (app.id === 'decision') await decision(page, url)
 }
 async function marketplace(page, app, expected, first) {
   const address = origin + '/apps/' + app.id + '/'
   await page.goto(address)
   const text = await page.locator('main').innerText()
-  assert(!/\bMCP\b|\bhost\b|edition|provenance/i.test(text), 'Builder words')
+  assert(
+    !/\bMCP\b|\bhost\b|\bedition\b|provenance/i.test(text),
+    'Builder words',
+  )
   await page.locator('.start').first().waitFor()
   await size(page, 'app page')
   await audit(page, app.id + ' page')
@@ -421,6 +386,7 @@ try {
     const has = (id) => catalog.some((a) => a.id === id)
     for (const fn of [
       has('design') && design,
+      has('customer') && (await import('./customer.cjs')).default,
       [
         'customer',
         'offer',

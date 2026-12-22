@@ -3,9 +3,9 @@
 //   node scripts/share-pictures.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { chromium } from 'playwright-core'
 import { loadDirectory, sha } from '../publisher/manifest.mjs'
 import { shareCard } from '../publisher/pages.mjs'
+import { onPage } from './camera.mjs'
 
 const pictured =
   'company customer decision design interview jobs offer problem product voice'.split(
@@ -23,8 +23,7 @@ export const sources = (apps) =>
   Object.fromEntries([...cards(apps)].map(([name, card]) => [name, sha(card)]))
 
 const types = { css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2' }
-async function draw(context, apps) {
-  const page = await context.newPage()
+async function draw(page, apps) {
   let card
   // Nothing leaves this machine: every request is answered from web/.
   await page.route('**/*', (route) => {
@@ -47,22 +46,12 @@ async function draw(context, apps) {
   writeFileSync('web/share/sources.json', record)
 }
 
-async function main() {
-  const shared = process.env.CDP_URL
-  const browser = shared
-    ? await chromium.connectOverCDP(shared)
-    : await chromium.launch({
-        executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
-      })
-  const context = await browser.newContext({
-    viewport: { width: 1200, height: 630 },
-    colorScheme: 'light',
-  })
-  const apps = loadDirectory('.').map((record) => record.app)
-  await draw(context, apps).finally(() => context.close())
-  // The shared browser belongs to everyone on the machine, so only this script stops.
-  if (shared) process.exit(0)
-  await browser.close()
-}
+const main = () =>
+  onPage({ viewport: { width: 1200, height: 630 } }, (page) =>
+    draw(
+      page,
+      loadDirectory('.').map((record) => record.app),
+    ),
+  )
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   await main()

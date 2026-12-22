@@ -175,7 +175,7 @@ const ink = '#173e39',
   lime = '#bde568',
   gold = '#ffd062'
 const tones = {
-  customer: '#f9c6a5',
+  customer: '#cfe8df',
   design: '#cdc5f1',
   jobs: '#f9df88',
   product: '#a9d8f6',
@@ -184,7 +184,7 @@ const tones = {
   company: '#f8d999',
   voice: '#a9ddd9',
   interview: '#c8c0ed',
-  decision: '#efc3ab',
+  decision: '#dde3bf',
 }
 const spareTones = ['#bcdfc8', '#f5ce99', '#b9d8f8', '#e2cbf6', '#ffd062']
 // An app without its own colour always gets the same one of the spare colours.
@@ -403,25 +403,6 @@ const sparkle = (x, y, size, colour) =>
   )
 const faded = (opacity, s) => '<g opacity="' + opacity + '">' + s + '</g>'
 const backdrops = {
-  customer: () =>
-    circle(690, 150, 76, gold) +
-    cloud(180, 120, 1.7) +
-    cloud(900, 90, 1.3) +
-    hills(330, 90, 0.9, '#eda883') +
-    hills(420, 60, 1.3, '#7db0a0') +
-    path('M-700 500H1600V640H-700Z', '#4c8f86') +
-    seq(26, (i) =>
-      line(
-        'M' +
-          (-650 + i * 87) +
-          ' ' +
-          (520 + ((i * 37) % 100)) +
-          'h' +
-          (30 + ((i * 23) % 60)),
-        '#a8d8cb',
-        3,
-      ),
-    ),
   design: () =>
     circle(60, 420, 210, '#b3a7ea') +
     circle(790, 180, 190, '#f7b8a0') +
@@ -596,19 +577,6 @@ const backdrops = {
         ),
       )
       .join(''),
-  decision: () =>
-    hills(350, 60, 0.8, '#e6ad90') +
-    path('M-700 430H1600V640H-700Z', '#8fb99b') +
-    path(
-      'M330 640Q400 500 160 440L-60 392 -70 402 110 452Q250 520 130 640Z',
-      '#fbe9c6',
-    ) +
-    path(
-      'M480 640Q470 520 740 450L1010 396 1018 408 820 462Q640 540 700 640Z',
-      '#fbe9c6',
-    ) +
-    cloud(240, 90, 1.4) +
-    cloud(980, 130, 1.6),
 }
 const plainBackdrop = () =>
   faded(
@@ -655,40 +623,5 @@ export function opening(id, side) {
     '" stroke-width="1.8" stroke-linejoin="round">' +
     emblem(id) +
     '</g></svg>'
-  )
-}
-// Someone to put a customer profile next to.
-export function portrait() {
-  return (
-    '<svg viewBox="0 0 320 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-    path('M0 0H320V360H0Z', '#bfe0dc') +
-    circle(248, 74, 34, gold) +
-    path('M0 210L74 118 118 160 176 96 246 176 320 128V360H0Z', '#7db0a0') +
-    path('M0 252Q90 226 170 250T320 240V360H0Z', '#4c8f86') +
-    group(
-      'translate(160 214)',
-      path(
-        'M-62-66Q-66-138 0-138Q66-138 62-66Q74-20 52-8H-52Q-74-20-62-66Z',
-        '#6b3f2a',
-      ) +
-        path('M-20-22H20V24H-20Z', '#d99a75') +
-        path(
-          'M-46-78Q-46-122 0-122Q46-122 46-78Q46-14 0-14Q-46-14-46-78Z',
-          '#efb692',
-        ) +
-        path(
-          'M-48-72Q-40-112 6-112Q30-92 48-76Q50-126 0-128Q-52-126-48-72Z',
-          '#6b3f2a',
-        ) +
-        circle(-17, -70, 4, ink) +
-        circle(17, -70, 4, ink) +
-        line('M-13-42Q0-30 13-42', ink, 3) +
-        path('M-112 146Q-108 26-34 10L0 40 34 10Q108 26 112 146Z', red) +
-        path('M-40 12L0 46 40 12 46 40 0 78-46 40Z', gold) +
-        line('M0 78V146', ink, 3) +
-        path('M-84 40L-58 24V146H-84Z', ink) +
-        path('M84 40L58 24V146H84Z', ink),
-    ) +
-    '</svg>'
   )
 }

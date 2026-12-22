@@ -4,7 +4,8 @@
 import { html, trusted } from './html.mjs'
 import { pitch, relatedApps } from './pitches.mjs'
 import { result } from './results.mjs'
-import { cover, opening, tone } from '../web/art.js'
+import { cover, tone } from '../web/art.js'
+import { cardGround, cardPicture, pagePicture, sky } from './scenes.mjs'
 import { icon } from '../web/markup.js'
 import { atlasRead, interview } from '../web/prompts.js'
 
@@ -173,10 +174,13 @@ export function appPage(site, app, apps, example, picture) {
       })} <link rel="stylesheet" href="${root}page.css" />`,
     html`<body>
       ${siteHeader(root, front)}
-      <main class="app-page ${words.side}" style="--tone:${tone(app.id)}">
+      <main
+        class="app-page ${words.side}"
+        style="--tone:${tone(app.id)};--sky:${sky(app.id)}"
+      >
         <section class="opening">
           <div class="opening-picture">
-            ${trusted(opening(app.id, words.side))}
+            ${trusted(pagePicture(app.id, words.side))}
           </div>
           <div class="opening-words">
             ${words.headline !== app.title && html`<p class="app-name">${app.title}</p>`}
@@ -193,7 +197,7 @@ export function appPage(site, app, apps, example, picture) {
 
         <section class="example wrap" id="example">
           <h2>${words.result}</h2>
-          ${result(app, example)}
+          ${result(app, example, root)}
           <p class="small invented">
             An invented example. Yours will be about you.
           </p>
@@ -349,8 +353,11 @@ export function shareCard(app) {
         rel="stylesheet"
         href="page.css"
       />`,
-    html`<body class="share-card" style="--tone:${tone(app?.id ?? 'company')}">
-      ${trusted(opening(app?.id ?? 'company', 'right'))}
+    html`<body
+      class="share-card"
+      style="--tone:${cardGround(app?.id ?? 'company')}"
+    >
+      ${trusted(cardPicture(app?.id ?? 'company'))}
       <div>
         <img src="assets/lockup.svg" alt="" />
         <p>${app ? pitch(app).headline : invitation}</p>

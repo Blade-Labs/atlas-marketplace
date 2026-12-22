@@ -180,7 +180,7 @@ function memoryStarter() {
   return `<section class="note"><h3>Start with one file</h3>
     <p>Write down the one thing you keep repeating to your AI.</p>
     <p class="tabs">${link('company', 'Explain my company', 'primary')}
-    ${link('decision', 'Record an agreement', '')}</p></section>
+    ${link('decision', 'Record a decision', '')}</p></section>
     <details><summary>Use a folder you already have in Drive or OneDrive</summary>
     <p>This site cannot see your drive. If your chat is connected to it, paste this text there.</p>
     <pre>${esc(memoryFolder)}</pre><button id="setupMemory" data-copy="before">Copy text</button></details>`

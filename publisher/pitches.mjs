@@ -5,7 +5,8 @@
 //   result    a heading for the finished example
 //   ask       something to ask a new chat once the file is attached
 //   close     the last invitation
-//   side      where the object stands in the opening picture: right, left or centre
+//   side      where the object stands in the opening picture: right, left,
+//             centre, or wide for a scene across the whole page
 //   related   the two apps to show next
 const written = {
   company: {
@@ -23,16 +24,16 @@ const written = {
     result: 'A buyer you can picture',
     ask: 'Write a first email to this customer.',
     close: 'Introduce your AI to your customer.',
-    side: 'right',
+    side: 'wide',
     related: ['interview', 'offer'],
   },
   decision: {
     headline: 'What did we actually agree?',
-    line: 'Put what was agreed, what was only proposed and what is still open on one page.',
-    result: 'Agreed, and not agreed yet',
-    ask: 'Did we promise weekend support?',
+    line: 'Paste the messy thread. See which way you went, and why, on one page.',
+    result: 'The road you took, and the ones you didn’t',
+    ask: 'Why did we raise the price?',
     close: 'Settle it before the next call.',
-    side: 'left',
+    side: 'wide',
     related: ['company', 'interview'],
   },
   design: {

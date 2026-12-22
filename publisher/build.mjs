@@ -44,6 +44,8 @@ const assets = [
   'fonts/inter-normal.woff2',
   'fonts/quicksand-normal.woff2',
   'fonts/quicksand-LICENSE.txt',
+  'results/decision-narrow.png',
+  'results/decision-wide.png',
   generalPicture,
   'share/company.png',
   'share/customer.png',

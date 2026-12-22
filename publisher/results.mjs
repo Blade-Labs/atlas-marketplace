@@ -1,21 +1,24 @@
 // The finished example, drawn as something a user would want to have made.
 // Every word comes from the example answers in the app's manifest.
 import { html, trusted } from './html.mjs'
-import { portrait } from '../web/art.js'
 import { icon } from '../web/markup.js'
+import { scene } from './scenes.mjs'
 
 const answers = (app) => app.fields.map(([, , answer]) => answer)
-// "Confirmed — the launch date" reads as "The launch date" under a heading that says Agreed.
-const afterDash = (text) => {
-  const rest = text.replace(/^\p{L}+ — /u, '')
-  return rest[0].toUpperCase() + rest.slice(1)
-}
+const answerTo = (app, label) =>
+  app.fields.find(([name]) => name === label)?.[2]
 const sentence = (text) => text.replace(/[.!?]+$/, '')
 
 function customer(app) {
-  const [buyer, trigger, criteria, poorFit, , quote] = answers(app)
+  const [buyer, trigger, criteria, quote, poorFit] = [
+    'Buyer',
+    'Trigger',
+    'Buying criteria',
+    'Their words',
+    'Poor fit',
+  ].map((label) => answerTo(app, label))
   return html`<div class="buyer">
-    <div class="buyer-picture">${trusted(portrait())}</div>
+    <div class="buyer-picture">${trusted(scene('customer', 'buyer'))}</div>
     <div class="buyer-words">
       <p class="say">${buyer}</p>
       <blockquote>“${quote}”</blockquote>
@@ -36,23 +39,25 @@ function customer(app) {
     </div>
   </div>`
 }
-function decision(app) {
-  const [, proposed, agreed, open, owner] = answers(app)
-  return html`<div class="ledger">
-    <div class="slip agreed">
-      <h3>Agreed</h3>
-      <p>${afterDash(agreed)}</p>
-    </div>
-    <div class="slip">
-      <h3>Only proposed</h3>
-      <p>${afterDash(proposed)}</p>
-    </div>
-    <div class="slip">
-      <h3>Still open</h3>
-      <p>${afterDash(open)}</p>
-    </div>
-    <p class="ledger-owner">${owner}</p>
-  </div>`
+// A photograph of the app's own drawing: the wide road, or the tall one on a phone.
+function decision(app, example, root) {
+  const [question, answer, why] = ['Question', 'Decision', 'Why'].map((label) =>
+    answerTo(app, label),
+  )
+  return html`<picture class="road">
+    <source
+      media="(max-width: 58rem)"
+      srcset="${root}results/decision-narrow.png"
+      width="840"
+      height="1896"
+    />
+    <img
+      src="${root}results/decision-wide.png"
+      width="2200"
+      height="1296"
+      alt="A road that forks at the question “${question}” The road taken says “${answer}”, with the reason written on it: ${why} The paths not taken, who decided and what is still open stand beside it."
+    />
+  </picture>`
 }
 // The example file names its own colours. Only plain hex values reach the page.
 function palette(example) {
@@ -196,5 +201,9 @@ const drawings = {
   product,
   voice,
 }
-export const result = (app, example) =>
-  (Object.hasOwn(drawings, app.id) ? drawings[app.id] : brief)(app, example)
+export const result = (app, example, root) =>
+  (Object.hasOwn(drawings, app.id) ? drawings[app.id] : brief)(
+    app,
+    example,
+    root,
+  )

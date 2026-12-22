@@ -245,11 +245,10 @@ $('next').onclick=()=>at===n-1?finish():step(at+1)
 $('skip').onclick=()=>{remember();values[at]='';notes[at]='Unknown';locators[at]='';step(at+1)}
 $('finish').onclick=finish
 $('revise').onclick=()=>{edits=$('output').value;$('edit').hidden=false;$('review').hidden=true;step(at);$('answer').focus()}
-$('save').onclick=()=>{
+$('save').onclick=async()=>{
  if(!$('output').value.trim())return
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('output').value],{type:'text/markdown;charset=utf-8'}))
- a.download=app.file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- $('status').textContent='Download requested. If your host blocks it, use Copy text.'
+ const result=await atlasSave.download(app.file,$('output').value)
+ $('status').textContent=result.message
 }
 async function copy(key,btn){
  try{await navigator.clipboard.writeText($(key).value||$(key).innerText);$(btn).textContent='Copied'}

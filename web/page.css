@@ -126,6 +126,37 @@
   inset: 0;
 }
 
+/* A scene from the app itself, under the words. Its sky runs up behind them. */
+.wide .opening {
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--sky);
+}
+.wide .opening-words {
+  order: -1;
+  margin-block: 0;
+  padding: clamp(2.4rem, 7vh, 4.2rem) 0 0.6rem;
+}
+.wide .opening-words > * {
+  max-width: 52rem;
+}
+.wide .opening-line {
+  margin-block: 1rem 1.5rem;
+}
+.wide .opening-picture {
+  position: relative;
+  flex: none;
+  height: auto;
+}
+.wide .opening-picture svg {
+  height: auto;
+  min-height: 17rem;
+  max-height: 36rem;
+}
+.wide .opening .opening-picture::after {
+  background: linear-gradient(var(--sky), transparent 4rem);
+}
+
 /* The finished example */
 .example {
   padding-top: clamp(3.5rem, 7vw, 6.5rem);
@@ -199,40 +230,12 @@
   margin: 0;
 }
 
-.ledger {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  gap: 1.2rem;
-  align-items: start;
-}
-.slip {
-  background: var(--sheet);
-  border: 2px dashed #b98f78;
-  border-radius: 0.5rem;
-  padding: 1.6rem;
-  rotate: 1.2deg;
-}
-.slip:nth-child(3) {
-  rotate: -1deg;
-  margin-top: 1.4rem;
-}
-.agreed {
-  background: #d9f2a6;
-  border: 0;
-  rotate: -1.2deg;
-  padding: 2rem;
-  box-shadow: 0 1rem 2.4rem #173e391f;
-}
-.agreed p {
-  font: 520 1.6rem/1.2 var(--title);
-}
-.app-page .agreed h3::before {
-  content: '✓ ' / '';
-}
-.app-page .ledger-owner {
-  grid-column: 1 / -1;
-  color: var(--text);
+.road img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.6rem;
+  box-shadow: 0 1.4rem 3.4rem #173e3920;
 }
 
 .mock {
@@ -757,7 +760,6 @@
 }
 @media (max-width: 58rem) {
   .buyer,
-  .ledger,
   .ticket,
   .ache-steps,
   .shelf-pair,
@@ -766,13 +768,12 @@
   .after {
     grid-template-columns: 1fr;
   }
+  .road img {
+    max-width: 32rem;
+    margin: auto;
+  }
   .buyer-picture {
     height: 15rem;
-  }
-  .slip,
-  .slip:nth-child(3) {
-    rotate: none;
-    margin: 0;
   }
   .ticket-stub {
     border-left: 0;
