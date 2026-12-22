@@ -46,6 +46,7 @@ const assets = [
   'fonts/quicksand-LICENSE.txt',
   'results/decision-narrow.png',
   'results/decision-wide.png',
+  'results/design-wide.png',
   generalPicture,
   'share/company.png',
   'share/customer.png',

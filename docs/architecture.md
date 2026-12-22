@@ -47,7 +47,7 @@ Every listed app has two static pages. `/apps/<id>/` is its shop window and is c
 
 A private build marks the front page, app pages and start pages noindex, and robots.txt turns all crawlers away. This asks search engines to stay out. It does not stop anyone who has the address. A public build lists the front page and the app pages. The start pages stay noindex, and robots.txt keeps the plain app files out.
 
-**Pictures from the apps.** Customer profile and Decision record draw scenes of their own. `node scripts/app-pictures.mjs` takes them from the built apps: plain SVG shapes into publisher/scenes for the opening, and the finished decision as a wide and a tall picture into web/results. The page shows pictures and not a live frame, so it is complete without JavaScript and the Decision picture is never cut down to fit.
+**Pictures from the apps.** `node scripts/app-pictures.mjs` takes pictures of three built apps. The scenes of Customer profile and Decision record go into publisher/scenes as plain SVG shapes, for the opening. The finished decision, wide and tall, and the finished design go into web/results. The page shows pictures and not a live frame, so it is complete without JavaScript and the Decision picture is never cut down to fit.
 
 **Share pictures.** Social sites do not take SVG, so `node scripts/share-pictures.mjs` photographs a card for each first-party app into web/share. The build publishes only the pictures in its own list. Another app gets the general picture. A test fails when a headline or drawing has changed since the pictures were drawn. It does not notice a change to the styles.
 

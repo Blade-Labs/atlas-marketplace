@@ -239,82 +239,16 @@
 }
 
 .mock {
-  position: relative;
   padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 6vw, 6rem) 1.2rem;
   border-radius: 1.6rem;
   background: var(--tone);
 }
 .screen {
-  background: var(--p);
-  color: var(--i);
-  border-radius: 0.9rem;
-  overflow: hidden;
-  box-shadow: 0 1.4rem 3.2rem #2b205640;
-}
-.screen-bar {
-  display: flex;
-  gap: 0.35rem;
-  padding: 0.6rem 0.8rem;
-  background: #fffdf6;
-}
-.screen-bar i {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: #d8cfbd;
-}
-.screen-page {
-  display: grid;
-  grid-template-columns: 3fr 2fr;
-  gap: 2rem;
-  align-items: center;
-  padding: clamp(1.2rem, 4vw, 3.2rem);
-}
-.screen-title {
-  font: 550 clamp(1.9rem, 4.4vw, 3.6rem) / 1.02 var(--title);
-  letter-spacing: -0.03em;
-}
-.screen-action {
-  display: inline-block;
-  margin-top: 1.5rem;
-  padding: 0.7rem 1.4rem;
-  border-radius: 2rem;
-  background: var(--a);
-  color: #000;
-  font-weight: 550;
-}
-.screen-art svg {
   display: block;
   width: 100%;
-  aspect-ratio: 5/6;
-  border-radius: 50% 50% 1rem 1rem / 38% 38% 1rem 1rem;
-}
-.phone {
-  position: absolute;
-  right: clamp(0.6rem, 2vw, 2rem);
-  bottom: 3.8rem;
-  width: 11.5rem;
-  border: 5px solid #1b2a33;
-  border-radius: 1.5rem;
-}
-.phone .screen-bar {
-  display: none;
-}
-.phone .screen-page {
-  grid-template-columns: 1fr;
-  gap: 0.9rem;
-  padding: 1.2rem 1rem;
-}
-.phone .screen-title {
-  font-size: 1.45rem;
-}
-.phone .screen-action {
-  margin-top: 0.8rem;
-  padding: 0.4rem 0.9rem;
-  font-size: 0.85rem;
-}
-.phone svg {
-  aspect-ratio: 1.2;
+  height: auto;
+  border-radius: 0.9rem;
+  box-shadow: 0 1.4rem 3.2rem #2b205640;
 }
 .chips {
   display: flex;
@@ -773,7 +707,7 @@
     margin: auto;
   }
   .buyer-picture {
-    height: 15rem;
+    height: clamp(15rem, 56vw, 26rem);
   }
   .ticket-stub {
     border-left: 0;
@@ -789,12 +723,6 @@
 @media (max-width: 42rem) {
   .mock {
     padding: 1rem 1rem 1.2rem;
-  }
-  .phone {
-    display: none;
-  }
-  .screen-page {
-    gap: 1rem;
   }
   .pull {
     grid-template-columns: 1fr;

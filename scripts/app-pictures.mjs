@@ -1,6 +1,7 @@
 // Takes the pictures on an app's page from the app itself, so the page shows what the app
-// really draws. Run it after a change to how Customer profile or Decision record looks, then
-// look at the pictures and commit them. Run scripts/share-pictures.mjs after it.
+// really draws. Run it after a change to how Customer profile, Decision record or Design
+// skill builder looks, then look at the pictures and commit them. Run
+// scripts/share-pictures.mjs after it.
 //   node publisher/build.mjs && node scripts/app-pictures.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { onPage } from './camera.mjs'
@@ -79,5 +80,7 @@ async function takePictures(page) {
     writeFileSync('web/results/' + name + '.png', picture)
     console.log('Took', name, width + 'x' + clip.height)
   }
+  await open(page, 'design', 1200, 760)
+  writeFileSync('web/results/design-wide.png', await page.screenshot())
 }
 await onPage({ deviceScaleFactor: 2 }, takePictures)

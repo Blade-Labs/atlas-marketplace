@@ -59,35 +59,30 @@ function decision(app, example, root) {
     />
   </picture>`
 }
-// The example file names its own colours. Only plain hex values reach the page.
-function palette(example) {
-  const found = [...new Set(example.match(/#[0-9a-f]{6}\b/gi) ?? [])]
-  return found.length >= 3 ? found : ['#f4e9cb', '#14372c', '#efb876']
-}
-function design(app, example) {
-  const [paper, ink, accent] = palette(example)
-  const answer = answers(app)
-  const [headline, action] = [answer[4], answer[5]]
-  const screen = (kind) =>
-    html`<div class="screen ${kind}">
-      <div class="screen-bar"><i></i><i></i><i></i></div>
-      <div class="screen-page">
-        <div>
-          <p class="screen-title">${headline}</p>
-          <span class="screen-action">${action}</span>
-        </div>
-        <div class="screen-art">${trusted(waterside)}</div>
-      </div>
-    </div>`
-  return html`<div class="mock" style="--p:${paper};--i:${ink};--a:${accent}">
-    ${screen('wide')}${screen('phone')}
+// The example file has a table of colours by role. Only plain hex values reach the page.
+const colour = (example, role, usual) =>
+  example.match(new RegExp(`^\\| ${role} \\| (#[0-9a-f]{6}) `, 'im'))?.[1] ??
+  usual
+// The page that the app draws from the example answers.
+function design(app, example, root) {
+  const colours = [
+    colour(example, 'Paper', '#f4e9cb'),
+    colour(example, 'Text', '#14372c'),
+    colour(example, 'Highlight', '#efb876'),
+  ]
+  return html`<div class="mock">
+    <img
+      class="screen"
+      src="${root}results/design-wide.png"
+      width="2400"
+      height="1520"
+      alt="A finished page in the chosen look, with the headline “${answerTo(app, 'Headline')}”, the button “${answerTo(app, 'Action')}” and a drawn kayak scene."
+    />
     <ul class="chips" aria-label="Colours in the example">
-      ${[paper, ink, accent].map((hex) => html`<li><i style="background:${hex}"></i>${hex}</li>`)}
+      ${colours.map((hex) => html`<li><i style="background:${hex}"></i>${hex}</li>`)}
     </ul>
   </div>`
 }
-const waterside =
-  '<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#a8d3cd" d="M0 0H200V240H0Z"/><circle cx="142" cy="62" r="24" fill="#ffd98a"/><path fill="#5f9c8d" d="M0 140L52 62 92 118 132 76 200 142V240H0Z"/><path fill="#2f6f66" d="M0 158Q90 140 200 158V240H0Z"/><path fill="#f36638" d="M48 194Q100 218 156 192Q132 214 100 214T48 194Z"/><path stroke="#fffbe7" stroke-width="4" stroke-linecap="round" d="M78 206L126 168"/><circle cx="100" cy="170" r="8" fill="#efb692"/><path fill="#14372c" d="M88 200Q88 180 100 180T112 200Z"/></svg>'
 
 function voice(app) {
   const [, feeling, use, avoid, redLines] = answers(app)
