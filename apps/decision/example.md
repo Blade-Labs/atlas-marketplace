@@ -1,52 +1,44 @@
 # Decision record
 
-Fictional example, possibly edited. Replace with evidence before use.
+Fictional example. Answer from this file only. A proposal is not an agreement. If something is not written here, say so.
 
 ## Question
 
-What did the client agree about the June launch and weekend support?
+What should the morning tour cost?
 
-Evidence · Fictional example
+## Decision
 
-## Proposals and alternatives
+Agreed: 590 kr, with breakfast
 
-Proposed — Weekend support after launch. Client proposal · 3 June 2027 · §4 Support.
+## Why
 
-Evidence · Fictional example
+590 kr pays the guide even when only two guests come, and guests kept asking for coffee.
 
-## Decision and reason
+## Paths not taken
 
-Confirmed — The client agreed to launch on 14 June 2027. Client call notes · 5 June 2027 · §2 Launch date. The reason is unknown.
+- Stay at 450 kr · Why not: We lose money whenever fewer than four guests come.
+- Private tours only · Why not: Too few people asked for one last winter.
 
-Evidence · Fictional example
+## Who and when
 
-## Review trigger and open question
+Ingrid and Tom · 4 March 2027
 
-Open — Weekend coverage. Ask who can approve it and whether they accept the proposed coverage. Update this record when the approver confirms or rejects the proposal.
+## Look again
 
-Evidence · Fictional example
+If fewer than four guests book in a week
 
-## Owner and date
+## Disagreement
 
-The project lead will follow up. The weekend coverage approver is unknown. The launch date was confirmed on 5 June 2027.
+- Tom would keep 450 kr for locals.
 
-Evidence · Fictional example
+## Still open
+
+- Do school groups get their own price?
+
+## Replaces
+
+- 450 kr all season · Reason then: We wanted our first reviews. · Decided then: 6 October 2026
 
 ## Source and date
 
-Fictional example · Client proposal (3 June 2027), §3 Launch and §4 Support · Client call notes (5 June 2027), §2 Launch date.
-
-Evidence · Fictional example
-
-## Follow-up (draft)
-
-Open — Weekend coverage. Ask who can approve it and whether they accept the proposed coverage. Update this record when the approver confirms or rejects the proposal.
-Owner and date — The project lead will follow up. The weekend coverage approver is unknown. The launch date was confirmed on 5 June 2027.
-
-Require explicit, cited agreement for confirmed commitments. Keep silence and conflicting evidence unresolved.
-
-## Reuse check
-
-What did we agree? Cite a file, date and section for each confirmed or proposed term. Was the open term ever accepted? Identify who should follow up and give the next question to ask.
-
-Confirmed terms have explicit agreement with a dated source and section. Keep proposed or disputed terms open and name who should ask the next question. Mark an unknown owner.
+Fictional example: team chat, 4 March 2027

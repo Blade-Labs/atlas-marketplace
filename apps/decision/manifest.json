@@ -3,49 +3,49 @@
   "id": "decision",
   "title": "Decision record",
   "category": "Strategy",
-  "summary": "What did we agree, and why? Record the dated choice, its source, and when to revisit it.",
-  "minutes": 5,
+  "summary": "What did we agree, and why? Paste a messy message and see the decision as a fork in the road, with the reason on it.",
+  "minutes": 2,
   "file": "decision.md",
   "keywords": "tradeoff options log client agreement approval meeting notes decision log unresolved commitment",
   "fields": [
     [
       "Question",
-      "Which commitment or choice do you need to verify?",
-      "What did the client agree about the June launch and weekend support?"
+      "What did you have to decide?",
+      "What should the morning tour cost?"
     ],
     [
-      "Proposals and alternatives",
-      "Which terms were proposed or considered? Name the file, date and section for each.",
-      "Proposed — Weekend support after launch. Client proposal · 3 June 2027 · §4 Support."
+      "Decision",
+      "Which way did you go? Start with Agreed or Proposed.",
+      "Agreed: 590 kr, with breakfast"
     ],
     [
-      "Decision and reason",
-      "What did someone explicitly confirm, and where? Include the reason if the source gives one. Leave silence or a conflict unresolved.",
-      "Confirmed — The client agreed to launch on 14 June 2027. Client call notes · 5 June 2027 · §2 Launch date. The reason is unknown."
+      "Why",
+      "Why that way, and why not the others?",
+      "590 kr pays the guide even when only two guests come, and guests kept asking for coffee."
     ],
     [
-      "Review trigger and open question",
-      "What is still open? Write the next question and what would make you update this record.",
-      "Open — Weekend coverage. Ask who can approve it and whether they accept the proposed coverage. Update this record when the approver confirms or rejects the proposal."
+      "Who and when",
+      "Who decided, and when?",
+      "Ingrid and Tom · 4 March 2027"
     ],
     [
-      "Owner and date",
-      "Who owns the follow-up, and who can approve the open term? Include the decision date if known.",
-      "The project lead will follow up. The weekend coverage approver is unknown. The launch date was confirmed on 5 June 2027."
+      "Look again",
+      "What would make you look at it again? Add anything still open.",
+      "If fewer than four guests book in a week"
     ],
     [
       "Source and date",
-      "Which approved original files should someone use to check the record? Name their dates and sections.",
-      "Fictional example · Client proposal (3 June 2027), §3 Launch and §4 Support · Client call notes (5 June 2027), §2 Launch date."
+      "Where was it said, so someone can check?",
+      "Fictional example: team chat, 4 March 2027"
     ]
   ],
   "guidance": {
-    "opening": "Keep confirmed commitments, proposals and open questions together with the evidence for each.",
-    "proof": "What did we agree? Cite a file, date and section for each confirmed or proposed term. Was the open term ever accepted? Identify who should follow up and give the next question to ask.",
-    "check": "Confirmed terms have explicit agreement with a dated source and section. Keep proposed or disputed terms open and name who should ask the next question. Mark an unknown owner.",
-    "challenge": "Check each confirmed term against the exact source. Keep silence and conflicting accounts unresolved. Confirm the follow-up owner and next question before exporting."
+    "opening": "Paste a messy message, or just say what you decided. You get one picture and one short file.",
+    "proof": "Why did we do it this way? What else did we consider, who decided and when, and what would make us look at it again? Say what the file does not tell you.",
+    "check": "A good answer gives the reason in the file, keeps a proposal a proposal and says what is missing. If the chat adds a name, a date or a reason, correct it.",
+    "challenge": "Read the decision line first. If someone only said maybe, mark it as proposed. Leave out any name, date or reason nobody gave you."
   },
-  "version": "1.1.0",
+  "version": "2.0.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
