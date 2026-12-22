@@ -1,13 +1,22 @@
-// The finished example, drawn as something a user would want to have made.
-// Every word comes from the example answers in the app's manifest.
+// The finished example on an app's page, shown as something a user would want to have made.
+import { readFileSync } from 'node:fs'
 import { html, trusted } from './html.mjs'
-import { icon } from '../web/markup.js'
 import { scene } from './scenes.mjs'
 
+// The apps whose own drawing of the example is shown, taken by scripts/app-pictures.mjs in two
+// widths. Design skill builder has a picture too, with the colours of the example under it.
+export const twoWidths = [
+  'company',
+  'decision',
+  'interview',
+  'jobs',
+  'offer',
+  'problem',
+  'product',
+  'voice',
+]
 const answerTo = (app, label) =>
   app.fields.find(([name]) => name === label)?.[2]
-const sentence = (text) => text.replace(/[.!?]+$/, '')
-
 function customer([buyer, trigger, criteria, quote, poorFit]) {
   return html`<div class="buyer">
     <div class="buyer-picture">${trusted(scene('customer', 'buyer'))}</div>
@@ -31,20 +40,27 @@ function customer([buyer, trigger, criteria, quote, poorFit]) {
     </div>
   </div>`
 }
-// A photograph of the app's own drawing: the wide road, or the tall one on a phone.
-function decision([question, answer, why], { root }) {
-  return html`<picture class="road">
+// A photograph of the app's own drawing: a wide one, and a tall one for a phone.
+function photograph(app, root) {
+  const size = (name) => {
+    const header = readFileSync('web/results/' + name + '.png').subarray(16, 24)
+    return html`width="${header.readUInt32BE(0)}"
+    height="${header.readUInt32BE(4)}"`
+  }
+  const [wide, narrow] = [app.id + '-wide', app.id + '-narrow']
+  const answers = app.fields
+    .filter(([label]) => label !== 'Source and date')
+    .map(([label, , answer]) => label + ': ' + answer)
+  return html`<picture class="photograph">
     <source
       media="(max-width: 58rem)"
-      srcset="${root}results/decision-narrow.png"
-      width="840"
-      height="1896"
+      srcset="${root}results/${narrow}.png"
+      ${size(narrow)}
     />
     <img
-      src="${root}results/decision-wide.png"
-      width="2200"
-      height="1296"
-      alt="A road that forks at the question “${question}” The road taken says “${answer}”, with the reason written on it: ${why} The paths not taken, who decided and what is still open stand beside it."
+      src="${root}results/${wide}.png"
+      ${size(wide)}
+      alt="The finished example, as the app draws it. ${answers.join(' ')}"
     />
   </picture>`
 }
@@ -73,90 +89,6 @@ function design([headline, action], { example, root }) {
   </div>`
 }
 
-function voice([feeling, use, avoid, redLines]) {
-  return html`<div class="tones">
-    <p class="never"><span>Never</span><s>${avoid}</s></p>
-    <p class="always"><span>Like us</span>${use}</p>
-    <p class="tone-note">${feeling} Leave out: ${redLines}</p>
-  </div>`
-}
-function offer([promise, terms, proof, next, check]) {
-  return html`<div class="ticket">
-    <div class="ticket-main">
-      <p class="say">${promise}</p>
-      <p>${terms}</p>
-    </div>
-    <div class="ticket-stub">
-      <p><b>See for yourself</b>${proof}</p>
-      <p><b>Next step</b>${next}</p>
-    </div>
-    <p class="ticket-check"><b>Check first</b> ${check}</p>
-  </div>`
-}
-function problem([hurts, cost, workaround, disproof]) {
-  return html`<div class="ache">
-    <p class="say">${hurts}</p>
-    <div class="ache-steps">
-      <p><b>If they wait</b>${cost}</p>
-      <p><b>What they do today</b>${workaround}</p>
-      <p><b>What would prove us wrong</b>${disproof}</p>
-    </div>
-  </div>`
-}
-function product([name, user, how, limits, today, planned]) {
-  return html`<div class="shelf-pair">
-    <div class="today">
-      <h3>${trusted(icon('cube'))} Today</h3>
-      <p class="say">${today}</p>
-      <p>${how}</p>
-    </div>
-    <div class="later">
-      <h3>${trusted(icon('clock'))} Not yet</h3>
-      <p class="say">${planned}</p>
-      <p>${limits}</p>
-    </div>
-    <p class="shelf-name">${name}. ${user}</p>
-  </div>`
-}
-function jobs([situation, motivation, outcome, push, pull, anxiety, habit]) {
-  return html`<div class="pull">
-    <p class="say">
-      When ${sentence(situation)}, I want to ${sentence(motivation)}, so that
-      ${sentence(outcome)}.
-    </p>
-    <div class="pull-side toward">
-      <h3>Draws them in</h3>
-      <p>${push}</p>
-      <p>${pull}</p>
-    </div>
-    <div class="pull-side back">
-      <h3>Holds them back</h3>
-      <p>${anxiety}</p>
-      <p>${habit}</p>
-    </div>
-  </div>`
-}
-function interview([who, quote, reading, followUp, where]) {
-  return html`<div class="heard">
-    <blockquote>
-      “${quote}”
-      <footer>${who}. ${where}</footer>
-    </blockquote>
-    <div class="heard-notes">
-      <p><b>What it might mean</b>${reading}</p>
-      <p><b>Ask next</b>${followUp}</p>
-    </div>
-  </div>`
-}
-function company([identity, purpose, focus, remember, verify]) {
-  return html`<div class="letter">
-    <p class="say">${identity}</p>
-    <p>${purpose}</p>
-    <p class="letter-note"><b>What matters now</b>${focus}</p>
-    <p class="letter-note"><b>Always remember</b>${remember}</p>
-    <p class="letter-note"><b>Check first</b>${verify}</p>
-  </div>`
-}
 // Any other app: its first answer large, the rest as notes under their own names.
 function brief(app) {
   const [first, ...rest] = app.fields.slice(0, -1)
@@ -166,56 +98,23 @@ function brief(app) {
     ${rest.map(([label, , answer]) => html`<p class="letter-note"><b>${label}</b>${answer}</p>`)}
   </div>`
 }
-// Each drawing with the labels of the answers it needs, in order.
+// Drawings made here, with the labels of the answers they need, in order.
 const drawings = {
-  company: [
-    company,
-    ['Identity', 'Purpose', 'Focus', 'Constraints', 'What changes'],
-  ],
   customer: [
     customer,
     ['Buyer', 'Trigger', 'Buying criteria', 'Their words', 'Poor fit'],
   ],
-  decision: [decision, ['Question', 'Decision', 'Why']],
   design: [design, ['Headline', 'Action']],
-  interview: [
-    interview,
-    [
-      'Context',
-      'Verbatim quote',
-      'Interpretation',
-      'Follow-up',
-      'Source locator',
-    ],
-  ],
-  jobs: [
-    jobs,
-    ['Situation', 'Motivation', 'Outcome', 'Push', 'Pull', 'Anxiety', 'Habit'],
-  ],
-  offer: [offer, ['Promise', 'Terms', 'Proof', 'Next step', 'Evidence status']],
-  problem: [
-    problem,
-    ['Immediate problem', 'Cost of waiting', 'Workaround', 'Disproof'],
-  ],
-  product: [
-    product,
-    [
-      'Product',
-      'User',
-      'How it works',
-      'Limits',
-      'Available now',
-      'Planned only',
-    ],
-  ],
-  voice: [voice, ['Voice', 'Use', 'Avoid', 'Red lines']],
 }
-// `pictured` is false when the drawing needs a picture that no longer shows this example.
+// `pictured` is false when the app's picture no longer shows this example.
 export function result(app, example, { root, pictured }) {
+  if (!pictured) return brief(app)
+  if (twoWidths.includes(app.id)) return photograph(app, root)
   if (!Object.hasOwn(drawings, app.id)) return brief(app)
   const [draw, labels] = drawings[app.id]
   const answers = labels.map((label) => answerTo(app, label))
   // An app whose questions were renamed is shown like any other app.
-  if (answers.includes(undefined) || !pictured) return brief(app)
-  return draw(answers, { example, root })
+  return answers.includes(undefined)
+    ? brief(app)
+    : draw(answers, { example, root })
 }

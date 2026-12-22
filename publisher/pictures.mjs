@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { sha } from './manifest.mjs'
 import { generalPicture, shareCard } from './pages.mjs'
+import { twoWidths } from './results.mjs'
 
 const recorded = (folder) =>
   JSON.parse(readFileSync('web/' + folder + '/sources.json', 'utf8'))
@@ -22,7 +23,7 @@ export const sharePicture = (app, cards = recordedCards()) =>
     : generalPicture
 
 // The apps whose finished example is shown as a picture taken from the app.
-export const photographed = ['decision', 'design']
+export const photographed = ['design', ...twoWidths]
 export const resultHash = (app, example) =>
   sha(JSON.stringify([app.fields, example]))
 export const resultIsCurrent = (app, example, results = recordedResults()) =>

@@ -137,7 +137,6 @@ textarea{display:block;resize:vertical}
 #paper{margin:.6rem .8rem;padding:clamp(1.2rem,3vw,2.2rem);background:var(--surface);transform:rotate(-.7deg);box-shadow:0 1px 2px #0002,0 14px 40px #00000024;outline:1px solid var(--line)}
 #paper h3{font-size:1.7rem}#paper h4{margin:1.1rem 0 .15rem;color:var(--accent);font:600 1.1rem/1.3 Crimson,Georgia,serif}#paper p{white-space:pre-line}#paper h3+p{color:var(--muted);font-size:.95rem;margin-top:.3rem}
 #output{font:.97rem/1.6 ui-monospace,monospace;min-height:26rem;margin-top:.4rem}
-.approve{display:flex;align-items:center;gap:.6rem;min-height:2.75rem}.approve input{width:1.3rem;height:1.3rem;flex:none}
 #proof{display:grid;gap:.7rem;justify-items:start;margin-top:.8rem;padding-top:1.3rem;border-top:1px solid var(--line)}
 #task{padding:.9rem 1.1rem;background:var(--soft);border-radius:.9rem;white-space:pre-wrap;font-size:.98rem}
 
@@ -196,8 +195,7 @@ textarea{display:block;resize:vertical}
 <div id="paper"></div>
 <label for="output" id="outputWrap" hidden>Change any word you like.<textarea id="output" spellcheck="false"></textarea></label>
 <div class="row"><button id="editText" aria-expanded="false">Edit the text</button></div>
-<label class="approve"><input type="checkbox" id="approve"> I have read it and it is right</label>
-<div class="row"><button class="primary" id="save">Download</button><button id="copy">Copy text</button><button hidden id="transfer">Review in My Atlas</button></div>
+<div class="row"><button class="primary" id="save">Download</button><button id="copy">Copy text</button><button hidden id="transfer">Save to My Atlas</button></div>
 <div id="status" role="status"></div>
 <div id="proof"><h3>Try it in a fresh chat</h3><p id="testInstructions"></p><blockquote id="task"></blockquote><button id="copyTask">Copy this prompt</button><p id="check" class="quiet"></p></div>
 </section>
@@ -610,22 +608,13 @@ function showText(editing){
   const [,marks,heading]=block.match(/^(#{1,2}) (.+)$/)||[]
   return heading?el(marks==='#'?'h3':'h4','',heading):el('p','',block.replace(/^([ \t]*)\\/gm,'$1'))
  }))
- $('approve').checked=false;checkApproval()
+ allowSaving()
 }
-function checkApproval(){for(const id of ['save','transfer'])$(id).disabled=!$('output').value.trim()||!$('approve').checked}
+function allowSaving(){for(const id of ['save','copy','transfer'])$(id).disabled=!$('output').value.trim()}
 async function hand(name,text){
  const {ok,message}=await atlasSave.download(name,text)
  if(ok)unsaved=false
  return message
-}
-async function copy(source,from){
- const label=from.textContent
- try{await navigator.clipboard.writeText(source.value??source.innerText);from.textContent='Copied'}
- catch{
-  if(source.select)source.select();else getSelection().selectAllChildren(source)
-  from.textContent='Selected, now copy it'
- }
- setTimeout(()=>{from.textContent=label},2500)
 }
 function readDraft(text){
  const data=JSON.parse(text), empty=blank()
@@ -665,19 +654,11 @@ $('finish').onclick=finish
 $('revise').onclick=()=>{edit();$('answer').focus({preventScroll:true})}
 $('refresh').onclick=useNewText
 $('editText').onclick=()=>showText($('outputWrap').hidden)
-$('output').oninput=e=>{unsaved=true;draft.edited=e.target.value;$('approve').checked=false;checkApproval()}
-$('approve').onchange=checkApproval
+$('output').oninput=e=>{unsaved=true;draft.edited=e.target.value;allowSaving()}
 $('save').onclick=async()=>{$('status').textContent=await hand(app.file,$('output').value)}
-$('copy').onclick=e=>copy($('output'),e.currentTarget)
-$('copyTask').onclick=e=>copy($('task'),e.currentTarget)
-if(parent!==window&&window.name==='atlas-marketplace-local'&&location.protocol.startsWith('http')){
- $('transfer').hidden=false
- $('transfer').onclick=()=>{
-  if(!$('approve').checked)return
-  parent.postMessage({kind:'atlas-review',id:app.id,text:$('output').value},location.origin)
-  unsaved=false
- }
-}
+$('copy').onclick=e=>atlasCopy($('output'),e.currentTarget)
+$('copyTask').onclick=e=>atlasCopy($('task'),e.currentTarget)
+atlasKeep($('transfer'),()=>$('output').value,()=>{unsaved=false})
 atlasUnsaved.warnWhile(()=>unsaved)
 $('headline').textContent=look.headline||app.title
 $('intro').textContent=app.summary

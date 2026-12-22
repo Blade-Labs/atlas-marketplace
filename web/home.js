@@ -107,7 +107,7 @@ function search(list) {
 // The note takes the places that the last row of cards leaves open.
 function startNote(cards) {
   const open = (columns) => columns - (cards % columns)
-  return `<aside class="note filler" style="--of-three:${open(3)};--of-two:${open(2)}"><h2>One file is a good start</h2><p>When your folder grows and your AI picks the wrong file, Atlas helps it find the right one.</p><a class="btn" href="#guide">When Atlas helps</a></aside>`
+  return `<aside class="note filler" style="--of-three:${open(3)};--of-two:${open(2)}"><h2>One file is a good start</h2><p>When several files answer the same question, Atlas keeps the source and the date with each answer, so you can check.</p><a class="btn" href="#guide">When Atlas helps</a></aside>`
 }
 function aboveList(items, exact) {
   if (!exact)
@@ -243,20 +243,28 @@ function offlineCopies() {
     ${apps.length ? '<a class="btn primary" download href="artifacts/Atlas-artifacts.zip">Download all (.zip)</a>' : ''}</div>
     <div class="grid">${copies}</div>`)
 }
-// One question, asked of the same folder twice. The business is the one in the example files.
+// One picture of what Atlas is for. The business is the one in the example files.
 function guide() {
-  const files = ['prices-2026.md', 'offer.md', 'decision.md', 'prices-copy.md']
-  const asked = (picked, mark, answer, source) => `<div class="asked ${mark}">
-    <ul class="pile">${files.map((file) => `<li${file === picked ? ' class="picked"' : ''}>${file}</li>`).join('')}</ul>
-    <div class="talk"><p class="question">What does the morning tour cost?</p>
-    <p class="answer"><b>${answer}</b>${source}</p></div></div>`
+  const prices = [
+    ['prices-2026.md', '450 kr'],
+    ['website-copy.md', 'From 490 kr'],
+    ['decision.md', '590 kr, with breakfast'],
+  ]
   show(`<article class="guide"><h1>When Atlas helps</h1>
-    <p class="intro">A folder is enough while you have a few files. Atlas is for the day your AI picks the wrong one.</p>
-    <figure><div class="twice">
-    <section><h2>A folder that has grown</h2>${asked('prices-2026.md', 'wrong', '450 kr', 'It read last year’s prices and did not say so.')}</section>
-    <section><h2>The same folder with Atlas</h2>${asked('decision.md', 'right', '590 kr, with breakfast', 'From decision.md, agreed on 4 March 2027.')}</section>
-    </div><figcaption>An illustration with an invented business. It is not a test result.</figcaption></figure>
-    <p>Not sure you need it? Ask your own question both ways and compare. Atlas also shows you the exact text before it saves anything.</p>
+    <p class="intro">A folder of files is enough for many businesses. It gets harder when the files stop agreeing with each other.</p>
+    <figure><div class="scene">
+    <section class="versions"><h2>One folder, three prices</h2>
+    <ul class="pile">${prices.map(([file, price]) => `<li><span>${file}</span>${price}</li>`).join('')}</ul>
+    <p>Each was written on a different day. Which one is meant today?</p></section>
+    <section class="uses"><h2>What Atlas is for</h2>
+    <div class="talk"><p class="question">What does the morning tour cost?</p>
+    <p class="answer"><b>590 kr, with breakfast</b><span class="source">${icon('file')}decision.md</span><span class="source">${icon('clock')}4 March 2027</span></p></div>
+    <p>It keeps the source and the date with each answer, so you can check.</p>
+    <div class="talk"><p class="answer">Mark the old price as replaced? <span class="choice">Yes</span><span class="choice">Not now</span></p></div>
+    <p>It asks before it changes anything.</p>
+    <p>It works with the AI agents you already use.</p></section>
+    </div><figcaption>An illustration with an invented business. Any AI can pick the wrong file, so look at the source.</figcaption></figure>
+    <p>Not sure you need it? Ask a few of your own questions with your folder and with Atlas, and compare.</p>
     <p class="tabs"><a class="btn primary" href="#folder">Open My Atlas</a><a class="btn" href="#explore">See all apps</a></p></article>`)
 }
 function notFound() {

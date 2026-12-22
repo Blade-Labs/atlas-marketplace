@@ -1223,13 +1223,13 @@ footer a,
   outline-offset: 3px;
 }
 
-/* When Atlas helps: the same question, asked twice. */
+/* When Atlas helps: one folder with three prices, and what Atlas is for. */
 .guide {
   padding: 1.4rem 0;
 }
 .guide .intro {
   font-size: 1.25rem;
-  max-width: 40rem;
+  max-width: 42rem;
 }
 .guide figure {
   margin: 2rem 0;
@@ -1238,56 +1238,63 @@ footer a,
   color: var(--text);
   margin-top: 1rem;
 }
-.twice {
+.scene {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.4rem;
-}
-.twice h2 {
-  font-size: 1.6rem;
-  margin-bottom: 0.9rem;
-}
-.asked {
+  grid-template-columns: 1fr 1.25fr;
   color: #173e39;
-  border-radius: 1.4rem;
-  padding: clamp(1.2rem, 3vw, 2.4rem);
+  border-radius: 1.6rem;
+  overflow: hidden;
 }
-.asked.wrong {
-  --mark: #f36638;
-  background: #f7d9c4;
+.scene section {
+  padding: clamp(1.4rem, 3.4vw, 3rem);
 }
-.asked.right {
-  --mark: #2f8a63;
+.scene h2 {
+  color: inherit;
+  font-size: 1.8rem;
+  margin-bottom: 1.4rem;
+}
+.scene p {
+  color: inherit;
+}
+.versions {
+  background: #f8d999;
+}
+.uses {
   background: #cfe8df;
 }
 .pile {
   list-style: none;
-  margin: 0;
-  padding: 0 0 2.2rem;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.9rem;
+  margin: 0 0 2rem;
+  padding: 0;
 }
 .pile li {
-  background: #fffdf6 repeating-linear-gradient(#173e3930 0 2px, #0000 0 0.7rem)
-    0.9rem 2.9rem / 62% 1.6rem no-repeat;
+  width: min(17rem, 84%);
+  background: #fffdf6;
+  border-radius: 0.4rem;
+  padding: 1rem 1.2rem 1.5rem;
+  box-shadow: 0 0.5rem 1.2rem #173e3926;
+  font: 560 1.5rem/1.2 var(--title);
+  rotate: -2deg;
+}
+.pile li + li {
+  position: relative;
+  margin-top: -0.5rem;
+}
+.pile li:nth-child(2) {
+  margin-left: auto;
+  rotate: 1.6deg;
+}
+.pile li:nth-child(3) {
+  margin-left: 6%;
+}
+.pile span {
+  display: block;
+  margin-bottom: 0.4rem;
   font:
     600 0.9rem/1.2 ui-monospace,
     monospace;
-  padding: 1rem 0.9rem 3.4rem;
-  border-radius: 0.4rem;
-  box-shadow: 0 0.4rem 0.9rem #173e3920;
-  rotate: -1.6deg;
-}
-.pile li:nth-child(even) {
-  rotate: 1.2deg;
-}
-.pile .picked {
-  outline: 4px solid var(--mark);
-  scale: 1.05;
 }
 .talk p {
-  color: inherit;
   margin: 0;
   border-radius: 1.2rem;
   padding: 0.9rem 1.2rem;
@@ -1307,16 +1314,63 @@ footer a,
 .answer b {
   display: block;
   font: 560 1.6rem/1.2 var(--title);
+  margin-bottom: 0.4rem;
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 1.2rem;
+}
+.choice {
+  display: inline-block;
+  border: 1px solid #9db5a8;
+  border-radius: 1rem;
+  padding: 0.1rem 0.8rem;
+  margin-left: 0.4rem;
+}
+
+/* Two files with one name. */
+.two-files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.two-files pre {
+  height: min(22rem, 42vh);
+  overflow: auto;
+  margin: 0.4rem 0 0.9rem;
+}
+.two-files mark {
+  background: #ffe09a;
+  color: #173e39;
+}
+.working #said {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  background: var(--soft);
+}
+.working #said:not(:empty) {
+  padding: 0.4rem 0.8rem;
 }
 @media (max-width: 58rem) {
   .filler {
     grid-column: span var(--of-two);
   }
-  .twice {
+  .scene {
     grid-template-columns: 1fr;
   }
 }
 @media (max-width: 42rem) {
+  .two-files {
+    grid-template-columns: 1fr;
+  }
+  .two-files pre {
+    height: 17vh;
+  }
   .filler {
     grid-column: auto;
   }
