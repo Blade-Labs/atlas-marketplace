@@ -1,0 +1,13 @@
+{
+  "name": "atlas-marketplace",
+  "owner": { "name": "Blade Labs", "url": "https://bladelabs.io" },
+  "metadata": { "description": "Free apps for your own Claude. Each one makes something you can use today and keeps it in a folder you own." },
+  "plugins": [
+    {
+      "name": "atlas-design",
+      "source": "./plugins/atlas-design",
+      "category": "design",
+      "description": "Give Claude your website. Pick from three ideas in your own brand, get a finished page, deck or one-pager, and keep a design skill made from your taste."
+    }
+  ]
+}
