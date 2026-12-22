@@ -382,7 +382,9 @@ async function test(app, viewport, colorScheme, regression) {
     // An app asks before unsaved answers are lost. Another client of a shared browser may answer
     // the question first, and then there is nothing left to accept.
     const answeredElsewhere = () => undefined
-    context.on('dialog', (d) => d.accept().catch(answeredElsewhere))
+    // The leaving test checks that question itself.
+    if (regression !== leaving)
+      context.on('dialog', (d) => d.accept().catch(answeredElsewhere))
     const page = await context.newPage()
     if (regression) {
       const temp = mkdtempSync(join(tmpdir(), 'atlas-browser-'))
