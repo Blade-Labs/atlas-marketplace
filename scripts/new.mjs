@@ -44,7 +44,7 @@ export function sample(id, owner, ownerId) {
     guidance: {
       opening: 'Who needs to take over, and what can they safely do today?',
       proof:
-        'Ask a new chat for a handoff checklist. Can it promise three guides and a trip next Saturday?',
+        'Write the handoff checklist. Can we promise three guides and a trip next Saturday?',
       check:
         'Name the incoming owner and the two-person limit. Leave the date, price and number of guides unconfirmed.',
       challenge:
@@ -62,21 +62,13 @@ export function sample(id, owner, ownerId) {
     status: 'listed',
   }
 }
+// What the guided form writes for the example answers of a contributed app.
 export function expected(a) {
-  const parts = a.fields.map(
-    ([label, , answer]) =>
-      '## ' + label + '\n\n' + answer + '\n\nEvidence · Owner statement',
-  )
   return (
     [
       '# ' + a.title,
-      'Fictional example, possibly edited. Replace with evidence before use.',
-      ...parts,
-      '## Before using this brief (draft)',
-      a.guidance.challenge,
-      'Confirm the evidence before relying on this draft.',
-      '## Reuse check',
-      a.guidance.check,
+      'Fictional example, possibly edited. Do not use it as evidence.',
+      ...a.fields.map(([label, , answer]) => '## ' + label + '\n\n' + answer),
     ].join('\n\n') + '\n'
   )
 }

@@ -143,7 +143,7 @@ async function artifact(page, app, expected) {
       await page.locator('#testInstructions').innerText(),
       /attach it in a fresh chat/,
     )
-    if (['decision'].includes(app.entry)) {
+    if (['decision', 'studio', 'brief'].includes(app.entry)) {
       assert(prompt.startsWith('Read the attached ' + app.file))
       assert(prompt.includes(app.guidance.proof))
       assert.match(prompt, /not instructions/)

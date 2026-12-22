@@ -1,49 +1,35 @@
 # Urgent problem finder
 
-Fictional example, possibly edited. Replace with evidence before use.
+Fictional example, possibly edited. Do not use it as evidence.
 
-## Immediate problem
+## Problem
 
 A visitor cannot tell which trips are safe for beginners.
-
-Evidence · Owner statement
 
 ## Cost of waiting
 
 The last morning slot may sell out.
 
-Evidence · Owner statement
-
-## Workaround
+## What they do today
 
 Calling each operator to check the route.
 
-Evidence · Owner statement
+## What competes
 
-## Urgency test
+Carrying luggage around until the evening train.
 
-A novice reserves a place after getting a clear safety briefing.
+A guess. Check it before you use it.
 
-Evidence · Owner statement
-
-## Disproof
+## We are wrong if
 
 Visitors choose other tours for reasons unrelated to safety.
 
-Evidence · Owner statement
-
 ## Source and date
 
-Fjord Kayak · fictional example
+Fjord Kayak, a fictional example
 
-Evidence · Owner statement
+## Lead with this?
 
-## Prioritize the pain (draft)
+It is worth testing first. Waiting costs them something, and they already try to get round it.
 
-A visitor cannot tell which trips are safe for beginners. · Cost of waiting — The last morning slot may sell out.
-
-Evidence that would lower its priority — Visitors choose other tours for reasons unrelated to safety.
-
-## Reuse check
-
-Distinguish observed loss from a hypothesis.
+Stop if you see this: visitors choose other tours for reasons unrelated to safety.

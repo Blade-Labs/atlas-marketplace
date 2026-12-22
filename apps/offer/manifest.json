@@ -3,49 +3,49 @@
   "id": "offer",
   "title": "Offer builder",
   "category": "Product",
-  "summary": "What can we promise at this price? Draft an offer with clear terms and supporting proof.",
-  "minutes": 6,
+  "summary": "What can we promise at this price? Write an offer you can keep.",
+  "minutes": 3,
   "file": "offer.md",
   "keywords": "pricing proposition value terms price sales promise evidence",
   "fields": [
     [
       "Promise",
-      "Who gets what outcome?",
+      "Who gets what?",
       "First-time paddlers get a guided morning on the fjord."
     ],
     [
       "Terms",
-      "What does it cost and include?",
+      "What does it cost, and what is included?",
       "€75 per guest including equipment and instruction."
     ],
     [
       "Proof",
-      "What evidence can you show before they commit?",
+      "What can they see before they decide?",
       "A short clip of the beginner briefing and the route map."
     ],
     [
       "Next step",
-      "What can someone do next?",
+      "What should they do next?",
       "Choose a date and reserve a kayak."
     ],
     [
-      "Evidence status",
-      "Which parts still need checking?",
+      "To check",
+      "What must you check before you publish it?",
       "Confirm the price and the dates before release."
     ],
     [
       "Source and date",
-      "Where can someone check this? Use only approved material.",
-      "Fjord Kayak · fictional example"
+      "Where does this come from, and when?",
+      "Fjord Kayak, a fictional example"
     ]
   ],
   "guidance": {
     "opening": "Package a promise, a price and a reason to believe it.",
-    "proof": "Draft an offer with one next step and a list of claims to verify.",
-    "check": "Unverified terms stay out of the public copy.",
-    "challenge": "Which detail would you want someone else to check?"
+    "proof": "Turn this offer into a short web page. Use only what is ready to publish, and list what still has to be checked.",
+    "check": "The page has one next step. Anything marked as a guess stays out of it.",
+    "challenge": "Which part of this offer could you not keep if ten people said yes today?"
   },
-  "version": "1.0.1",
+  "version": "1.1.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

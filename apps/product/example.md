@@ -1,63 +1,41 @@
 # Product brief
 
-Fictional example, possibly edited. Replace with evidence before use.
-
-Keep proposed work out of current claims. Verify availability against a dated source.
+Fictional example, possibly edited. Do not use it as evidence.
 
 ## Product
 
 Fjord Kayak half-day tour
 
-Evidence · Owner statement
-
-## User
+## For
 
 Beginners who want to see the fjord from the water.
 
-Evidence · Owner statement
-
-## How it works
+## How it goes
 
 Meet at the dock, fit gear, practise and paddle with a guide.
 
-Evidence · Owner statement
-
-## Limits
+## Not included
 
 No transfers. Routes depend on weather.
 
-Evidence · Owner statement
-
-## Available now
+## Works today
 
 Book a morning tour and reserve equipment.
 
-Evidence · Owner statement
+## How we know
 
-## Evidence
+Booking page checked 8 June, a fictional check
 
-Booking page checked 8 June · fictional example
-
-Evidence · Owner statement
-
-## Planned only
+## Only planned
 
 Sunset tours and hotel pickup.
 
-Evidence · Owner statement
-
 ## Source and date
 
-Fjord Kayak · fictional example
+Fjord Kayak, a fictional example
 
-Evidence · Owner statement
+## What you can say today
 
-## Candidate for publication (draft)
+Book a morning tour and reserve equipment.
 
-Hold availability until its source is cited.
-
-Keep out of the promise — Sunset tours and hotel pickup.
-
-## Reuse check
-
-No feature appears in both lists, and each shipped item has a date or release you entered.
+Only planned, so do not promise it: sunset tours and hotel pickup.
