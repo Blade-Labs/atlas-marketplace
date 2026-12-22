@@ -2,10 +2,11 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 
 const brands = [
-  ['Crumb & Ember', 'Slow sourdough baked overnight in Leith', 'food and making'],
+  ['Crumb & Ember', 'Slow sourdough baked overnight in Leith', 'food and baking'],
   ['Harrow Vale', 'An employment law firm for people', 'advice and trust'],
   ['Tracewell', 'Logs that explain themselves, for developer teams', 'software and tools'],
   ['Kite Street', 'After-school clubs for children in Hull', 'children and community'],
+  ['Kvarn Kaffe', 'Roast coffee in small batchs for offices', 'coffee and tea'],
   ['Heavy Keys', 'we move pianos up stairs, and tune them after if u want', 'moving and transport'],
   ['Fourteen Chairs', 'A barber shop in Bristol', 'hair and beauty'],
   ['Dry Socks', 'Plumbers who answer the phone', 'building and repair'],
@@ -115,7 +116,7 @@ module.exports = async function testDesign(p, root, out) {
     assert.deepEqual(await p.locator('#directions .frame:not(.phone) .mock').evaluateAll((all) => all.map((node) => [...new Set([...node.querySelectorAll('.art svg text')].map((letter) => letter.textContent))].sort().join(''))), ['RW', 'RW', 'RW', 'RW'])
 
     // The user's colours lead all four looks, and the one they refused is in none
-    assert.equal(await text('#heard'), 'All four use brown and cream. We keep out blue.')
+    assert.equal(await text('#heard'), 'All four use brown and cream. We keep out blue. We could not use: van.')
     for (const i of [0, 1, 2, 3]) {
       await click(`[data-index="${i}"]`)
       for (const id of ['#bg', '#fg', '#hi', '#support']) assert(!isBlueish(await value(id)), i + ' ' + id)
@@ -137,13 +138,49 @@ module.exports = async function testDesign(p, root, out) {
       for (const id of ['#bg', '#fg', '#hi']) assert(!isBlueish(await value(id)), i + ' ' + id)
     }
 
+    // One general word is not enough for a picture, on the page or in the file
+    await click('#reset')
+    await p.fill('#answer', 'Knuta')
+    for (const line of ['we repair old accordions and send them back playing', 'beautiful websites', 'a shop for golf clubs', 'engineers who fix organs']) {
+      await p.fill('#line', line)
+      assert.match(await text('#why'), /We have no picture for this yet/, line)
+      assert(await p.locator('#closest').isVisible())
+      assert(await p.locator('#directions .art svg text').count(), line)
+    }
+    await p.fill('#line', 'we repair old accordions and send them back playing')
+    assert.match(await exported(), /the brand’s initials, K/)
+
+    // "Not black" keeps out nearly black as well, in every look and in the file
+    await p.fill('#colours', 'dark red, wood, not black')
+    assert.equal(await text('#heard'), 'All four use dark red. We keep out black. We could not use: wood.')
+    const lightness = (hex) => (Math.min(...parts(hex)) + Math.max(...parts(hex))) / 510
+    for (const [said, isFine] of [
+      ['dark red, wood, not black', (hex) => lightness(hex) >= 0.22],
+      ['not black', (hex) => lightness(hex) >= 0.22],
+      ['green, not black', (hex) => lightness(hex) >= 0.22],
+      ['yellow and grey, no black', (hex) => lightness(hex) >= 0.22],
+      ['navy, not white', (hex) => lightness(hex) <= 0.93],
+      ['not blue', (hex) => !isBlueish(hex)],
+    ]) {
+      await p.fill('#colours', said)
+      for (const i of [0, 1, 2, 3]) {
+        await click(`[data-index="${i}"]`)
+        const table = (await exported()).split('## Colour')[1].split('## Type')[0]
+        for (const hex of table.match(/#[\da-f]{6}\b/g)) assert(isFine(hex), said + ', look ' + i + ': ' + hex)
+      }
+      assert((await worstContrast()) >= 4.5, said)
+    }
+    assert((await exported()).includes('- Keep out blue, and anything'))
+
     // Nothing is chosen for the user, and the file says so
     await click('#reset')
     await p.fill('#answer', 'Oxbow')
     assert.equal(await p.locator('#directions [aria-pressed=true]').count(), 0)
     assert.match(await text('#recipe'), /until you choose one/)
+    assert.equal(await text('#current'), 'Your file uses Field journal until you choose')
     assert((await exported()).includes('Default look, not changed by the user'))
     await click('[data-index="1"]')
+    assert.equal(await text('#current'), 'Oxbow · Blueprint')
     assert((await exported()).includes('Picked by the user from four directions'))
     await p.fill('#line', 'After-school clubs for children in Hull')
 
@@ -170,7 +207,7 @@ module.exports = async function testDesign(p, root, out) {
 
     // Colour codes get their jobs, and unreadable pairs are repaired
     await p.fill('#colours', 'nothing here')
-    assert.match(await text('#heard'), /No colour in that we know/)
+    assert.match(await text('#heard'), /We could not use: nothing, here\. Try words like brown/)
     await p.fill('#colours', '#0a3d62 #F6B93B #fff')
     await click('[data-index="0"]')
     assert.deepEqual([await value('#bg'), await value('#fg'), await value('#hi')], ['#ffffff', '#0a3d62', '#f6b93b'])
