@@ -31,11 +31,17 @@ The subject carries the charm: a thing everyone knows, with one surprising chang
 
 ### The shelf: for a marketplace, shop, catalogue or gallery
 
-- **Header** as above, with search when there are more than about 20 items.
-- **Top third at most**: a headline of 2 to 6 words, 56 to 72px, that names what the visitor can get done here, one sentence, and the way to choose. No large separate picture.
-- **The rest of the first screen**: at least four real items, large, each with its own picture, name, what it answers and one true result. The next row shows at the bottom edge, so that people see there is more.
-- The items are made with the same care as the subject of a calm hero. Together they look like one collection somebody would want to own.
-- One item reacts at once when touched, so that people understand by doing.
+There is no hero. The cards are the page, and the card is what you design.
+
+- **Header**, 64px.
+- **One slim strip**, 120px at most: a headline of 2 to 6 words at 36 to 48px and one short sentence beside or under it. With more than about 12 items, a search field or groups go here too. No picture and no big button in this strip.
+- **Then the cards**, in an even grid, all the same size. Twelve items are twelve cards: four across at 1280, three on a tablet, one or two on a phone. At 1280 by 800 at least eight whole cards show, and the third row has begun.
+- **Every card is a clear object with an edge**: its own surface, one picture that fills the top half or more, the name, the question it answers or what it gives, one true result, and the price or "Free" when that differs between cards. The whole card can be pressed and shows it on hover.
+- **Same skeleton, different picture.** The name, text and result sit in the same place on every card, so that the eye can compare. The pictures share one light, angle and family of colours, and no two could be swapped.
+- No item gets a bigger card, a slider or a demonstration on this page unless the owner asks for a featured one. Trying it out belongs on the item's own page.
+- After the cards: how it works in one short row, how to add your own if that exists, the footer. Nothing else.
+
+Design one card until it is so good that somebody would want to collect the set. Then make the other eleven to the same standard.
 
 ### Others
 - **The scene**, for a place, an event or a story: a complete place or poster fills the screen, the name sits in its quiet part, one line and one button.

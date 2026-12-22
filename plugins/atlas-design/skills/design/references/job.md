@@ -21,7 +21,7 @@ These are starting points. The five answers win over the table.
 | What it is | What the visitor came to do | The first screen must | Then |
 |---|---|---|---|
 | **One product** | understand it and judge if it is for them | say what it does and show it: the calm hero, or the product very large | how it works, proof, the main worry, action |
-| **Marketplace, shop, catalogue** | find the right thing among many, and trust it | already show real items they can open. A short headline and a way to choose take the top third at most. The items are the picture | items grouped by the visitor's problem, one item shown working, what they get and what it costs, how to add your own |
+| **Marketplace, shop, catalogue** | find the right thing among many, and trust it | be the cards. No hero: a slim strip with a headline, then an even grid with a card for every item | how it works in one row, how to add your own |
 | **Service, local business** | know if you do this, here, soon, and reach you | say what, where and when, with the way to book in sight | how it goes, prices or how pricing works, real work, contact |
 | **Place: hotel, restaurant, venue** | feel what it is like and check a date | a full scene of the place, with dates or booking | rooms or menu, getting there, practical facts |
 | **Event** | decide to go | what, when, where, who, and the ticket | programme, people, practical facts |
@@ -38,9 +38,9 @@ Use this for marketplaces, shops, galleries and lists.
 - Real items are visible without scrolling, on the phone too. With up to about 20, show them all. With more, lead with groups and a search field.
 - Each item says what the visitor gets, in their words: the question it answers or the thing it makes, with a true example of the result. A name alone is not enough.
 - Each item has its own picture that shows what it is. No picture is used twice, and items can be told apart from across the room. They still belong to one family: same light, same angle, same ground.
-- Items need not be equal. Give one or two more room when more people need them.
+- One card for every item, all the same size, so that they can be compared. A featured item is the owner's decision, never yours.
 - Opening an item takes one press, and the whole card can be pressed.
-- The striking idea lives in the items: in how they look, sit together and react. It must not push them off the first screen.
+- The striking idea lives in the card: what it is made of, what its picture shows, how it answers a touch. It never becomes a hero above the cards.
 
 ## Check the result
 

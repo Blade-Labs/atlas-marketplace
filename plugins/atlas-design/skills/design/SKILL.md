@@ -33,10 +33,14 @@ Tell the user in a few lines what they do, what the visitor comes to do, what th
 
 All three do the same job for the visitor. Think of twelve ideas, one sentence each, drop those that get in the way of the job, and keep the best three. An idea is the one thing a visitor would still remember tomorrow. If the sentence describes a layout, it is not an idea yet.
 
-When you keep the look, all three belong unmistakably to this company. With a new look, each is its own complete world. Either way they differ in what leads:
+When you keep the look, all three belong unmistakably to this company. With a new look, each is its own complete world. Either way they differ in what leads.
+
+For one product, a service, a place or a deck, choose from:
 - a real moment from the product, made huge;
 - one familiar object, changed in one surprising way that tells the promise;
 - the thing itself or its place, as a whole scene.
+
+For a marketplace, shop, catalogue or gallery, nothing leads but the cards. All three ideas show the same full grid, one card for every item, and differ in what a card is: what it is made of, what its picture shows, its type and colour.
 
 Take the layout from the job, not from the idea. People came for something they can use tomorrow, not for three posters.
 
