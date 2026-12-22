@@ -3,7 +3,9 @@ module.exports = async (p, root, out) => {
   const errors = []
   p.on('pageerror', (e) => errors.push(e.message))
   const click = (s) => p.locator(s).first().click()
-  const gone = () => p.waitForFunction(() => !location.hash.startsWith('#app/'))
+  // Answered in the page: other sessions of a shared browser can close a real dialog first.
+  const agree = () => p.evaluate(() => void (window.confirm = () => true))
+  const page = (id) => 'apps/' + id + '/index.html'
   await p.goto(root)
   await p.evaluate(() => {
     localStorage.clear()
@@ -14,15 +16,15 @@ module.exports = async (p, root, out) => {
   const listingLinks = () =>
     cards.evaluateAll((links) => links.map((link) => link.getAttribute('href')))
   assert.deepEqual((await listingLinks()).slice(0, 3), [
-    '#app/design',
-    '#app/customer',
-    '#app/decision',
+    page('design'),
+    page('customer'),
+    page('decision'),
   ])
   assert.equal(
     await p
-      .getByRole('link', { name: 'Try a design example' })
+      .getByRole('link', { name: 'See a finished one' })
       .getAttribute('href'),
-    '#app/design/sample',
+    page('design') + '#example',
   )
   const search = p.getByRole('searchbox', { name: 'Search apps' })
   for (const [query, id] of [
@@ -41,8 +43,8 @@ module.exports = async (p, root, out) => {
     await search.fill(query)
     const links = await listingLinks()
     if (query.trim().toLowerCase().endsWith('.md'))
-      assert.deepEqual(links, ['#app/' + id], query)
-    else assert(links.includes('#app/' + id), query)
+      assert.deepEqual(links, [page(id)], query)
+    else assert(links.includes(page(id)), query)
     if (id === 'company')
       assert.equal(
         await p
@@ -55,7 +57,7 @@ module.exports = async (p, root, out) => {
   await click('.memory-start a')
   await p
     .locator('dialog details summary')
-    .filter({ hasText: 'existing folder' })
+    .filter({ hasText: 'folder you already have' })
     .click()
   await p.waitForSelector('#setupMemory')
   assert.match(
@@ -67,26 +69,24 @@ module.exports = async (p, root, out) => {
   await p.goBack()
   await p.waitForSelector('#modal', { state: 'hidden' })
   assert.equal(await search.inputValue(), 'start my AI memory')
-  await search.fill('match my brand')
-  await click('#list a[href="#app/design"]')
-  await click('#simple summary')
-  const answer = p.locator('#simple textarea').first()
-  await answer.fill('Private unsubmitted draft')
-  await click('dialog a[href="#app/design/sample"]')
-  await p.waitForSelector('.sampleText')
-  assert(
-    !(await p.locator('dialog').innerText()).includes(
-      'Private unsubmitted draft',
-    ),
-  )
-  await p.goBack()
-  await p.waitForSelector('#start')
-  assert.equal(await answer.inputValue(), 'Private unsubmitted draft')
-  await answer.fill('')
-  await p.keyboard.press('Escape')
-  await gone()
-  assert.equal(await search.inputValue(), 'match my brand')
-  await search.fill('')
+  // Back from an app's page returns to the front page.
+  await click('#list a[href="' + page('company') + '"]')
+  await p.waitForURL(root + '/' + page('company'))
+  await p.goBack({ waitUntil: 'commit' })
+  await p.waitForSelector('#list')
+  // Addresses from before every app had its own page.
+  for (const [old, now] of [
+    ['#app/design', page('design')],
+    ['#app/decision/sample', page('decision') + '#example'],
+  ]) {
+    await p.goto('about:blank')
+    await p.goto(root + '/' + old)
+    await p.waitForURL(root + '/' + now)
+  }
+  await p.goto(root + '/#app/no-such-app')
+  await p.getByRole('heading', { name: 'This page is gone' }).waitFor()
+  await p.goto(root + '/#explore')
+  await p.waitForSelector('#list')
   await click('.mark')
   await click('#saved')
   await p.waitForSelector('.lead')
@@ -104,9 +104,9 @@ module.exports = async (p, root, out) => {
     'decision',
     'interview',
   ]) {
-    await click('a[href="#app/' + id + '"]')
-    await click('#start')
-    const f = p.frameLocator('dialog iframe')
+    await click('a[href="' + page(id) + '"]')
+    await click('a.start')
+    const f = p.frameLocator('iframe')
     await f.locator('#example').click()
     await f.locator('#finish').click()
     await f.locator('#approve').check()
@@ -129,7 +129,22 @@ module.exports = async (p, root, out) => {
     if (id === 'customer')
       assert((await p.innerText('.content')).includes('offer.md'))
     await click('.close')
-    await gone()
+    // The app is still there with its answers, so the same file can be saved again.
+    if (id === 'offer') {
+      await f.locator('#transfer').click()
+      await p.locator('.output').fill(draft + 'One more line')
+      await agree()
+      await click('#keep')
+      await p.waitForSelector('#downloadSaved')
+      assert(
+        await p.evaluate(() =>
+          JSON.parse(localStorage.atlasFiles).offer.endsWith('One more line'),
+        ),
+      )
+    }
+    await p.goto(root + '/' + page(id))
+    assert(await p.locator('#kept').isVisible())
+    await p.goto(root)
     console.log(id, 'reviewed and saved')
   }
   await click('#folder')
@@ -152,9 +167,8 @@ module.exports = async (p, root, out) => {
     'v2',
   )
   await click('.close')
-  await p.goto(root + '/#app/offer')
-  await click('#start')
-  const f = p.frameLocator('dialog iframe')
+  await p.goto(root + '/apps/offer/start/index.html')
+  const f = p.frameLocator('iframe')
   await f.locator('#example').click()
   const concurrent = await p.context().newPage()
   await concurrent.goto(root)
@@ -167,7 +181,7 @@ module.exports = async (p, root, out) => {
   await f.locator('#finish').click()
   await f.locator('#approve').check()
   await f.locator('#transfer').click()
-  p.once('dialog', (d) => d.accept())
+  await agree()
   await click('#keep')
   assert((await p.innerText('.feedback')).includes('changed'))
   assert.equal(

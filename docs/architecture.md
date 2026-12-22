@@ -28,8 +28,31 @@ The pipeline and the public catalog have different trust levels. Templates and r
 
 The independent technical review identified mutable owner names, approval timing, reserved filenames, inactive skill export, origin isolation and rights as risks. They have explicit controls. This review grants no human publication approval.
 
+## Pages, the frame and the switch
+
+Every listed app has two static pages. `/apps/<id>/` is its shop window and is complete without JavaScript. `/apps/<id>/start/` is where the app runs. publisher/pages.mjs writes both from the manifest and the example. Hand-written words for the ten first-party apps live in publisher/pitches.mjs. Any other app is presented from its manifest alone, with a colour chosen from its ID.
+
+**The app runs in a frame that fills the start page.** Opening the app file directly would be simpler, but then the app would have to write to My Atlas itself. In a frame it can only offer finished text to the page around it. That page accepts a message only from its own frame, on its own origin, for its own app and under 300,000 characters. It then shows the exact text, and nothing is saved until the user presses Save. The frame has the same origin as the page, so it is a boundary for reviewed templates, not a sandbox for unknown code. Contributors still supply data only.
+
+**Text is escaped in one place.** publisher/html.mjs escapes every value put in a page. Only drawings from this repository pass through `trusted`. The example's colours reach a style attribute only as six-digit hex values.
+
+**Shared scripts.** web/markup.js, web/art.js and web/prompts.js are used by the publisher and by browsers. The build drops the word `export` so that browsers get ordinary scripts and the front page still opens straight from a folder.
+
+**Addresses.** Links between pages are relative and name `index.html`, so the site works under any path. The canonical address, the sitemap and the share pictures use one constant in publisher/site.mjs, `https://marketplace.bladelabs.io`. It is a proposal and is not live. On the live address the page tidies `index.html` out of the address bar.
+
+| Build setting | Default | Effect |
+| --- | --- | --- |
+| `MARKETPLACE_URL` | the proposed address | The address in canonical links, share tags and the sitemap |
+| `MARKETPLACE_VISIBILITY` | private | Only the exact word `public` lets search engines list the site |
+
+A private build marks the front page, app pages and start pages noindex, and robots.txt turns all crawlers away. This asks search engines to stay out. It does not stop anyone who has the address. A public build lists the front page and the app pages. The start pages stay noindex, and robots.txt keeps the plain app files out.
+
+**Pictures from the apps.** `node scripts/app-pictures.mjs` takes pictures of three built apps. The scenes of Customer profile and Decision record go into publisher/scenes as plain SVG shapes, for the opening. The finished decision, wide and tall, and the finished design go into web/results. The page shows pictures and not a live frame, so it is complete without JavaScript and the Decision picture is never cut down to fit.
+
+**Share pictures.** Social sites do not take SVG, so `node scripts/share-pictures.mjs` photographs a card for each first-party app into web/share. The build publishes only the pictures in its own list. Another app gets the general picture. A test fails when a headline or drawing has changed since the pictures were drawn. It does not notice a change to the styles.
+
 ## Ownership and migration
 
-The ten imported records use the pilot account as a provisional maintainer and 1.0.0 as their first manifest versions. Confirm rights and permanent ownership before publishing. The Design quick form uses the listing's questions. Its specialized interactive renderer has its own six design controls and compositions. Existing bookmarks and local files keep their keys. An origin change requires user export and import. Never transfer browser storage silently.
+The ten imported records use the pilot account as a provisional maintainer and 1.0.0 as their first manifest versions. Confirm rights and permanent ownership before publishing. The Design app's specialized interactive renderer has its own six design controls and compositions. Existing bookmarks and local files keep their keys. Old `#app/<id>` and `#app/<id>/sample` links lead to the new pages. An origin change requires user export and import. Never transfer browser storage silently.
 
 Use the protected baseline procedure in CI.md for changes to templates, licenses, workflow files or the site itself. An owner-approved production revision must resolve the domain, terms, independent code owners and support contact. GitHub enforces branch and environment rules outside the codebase. Report unavailable or unverified protections before enabling automation.

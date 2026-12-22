@@ -11,14 +11,26 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { zipSync } from 'fflate'
 import { loadDirectory, sha, requireThat } from './manifest.mjs'
+import {
+  appPage,
+  frontPage,
+  generalPicture,
+  robots,
+  sitemap,
+  startPage,
+} from './pages.mjs'
+import { siteSettings } from './site.mjs'
 
 // A reviewed set of static files. Directory contents never determine what gets published.
 const assets = [
-  'index.html',
-  'app.js',
-  'handoff.js',
+  'theme.js',
+  'files.js',
+  'shelf.js',
+  'home.js',
+  'page.js',
+  'start.js',
   'style.css',
-  'art.js',
+  'page.css',
   'assets/atlas.css',
   'assets/lockup.svg',
   'assets/lockup-dark.svg',
@@ -32,7 +44,26 @@ const assets = [
   'fonts/inter-normal.woff2',
   'fonts/quicksand-normal.woff2',
   'fonts/quicksand-LICENSE.txt',
+  'results/decision-narrow.png',
+  'results/decision-wide.png',
+  'results/design-wide.png',
+  generalPicture,
+  'share/company.png',
+  'share/customer.png',
+  'share/decision.png',
+  'share/design.png',
+  'share/interview.png',
+  'share/jobs.png',
+  'share/offer.png',
+  'share/problem.png',
+  'share/product.png',
+  'share/voice.png',
 ]
+// The publisher imports these files. Browsers get them as ordinary scripts, so that the
+// front page also opens straight from a folder.
+const sharedScripts = ['markup.js', 'art.js', 'prompts.js']
+const asScript = (path) =>
+  Buffer.from(readFileSync('web/' + path, 'utf8').replace(/^export /gm, ''))
 const scriptData = (obj) =>
   JSON.stringify(obj).replaceAll('<', '\\u003c').replaceAll('>', '\\u003e')
 function standalone(app, files, edition = 'browser') {
@@ -69,7 +100,7 @@ function standalone(app, files, edition = 'browser') {
   )
 }
 
-export function build(records, revision = 'local') {
+export function build(records, revision = 'local', site = siteSettings()) {
   requireThat(
     revision === 'local' || /^[a-f0-9]{40}$/.test(revision),
     'Bad release revision',
@@ -77,6 +108,7 @@ export function build(records, revision = 'local') {
   const files = Object.fromEntries(
     assets.map((path) => [path, readFileSync('web/' + path)]),
   )
+  for (const path of sharedScripts) files[path] = asScript(path)
   const apps = [],
     examples = Object.create(null),
     bundles = {},
@@ -111,6 +143,20 @@ export function build(records, revision = 'local') {
       example: sha(example),
     })
   }
+  for (const app of apps) {
+    const own = 'share/' + app.id + '.png'
+    const picture = assets.includes(own) ? own : generalPicture
+    const folder = 'apps/' + app.id + '/'
+    files[folder + 'index.html'] = Buffer.from(
+      appPage(site, app, apps, examples[app.id], picture),
+    )
+    files[folder + 'start/index.html'] = Buffer.from(
+      startPage(site, app, picture),
+    )
+  }
+  files['index.html'] = Buffer.from(frontPage(site))
+  files['sitemap.xml'] = Buffer.from(sitemap(site, apps))
+  files['robots.txt'] = Buffer.from(robots(site))
   files['catalog.json'] = Buffer.from(JSON.stringify(apps, null, 2) + '\n')
   files['catalog.js'] = Buffer.from(
     'const apps=' +

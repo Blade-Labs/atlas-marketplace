@@ -175,59 +175,57 @@ async function artifact(page, app, expected) {
   if (app.id === 'decision') await decision(page, url)
 }
 async function marketplace(page, app, expected, first) {
-  await page.goto(origin + '/#app/' + app.id + '/sample')
-  await page.waitForSelector('.sampleText')
-  if (first) {
-    await page.reload()
-    await page.waitForSelector('.sampleText')
-    await audit(page, 'sample')
-  }
-  await size(page, 'sample')
+  const address = origin + '/apps/' + app.id + '/'
+  await page.goto(address)
+  const text = await page.locator('main').innerText()
+  assert(
+    !/\bMCP\b|\bhost\b|\bedition\b|provenance/i.test(text),
+    'Builder words',
+  )
+  await page.locator('.start').first().waitFor()
+  await size(page, 'app page')
+  await audit(page, app.id + ' page')
+  await page.locator('.whole-file summary').click()
   assert.equal(await page.textContent('.sampleText'), expected.toString())
-  const sample = await download(page, page.locator('#sampleDownload'), app.file)
-  assert(sample.equals(expected))
+  // The build answers these requests from memory, where a linked download cannot be read.
+  const link = page.locator('#sampleDownload')
+  assert.equal(await link.getAttribute('download'), app.file)
+  assert.equal(
+    await link.evaluate((a) => a.href),
+    origin + '/examples/' + app.id + '.md',
+  )
   assert.equal(await page.evaluate(() => localStorage.atlasFiles), undefined)
-  if (app.id === 'decision') {
-    const picture = page.frameLocator('.inlineSample').locator('#inlineSample')
-    await picture.waitFor()
-    const overflow = await picture.evaluate(async () => {
-      await document.fonts.ready
-      return document.documentElement.scrollHeight - innerHeight
-    })
-    assert(overflow <= 1, 'The decision picture scrolls inside the sample')
-  }
-  if (app.entry === 'design') {
-    await page.frameLocator('.inlineSample').locator('#inlineSample').waitFor()
-    await page.locator('#buildMine').click()
-    await page.frameLocator('dialog iframe').locator('#example').waitFor()
-    await page.locator('#leave').click()
-  } else await page.locator('dialog a[href="#app/' + app.id + '"]').click()
-  await page.waitForSelector('#start')
-  assert.equal(await page.textContent('#modalTitle'), app.title)
-  await size(page, 'listing')
-  const prompt = page.locator('dialog #prompt').locator('..').locator('pre')
-  const research = await prompt.textContent()
+  for (const details of await page.locator('.other-ways details').all())
+    await details.locator('summary').click()
+  await size(page, 'open app page')
+  await audit(page, app.id + ' open page')
+  const research = await page.locator('.other-ways pre').nth(1).textContent()
   for (const tool of ['atlas_index', 'atlas_search', 'atlas_fetch'])
     assert(research.includes(tool))
   assert(!research.includes('atlas_write'))
-  if (first) await audit(page, 'listing')
-  await page.locator('#simple summary').click()
-  await page.locator('#sample').click()
-  await page.locator('#simple form button').click()
-  const quick = await page.locator('.output').inputValue()
-  for (const [, , answer] of app.fields)
-    assert(quick.includes(answer), 'Missing quick form answer')
-  await page.locator('#back').click()
-  await page.locator('#start').press('Enter')
-  const frame = page.frameLocator('dialog iframe')
+
+  await page.locator('.start').first().press('Enter')
+  await page.waitForURL(address + 'start/index.html')
+  await size(page, 'start page')
+  const frame = page.frameLocator('iframe')
+  // Nothing but the app in the frame can hand text to the page.
+  await page.evaluate(
+    (id) => postMessage({ kind: 'atlas-review', id, text: 'Forged' }, '*'),
+    app.id,
+  )
   await example(frame)
-  await size(frame, 'embedded review')
+  assert(!(await page.locator('#modal').isVisible()))
+  await size(frame, 'app in its page')
   await frame.locator(app.entry === 'design' ? '#atlas' : '#transfer').click()
   const output = page.locator('.output')
   await output.waitFor()
   assert.equal(await output.inputValue(), expected.toString())
   await size(page, 'transfer')
-  const write = await prompt.textContent()
+  const write = await page
+    .locator('#modal details')
+    .filter({ hasText: 'Save it to your Atlas Library' })
+    .locator('pre')
+    .textContent()
   assert(
     write.includes(
       app.entry === 'design' ? 'atlas_write_instructions' : 'atlas_write ',
@@ -276,8 +274,14 @@ async function marketplace(page, app, expected, first) {
     await checkZip(app.path)
   }
   await page.keyboard.press('Escape')
-  await page.waitForURL(origin + '/#explore')
+  await page.locator('#modal').waitFor({ state: 'hidden' })
+  await page.locator('.working-bar a').first().click()
+  await page.waitForURL(address + 'index.html')
+  await page.locator('#kept a').click()
+  await page.locator('#zip').waitFor()
   if (first) {
+    await page.keyboard.press('Escape')
+    await page.waitForURL(origin + '/index.html#explore')
     await size(page, 'market')
     await audit(page, 'market')
     await page.keyboard.press('/')
@@ -289,6 +293,45 @@ async function marketplace(page, app, expected, first) {
   }
 }
 
+// Answers every request from the build, as if the site lived at `base`.
+async function serve(context, base = '/') {
+  await context.route('**/*', (route) => {
+    const request = route.request()
+    const url = new URL(request.url())
+    const path = url.pathname
+      .slice(base.length)
+      .replace(/(^|\/)$/, '$1index.html')
+    if (
+      url.origin === origin &&
+      url.pathname.startsWith(base) &&
+      request.method() === 'GET' &&
+      !url.search &&
+      files.has(path)
+    ) {
+      return route.fulfill({ path: new URL(path, dist).pathname })
+    }
+    failures.add('Unexpected request ' + url.origin + url.pathname)
+    return route.abort()
+  })
+}
+// The pages are complete without scripts, and work when the site lives deep in another one.
+async function withoutScript() {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  await serve(context, '/some/where/')
+  const page = await context.newPage()
+  for (const app of catalog) {
+    await page.goto(origin + '/some/where/apps/' + app.id + '/')
+    assert(await page.locator('#example').isVisible())
+    assert(await page.locator('.sampleText').count())
+    await page.locator('.next-app').first().click()
+    assert(await page.locator('.opening h1').isVisible())
+    await page.goBack({ waitUntil: 'commit' })
+    await page.locator('.start').first().click()
+    await page.waitForURL('**/some/where/apps/' + app.id + '/start/index.html')
+    assert(await page.locator('iframe').isVisible())
+  }
+  await context.close()
+}
 async function test(app, viewport, colorScheme, regression) {
   const mobile = viewport.width < 500
   const context = await browser.newContext({
@@ -301,21 +344,7 @@ async function test(app, viewport, colorScheme, regression) {
   })
   try {
     context.setDefaultTimeout(8000)
-    await context.route('**/*', (route) => {
-      const request = route.request()
-      const url = new URL(request.url())
-      const path = url.pathname.slice(1) || 'index.html'
-      if (
-        url.origin === origin &&
-        request.method() === 'GET' &&
-        !url.search &&
-        files.has(path)
-      ) {
-        return route.fulfill({ path: new URL(path, dist).pathname })
-      }
-      failures.add('Unexpected request ' + url.origin + url.pathname)
-      return route.abort()
-    })
+    await serve(context)
     await context.routeWebSocket('**/*', (socket) => {
       failures.add('Unexpected socket')
       return socket.close()
@@ -374,6 +403,7 @@ try {
     ]) {
       if (fn) await test(null, { width: 1440, height: 900 }, 'light', fn)
     }
+    await withoutScript()
     assert.deepEqual([...failures], [])
     console.log('Additional guided workflow regressions passed')
   }
