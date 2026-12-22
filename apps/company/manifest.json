@@ -4,48 +4,48 @@
   "title": "Company snapshot",
   "category": "Strategy",
   "summary": "Why do I keep explaining my business? Write a short introduction for your next chat.",
-  "minutes": 4,
+  "minutes": 3,
   "file": "company.md",
   "keywords": "who we are business context start your AI memory folder company introduction",
   "fields": [
     [
-      "Identity",
-      "What is your company and where do you work?",
+      "Who we are",
+      "What is it called, what do you do, and where?",
       "Fjord Kayak, a small tour operator in Bergen."
     ],
     [
-      "Purpose",
-      "Why do you exist?",
+      "Why we exist",
+      "Why did you start it?",
       "Make the fjord accessible to new paddlers."
     ],
     [
-      "Focus",
-      "What matters most this season?",
+      "What matters now",
+      "What matters most right now?",
       "Filling weekday morning tours."
     ],
     [
-      "Constraints",
-      "What should your AI remember?",
+      "Always remember",
+      "What must your AI never forget?",
       "We have two guides and cannot promise a route before checking the weather."
     ],
     [
-      "What changes",
-      "What should a new chat verify before acting?",
+      "Check first",
+      "What must it check with you before it acts?",
       "Check the latest availability sheet before quoting dates."
     ],
     [
       "Source and date",
-      "Where can someone check this? Use only approved material.",
-      "Fjord Kayak · fictional example"
+      "Where does this come from, and when?",
+      "Fjord Kayak, a fictional example"
     ]
   ],
   "guidance": {
     "opening": "Write the introduction you keep repeating in every new chat.",
-    "proof": "Suggest a plan for next week based only on the stated context.",
-    "check": "Check constraints before adding commitments.",
-    "challenge": "Which detail would you want someone else to check?"
+    "proof": "Suggest a plan for next week. Use only the introduction, and ask me first about anything it tells you to check.",
+    "check": "The plan fits what matters now, respects what to remember and asks before it promises anything.",
+    "challenge": "What do you still explain in every new chat that is missing here?"
   },
-  "version": "1.0.1",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

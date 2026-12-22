@@ -10,6 +10,8 @@ Tom: I still think June is too early, the docs are not ready
 Lea: ok let's go with June, because the partners are waiting
 Tom: Who tells the partners?`
 
+const threads = require('./decision-threads.json')
+
 module.exports = async function testDecision(p, url) {
   const click = (selector) => p.locator(selector).click()
   const canvas = () => p.innerText('#canvas')
@@ -25,6 +27,17 @@ module.exports = async function testDecision(p, url) {
     await click('#cite')
     await fits()
   }
+  // Real key presses, because a field can take a filled value and still refuse a keyboard.
+  const type = async (selector, text) => {
+    await click(selector)
+    await p.keyboard.press('ControlOrMeta+a')
+    await p.keyboard.type(text)
+  }
+  const blanks = () => p.locator('#canvas .ghost').count()
+  const warns = () =>
+    p.evaluate(
+      () => !dispatchEvent(new Event('beforeunload', { cancelable: true })),
+    )
   const file = async () => {
     await click('#finish')
     await fits()
@@ -43,12 +56,76 @@ module.exports = async function testDecision(p, url) {
     return path
   }
 
+  let text
+  // A real group chat: times and names become who and when, and a change of mind counts.
+  const { text: shop } = threads.find((t) => t.name === 'web shop, WhatsApp')
+  await paste(shop)
+  assert.match(
+    await canvas(),
+    /doing the shopify thing[^]*Marek and Priya\s+14\/12[^]*Shopify, 39 a month\s+Nobody here can fix wordpress/,
+  )
+  assert(!(await canvas()).includes('Seen differently'))
+  assert(!(await p.innerText('#left')).includes('09:'))
+  assert((await blanks()) <= 2)
+  assert(await warns())
+
+  // An unsure reading asks. One press on the right line fills in the rest.
+  const { text: clinic } = threads.find((t) => t.name.startsWith('clinic'))
+  await paste(clinic)
+  assert(!(await canvas()).includes('Simplybook'))
+  assert((await blanks()) <= 2)
+  assert(await p.locator('#lines button').first().evaluate((b) => b === document.activeElement))
+  assert.match(await p.innerText('#restored'), /Is it this one\?/)
+  await p.keyboard.press('Enter')
+  assert.match(await canvas(), /Olu[^]*Simplybook/)
+  assert.equal(await p.locator('#choices [aria-pressed=true]').count(), 0)
+  assert.match(await p.innerText('#question'), /agreed, or still a proposal/)
+  await click('#agreed')
+  assert.match(await file(), /Agreed: Simplybook\n/)
+  // The finish is a page to read beside the picture. The text can still be edited.
+  assert(await p.locator('#picture').isVisible())
+  assert.match(await p.innerText('#paper'), /Decision record[^]*Agreed: Simplybook/)
+  assert(!(await p.innerText('#paper')).includes('##'))
+  assert(!(await p.locator('#output').isVisible()))
+  await click('#editText')
+  await p.locator('#output').press('ControlOrMeta+End')
+  await p.keyboard.type('Ask Hana first')
+  await click('#editText')
+  assert.match(await p.innerText('#paper'), /Ask Hana first/)
+
+  // An opinion that is pressed stays one user's view until the user says it is agreed.
+  await paste(threads.find((t) => t.name.startsWith('label design')).text)
+  await p.locator('#leftLines .line', { hasText: 'blue one' }).click()
+  await p.getByRole('button', { name: 'What we chose', exact: true }).click()
+  assert.match(await canvas(), /Raised by\s+Femi[^]*Agreed, or still a proposal\?\s+The blue one/)
+  assert.match(await file(), /Not confirmed as agreed: The blue one/)
+
+  // A later choice replaces an earlier one, and the reason is offered, not guessed.
+  await paste(threads.find((t) => t.name.startsWith('first hire')).text)
+  assert.match(await canvas(), /Did this replace “Hire Paul as the full time cook”\?/)
+  await click('#canvas .reason')
+  await p.locator('#chips button', { hasText: 'we cant pay a full time' }).click()
+  await click('#canvas .before')
+  await p.locator('#chips button', { hasText: 'Paul' }).click()
+  text = await file()
+  assert.match(text, /Agreed: Take Mina 3 evenings a week instead/)
+  assert.match(text, /## Why\n\n.*we cant pay a full time/)
+  assert.match(text, /## Replaces\n\n- Hire Paul/)
+
+  // A left-out line can be the decision too, and it is the first place on offer.
+  await paste(shop)
+  await p.locator('#leftLines .line', { hasText: 'woocomerce' }).click()
+  assert.equal(await p.locator('#leftLines .row button').first().innerText(), 'What we chose')
+  await p.keyboard.press('Tab')
+  await p.keyboard.press('Enter')
+  assert.match(await p.innerText('#canvas .choice'), /woocomerce/i)
+
   // A pricing change, stated as decided. Names and dates nobody gave stay missing.
   await paste(
     'We decided to raise the price from 29 to 39 euros because support costs doubled. We looked at a free plan but it brings too many questions. We will revisit if signups drop by a third.',
   )
   await click('#agreed')
-  let text = await file()
+  text = await file()
   assert.match(text, /Agreed: Raise the price from 29 to 39 euros\n/)
   assert.match(text, /## Why\n\nSupport costs doubled\n/)
   assert.match(text, /- Free plan · Why not: It brings too many questions/)
@@ -69,7 +146,7 @@ module.exports = async function testDecision(p, url) {
   await p.goto(url)
   await click('#cite')
   await click('#next')
-  await p.fill('#answer', 'Maybe hire a freelancer')
+  await type('#answer', 'Maybe hire a freelancer')
   await click('#next')
   assert.match(await p.innerText('#question'), /agreed, or still a proposal/)
   assert.match(await file(), /Proposed, not agreed: Hire a freelancer/)
@@ -90,7 +167,7 @@ module.exports = async function testDecision(p, url) {
   assert.match(text, /## Still open\n\n- Tom: Who tells the partners\?/)
   await click('#revise')
   await click('#canvas .again')
-  await p.fill('#answer', 'When the docs are ready')
+  await type('#answer', 'When the docs are ready')
   assert.match(await canvas(), /When the docs are ready/)
   await click('#undo')
   assert(!(await canvas()).includes('When the docs are ready'))
@@ -108,19 +185,35 @@ module.exports = async function testDecision(p, url) {
   await p.waitForFunction(() =>
     document.querySelector('#restored').textContent.includes('Nothing here'),
   )
+  await p.evaluate(() => (document.querySelector('#restored').textContent = ''))
+  fs.writeFileSync(
+    draft,
+    '{"version":2,"id":"decision","key":"choice","example":false,"facts":{"choice":{"text":"Berlin","from":"said"},"status":{"text":"maybe","from":"said"}}}',
+  )
+  await p.setInputFiles('#resume', draft)
+  await p.waitForFunction(() =>
+    document.querySelector('#restored').textContent.includes('Nothing here'),
+  )
   assert.match(await canvas(), /Wait for September/)
 
   // A saved file opens again, and a newer decision keeps the old one on the road.
   await click('#recover')
   await click('#canvas .status')
   await click('#agreed')
-  await click('#finish')
-  await click('#approve')
+  for (const [step, answer] of [
+    ['again', 'When the partners ask'],
+    ['source', 'Team chat, May'],
+  ]) {
+    while ((await p.evaluate('key')) !== step) await click('#skip')
+    await type('#answer', answer)
+    await click('#next')
+  }
   const kept = await saved('#save')
+  assert(!(await warns()))
   await p.goto(url)
   await p.setInputFiles('#resume', kept)
   await click('#replace')
-  await p.fill('#answer', 'Launch in September')
+  await type('#answer', 'Launch in September')
   await click('#next')
   await click('#agreed')
   assert.match(await canvas(), /Earlier decision[^]*June[^]*Launch in September/)
@@ -128,15 +221,19 @@ module.exports = async function testDecision(p, url) {
   assert.match(text, /Agreed: Launch in September/)
   assert.match(text, /## Replaces\n\n- June · Reason then: The partners are/)
   assert.match(text, /- Also considered then: Wait for September/)
+  assert.match(text, /- Look again then: When the partners ask/)
+  assert.match(text, /- Said then in: Team chat, May/)
 
   // An edited file survives a look at the picture and is offered back after a change.
-  await p.fill('#output', text + 'My own note')
+  await click('#editText')
+  await p.locator('#output').press('ControlOrMeta+End')
+  await p.keyboard.type('My own note')
   await click('#revise')
   await click('#finish')
   assert((await p.inputValue('#output')).endsWith('My own note'))
   await click('#revise')
   await click('#canvas .question')
-  await p.fill('#answer', 'When do we launch?')
+  await type('#answer', 'When do we launch?')
   await click('#finish')
   assert(!(await p.inputValue('#output')).includes('My own note'))
   await click('#restoreEdit')

@@ -1,49 +1,35 @@
 # Offer builder
 
-Fictional example, possibly edited. Replace with evidence before use.
+Fictional example, possibly edited. Do not use it as evidence.
 
 ## Promise
 
 First-time paddlers get a guided morning on the fjord.
 
-Evidence · Owner statement
-
 ## Terms
 
-€75 per guest including equipment and instruction.
+590 kr per guest, with breakfast, equipment and instruction.
 
-Evidence · Owner statement
+A guess. Check it before you use it.
 
 ## Proof
 
 A short clip of the beginner briefing and the route map.
 
-Evidence · Owner statement
-
 ## Next step
 
 Choose a date and reserve a kayak.
 
-Evidence · Owner statement
-
-## Evidence status
+## To check
 
 Confirm the price and the dates before release.
 
-Evidence · Owner statement
-
 ## Source and date
 
-Fjord Kayak · fictional example
+Fjord Kayak, a fictional example
 
-Evidence · Owner statement
+## Ready to publish?
 
-## Customer-facing copy (draft)
+Not yet. Check this first: confirm the price and the dates before release.
 
-Cite a claim to include it here.
-
-Each uncited term stays in your review notes. Check dates before use.
-
-## Reuse check
-
-Unverified terms stay out of the public copy.
+Still a guess: Terms.

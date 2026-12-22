@@ -50,7 +50,10 @@ can appear green.
    rights. A separate owner-reviewed platform change must record approval for
    the dedicated domain, publisher assets and eligible licenses. Pilot-only
    licenses cannot ship. Set `MARKETPLACE_ORIGIN` to the canonical dedicated HTTPS
-   origin without a trailing slash or path. Do not use shared github.io hosts.
+   origin without a trailing slash or path. The same value goes into the
+   canonical links. Set `MARKETPLACE_VISIBILITY=public` only when search
+   engines may list the site. Both workflows read both variables, so a change
+   between preview and release fails the digest check. Do not use shared github.io hosts.
    Configure the same custom domain with enforced HTTPS in Pages. Confirm
    publication rights for every active listing. Set `PUBLISH_PAGES=true` last. If any protection is unavailable,
    leave publication off. Private repository visibility does not protect a

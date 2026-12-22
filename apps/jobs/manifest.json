@@ -3,79 +3,79 @@
   "id": "jobs",
   "title": "Jobs to be done",
   "category": "Customers",
-  "summary": "What are they trying to get done? Describe the situation and the progress they want.",
-  "minutes": 6,
+  "summary": "What are they trying to get done? See what pushes them to change and what holds them back.",
+  "minutes": 5,
   "file": "jtbd.md",
   "keywords": "JTBD progress motivation switching forces job story alternatives",
   "fields": [
     [
       "Situation",
-      "When does the need arise?",
+      "When does the need come up?",
       "I have one free morning in Bergen"
     ],
     [
-      "Motivation",
-      "What is the person trying to do?",
+      "What they want",
+      "What do they want to do?",
       "get out on the fjord without planning a route"
     ],
     [
-      "Outcome",
-      "What does success make possible?",
+      "What it gives",
+      "What gets better if it works?",
       "I can enjoy the water and still catch my train"
     ],
     [
-      "Alternative",
+      "The old way",
       "What would they do without you?",
       "Book a large sightseeing cruise."
     ],
     [
-      "Emotional",
-      "How should the person feel afterwards?",
+      "How they want to feel",
+      "How do they want to feel afterwards?",
       "Confident on the water"
     ],
     [
-      "Social",
-      "How would they like others to see them?",
+      "How they want to be seen",
+      "How do they want others to see them?",
       "A capable trip planner"
     ],
     [
       "Push",
-      "What is making the current option painful?",
+      "What annoys them about the old way?",
       "Crowded cruises feel impersonal."
     ],
     [
       "Pull",
-      "What is attractive about switching?",
+      "What draws them to yours?",
       "A guide who can teach beginners."
     ],
     [
-      "Anxiety",
-      "What makes the change feel risky?",
+      "Worry",
+      "What feels risky about changing?",
       "Capsizing on the first outing."
     ],
     [
       "Habit",
-      "What keeps the old choice in place?",
+      "What makes it easy to stay as they are?",
       "The cruise is already in the itinerary."
     ],
     [
-      "Outcome measure",
-      "What should change? Name a direction, measure, object and situation.",
+      "How to measure it",
+      "What should become faster, cheaper or surer?",
       "Reduce the time needed to find a suitable route before a morning departure."
     ],
     [
       "Source and date",
-      "Where can someone check this? Use only approved material.",
-      "Fjord Kayak · fictional example"
+      "Where does this come from, and when?",
+      "Fjord Kayak, a fictional example"
     ]
   ],
   "guidance": {
     "opening": "What progress were you trying to make when you last switched?",
-    "proof": "Use the job statement to map all four switching forces: push, pull, anxiety and habit. Cite the relevant entries and mark any force the evidence leaves unknown.",
-    "check": "The job statement describes progress, not a product, and all four forces have an entry.",
-    "challenge": "Which switching force did you infer rather than hear from someone who actually switched?"
+    "proof": "What might stop this customer from switching? Name the push, the pull, the worry and the habit, and say which of them is a guess.",
+    "check": "The answer keeps the four forces apart and repeats what is a guess or not known yet.",
+    "challenge": "Which of the four forces did you hear from someone who really switched?"
   },
-  "version": "1.0.1",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

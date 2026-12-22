@@ -233,9 +233,25 @@ p {
   color: #2d5045;
   margin: 0.8rem 0 1rem;
 }
-.hero-example {
-  margin-bottom: 1rem;
-  min-height: 2.75rem;
+.hero-start {
+  margin-bottom: 1.1rem;
+}
+/* The picture is always in daylight, and so are the buttons on it. */
+.hero .btn {
+  background: #fffefa;
+  border-color: #cad9ce;
+  color: #142b25;
+}
+.hero .btn:hover {
+  background: #ecf4eb;
+}
+.hero .btn.primary {
+  background: #183d32;
+  border-color: #183d32;
+  color: #fffefa;
+}
+.hero .btn.primary:hover {
+  background: #0d2b27;
 }
 .search {
   display: flex;
@@ -402,8 +418,8 @@ small {
 }
 .mark,
 .close {
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   background: #ffffffec;
   z-index: 1;
@@ -604,13 +620,6 @@ textarea.output {
   color: var(--green);
   font-weight: 560;
 }
-.folderitem {
-  border-bottom: 1px solid var(--border);
-  padding: 1rem 0;
-}
-.folderitem > div:first-child {
-  flex: 1;
-}
 small {
   display: block;
 }
@@ -628,8 +637,7 @@ input[type='checkbox'] {
 }
 @media (max-width: 68rem) {
   .hero > svg {
-    width: 110%;
-    left: -10%;
+    width: calc(100% + 10rem);
   }
   .hero {
     background: #e4f2e8;
@@ -679,8 +687,7 @@ input[type='checkbox'] {
     grid-template-columns: 1fr 1fr;
   }
   .hero > svg {
-    width: 120%;
-    left: -20%;
+    width: calc(100% + 18rem);
   }
   .hero:after {
     background: linear-gradient(
@@ -730,7 +737,7 @@ input[type='checkbox'] {
     padding-top: 1.1rem;
   }
   .hero {
-    padding: 1.35rem 1.25rem 4.65rem;
+    padding: 1.35rem 1.25rem 5.9rem;
     min-height: 0;
     border-radius: 1.25rem;
   }
@@ -1075,6 +1082,301 @@ pre {
 }
 [hidden] {
   display: none !important;
+}
+/* Everything to press is at least 44 pixels high. */
+button,
+.btn,
+select,
+nav a,
+.logo,
+footer a,
+.folder-grows a {
+  min-height: 2.75rem;
+}
+.logo,
+footer a,
+.folder-grows a {
+  display: inline-flex;
+  align-items: center;
+}
+.above {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.filler {
+  grid-column: span var(--of-three);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.6rem clamp(1.4rem, 3vw, 2.6rem);
+}
+
+/* My Atlas: the saved files as sheets of paper. */
+.papers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  gap: 1.3rem;
+  margin: 1.4rem 0;
+}
+.paper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #173e39;
+  rotate: -0.7deg;
+}
+.paper:nth-child(even) {
+  rotate: 0.6deg;
+}
+.paper-tab {
+  background: var(--tone);
+  font:
+    600 0.95rem/1 ui-monospace,
+    monospace;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+.paper-body {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fffdf6;
+  border: 1px solid #e3dcc8;
+  border-radius: 0 0.5rem 0.5rem;
+  padding: 1.1rem 1.2rem;
+  box-shadow: 0 0.7rem 1.4rem #173e391c;
+}
+.paper .paper-body :is(h3, p, small) {
+  color: inherit;
+  margin: 0 0 0.5rem;
+}
+.paper p {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.paper .row {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  justify-content: flex-start;
+}
+.paper button {
+  background: none;
+  border-color: #c9c3ae;
+  color: inherit;
+}
+.paper button:hover {
+  background: #f1ead6;
+}
+.make-next {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.1rem;
+  align-items: center;
+  text-decoration: none;
+  background: var(--soft);
+  border-radius: 1rem;
+  overflow: hidden;
+  margin: 1.2rem 0;
+}
+.make-next svg {
+  display: block;
+  width: 100%;
+}
+.make-next span {
+  padding: 0.7rem 1rem 0.7rem 0;
+}
+.make-next b {
+  display: block;
+}
+.make-next:hover b {
+  text-decoration: underline;
+}
+.add-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.add-file .btn {
+  position: relative;
+}
+/* The file field covers the button, so a click, a key and a dropped file all work. */
+.add-file .btn input[type='file'] {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.add-file .btn:focus-within {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* When Atlas helps: one folder with three prices, and what Atlas is for. */
+.guide {
+  padding: 1.4rem 0;
+}
+.guide .intro {
+  font-size: 1.25rem;
+  max-width: 42rem;
+}
+.guide figure {
+  margin: 2rem 0;
+}
+.guide figcaption {
+  color: var(--text);
+  margin-top: 1rem;
+}
+.scene {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  color: #173e39;
+  border-radius: 1.6rem;
+  overflow: hidden;
+}
+.scene section {
+  padding: clamp(1.4rem, 3.4vw, 3rem);
+}
+.scene h2 {
+  color: inherit;
+  font-size: 1.8rem;
+  margin-bottom: 1.4rem;
+}
+.scene p {
+  color: inherit;
+}
+.versions {
+  background: #f8d999;
+}
+.uses {
+  background: #cfe8df;
+}
+.pile {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+.pile li {
+  width: min(17rem, 84%);
+  background: #fffdf6;
+  border-radius: 0.4rem;
+  padding: 1rem 1.2rem 1.5rem;
+  box-shadow: 0 0.5rem 1.2rem #173e3926;
+  font: 560 1.5rem/1.2 var(--title);
+  rotate: -2deg;
+}
+.pile li + li {
+  position: relative;
+  margin-top: -0.5rem;
+}
+.pile li:nth-child(2) {
+  margin-left: auto;
+  rotate: 1.6deg;
+}
+.pile li:nth-child(3) {
+  margin-left: 6%;
+}
+.pile span {
+  display: block;
+  margin-bottom: 0.4rem;
+  font:
+    600 0.9rem/1.2 ui-monospace,
+    monospace;
+}
+.talk p {
+  margin: 0;
+  border-radius: 1.2rem;
+  padding: 0.9rem 1.2rem;
+  width: fit-content;
+}
+.talk .question {
+  background: #173e39;
+  color: #fffbe7;
+  margin-left: auto;
+  border-bottom-right-radius: 0.2rem;
+}
+.talk .answer {
+  background: #fffdf6;
+  margin-top: 0.8rem;
+  border-bottom-left-radius: 0.2rem;
+}
+.answer b {
+  display: block;
+  font: 560 1.6rem/1.2 var(--title);
+  margin-bottom: 0.4rem;
+}
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 1.2rem;
+}
+.choice {
+  display: inline-block;
+  border: 1px solid #9db5a8;
+  border-radius: 1rem;
+  padding: 0.1rem 0.8rem;
+  margin-left: 0.4rem;
+}
+
+/* Two files with one name. */
+.two-files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.two-files pre {
+  height: min(22rem, 42vh);
+  overflow: auto;
+  margin: 0.4rem 0 0.9rem;
+}
+.two-files mark {
+  background: #ffe09a;
+  color: #173e39;
+}
+.working #said {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  background: var(--soft);
+}
+.working #said:not(:empty) {
+  padding: 0.4rem 0.8rem;
+}
+@media (max-width: 58rem) {
+  .filler {
+    grid-column: span var(--of-two);
+  }
+  .scene {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 42rem) {
+  .two-files {
+    grid-template-columns: 1fr;
+  }
+  .two-files pre {
+    height: 17vh;
+  }
+  .filler {
+    grid-column: auto;
+  }
+  nav {
+    height: 2.75rem;
+  }
 }
 /* The page an app runs on: a slim bar and the app. */
 .working {

@@ -1,10 +1,25 @@
 const assert = require('node:assert/strict')
+const tick = require('./tick.cjs')
 module.exports = async (p, root, out) => {
   const errors = []
   p.on('pageerror', (e) => errors.push(e.message))
   const click = (s) => p.locator(s).first().click()
-  // Answered in the page: other sessions of a shared browser can close a real dialog first.
-  const agree = () => p.evaluate(() => void (window.confirm = () => true))
+  const stored = (id) =>
+    p.evaluate((id) => JSON.parse(localStorage.atlasFiles || '{}')[id], id)
+  // Another tab changes a saved file.
+  const store = async (id, text) => {
+    const tab = await p.context().newPage()
+    await tab.goto(root)
+    await tab.evaluate(
+      ([id, text]) => {
+        const files = JSON.parse(localStorage.atlasFiles)
+        files[id] = text
+        localStorage.atlasFiles = JSON.stringify(files)
+      },
+      [id, text],
+    )
+    await tab.close()
+  }
   const page = (id) => 'apps/' + id + '/index.html'
   await p.goto(root)
   await p.evaluate(() => {
@@ -53,6 +68,22 @@ module.exports = async (p, root, out) => {
         '#folder',
       )
   }
+  // What people type when they are asked what they keep repeating.
+  for (const [query, id] of [
+    ['who buys', 'customer'],
+    ['what do i sell', 'offer'],
+    ['why did we choose', 'decision'],
+    ['colors', 'design'],
+    ['logo', 'design'],
+  ]) {
+    await search.fill('')
+    await search.pressSequentially(query)
+    assert((await listingLinks()).includes(page(id)), query)
+    assert.equal(await p.locator('p.above').count(), 0, query)
+  }
+  await search.fill('qqqq')
+  assert.equal(await cards.count(), 3)
+  await p.getByText('These come closest.').waitFor()
   await search.fill('start my AI memory')
   await click('.memory-start a')
   await p
@@ -109,85 +140,74 @@ module.exports = async (p, root, out) => {
     const f = p.frameLocator('iframe')
     await f.locator('#example').click()
     await f.locator('#finish').click()
-    await f.locator('#approve').check()
+    await tick(f)
     const draft = await f.locator('#output').inputValue()
-    await f.locator(id === 'design' ? '#atlas' : '#transfer').click()
-    await p.waitForSelector('.output')
-    assert.equal(await p.inputValue('.output'), draft)
-    assert.equal(
-      await p.evaluate(
-        (id) => JSON.parse(localStorage.atlasFiles || '{}')[id],
-        id,
-      ),
-      undefined,
-    )
-    await click('#keep')
-    assert.equal(
-      await p.evaluate((id) => JSON.parse(localStorage.atlasFiles)[id], id),
-      draft,
-    )
-    if (id === 'customer')
-      assert((await p.innerText('.content')).includes('offer.md'))
-    await click('.close')
-    // The app is still there with its answers, so the same file can be saved again.
-    if (id === 'offer') {
-      await f.locator('#transfer').click()
-      await p.locator('.output').fill(draft + 'One more line')
-      await agree()
-      await click('#keep')
-      await p.waitForSelector('#downloadSaved')
-      assert(
-        await p.evaluate(() =>
-          JSON.parse(localStorage.atlasFiles).offer.endsWith('One more line'),
-        ),
+    assert.equal(await stored(id), undefined)
+    await f.locator('#transfer').click()
+    await p.waitForSelector('#openFolder')
+    assert.equal(await stored(id), draft)
+    // Saving the same text again needs no question.
+    await f.locator('#transfer').click()
+    await p.waitForSelector('#openFolder')
+    assert(!(await p.locator('#modal').isVisible()))
+    if (id === 'design') {
+      await click('#openFolder')
+      assert.equal(
+        await p.locator('.make-next').getAttribute('href'),
+        '../../../' + page('voice'),
       )
+      await click('#modal .close')
+    }
+    // Changed text would replace the saved file, so both are shown and the user picks.
+    if (id === 'offer') {
+      await f.locator('#editText').click()
+      await f.locator('#output').fill(draft + 'One more line')
+      await f.locator('#transfer').click()
+      await p.getByText('You already have offer.md').waitFor()
+      const marked = p.locator('.two-files mark')
+      assert.equal(await marked.innerText(), 'One more line')
+      await click('#keepStored')
+      assert.equal(await stored(id), draft)
+      await f.locator('#transfer').click()
+      // The saved file changes while the question is open: ask again, about that one.
+      await p.waitForSelector('#keepNew')
+      await store(id, 'another edit')
+      await click('#keepNew')
+      await p.getByText('another edit').waitFor()
+      assert.equal(await stored(id), 'another edit')
+      await click('#keepNew')
+      await p.waitForSelector('#modal', { state: 'hidden' })
+      assert.equal(await stored(id), draft + 'One more line')
     }
     await p.goto(root + '/' + page(id))
     assert(await p.locator('#kept').isVisible())
     await p.goto(root)
-    console.log(id, 'reviewed and saved')
+    console.log(id, 'finished and saved')
   }
   await click('#folder')
+  // Ten sheets of paper, and nothing left to suggest.
+  assert.equal(await p.locator('.paper').count(), 10)
+  assert.equal(await p.locator('.make-next').count(), 0)
+  assert.equal(await p.getByText('Start with one file').count(), 0)
   const dl = p.waitForEvent('download')
   await click('#zip')
   await (await dl).saveAs(out + '/My-Atlas.zip')
+  // A saved file can be changed without a question, unless another tab changed it too.
   await click('[data-edit=customer]')
-  const second = await p.context().newPage()
-  await second.goto(root)
-  await second.evaluate(() => {
-    const x = JSON.parse(localStorage.atlasFiles)
-    x.customer = 'v2'
-    localStorage.atlasFiles = JSON.stringify(x)
-  })
-  await second.close()
+  await p.locator('.output').fill('My change')
   await click('#keep')
-  assert((await p.innerText('.feedback')).includes('changed'))
-  assert.equal(
-    await p.evaluate(() => JSON.parse(localStorage.atlasFiles).customer),
-    'v2',
-  )
-  await click('.close')
-  await p.goto(root + '/apps/offer/start/index.html')
-  const f = p.frameLocator('iframe')
-  await f.locator('#example').click()
-  const concurrent = await p.context().newPage()
-  await concurrent.goto(root)
-  await concurrent.evaluate(() => {
-    const data = JSON.parse(localStorage.atlasFiles)
-    data.offer = 'another edit'
-    localStorage.atlasFiles = JSON.stringify(data)
-  })
-  await concurrent.close()
-  await f.locator('#finish').click()
-  await f.locator('#approve').check()
-  await f.locator('#transfer').click()
-  await agree()
+  await p.getByText('Saved in this browser.', { exact: true }).waitFor()
+  assert.equal(await stored('customer'), 'My change')
+  await click('[data-edit=customer]')
+  await p.locator('.output').fill('My second change')
+  await store('customer', 'v2')
   await click('#keep')
-  assert((await p.innerText('.feedback')).includes('changed'))
-  assert.equal(
-    await p.evaluate(() => JSON.parse(localStorage.atlasFiles).offer),
-    'another edit',
-  )
+  await p.waitForSelector('#keepStored')
+  assert.equal(await stored('customer'), 'v2')
+  await click('#keepStored')
+  await p.waitForSelector('.papers')
+  assert.equal(await stored('customer'), 'v2')
+  await click('#modal .close')
   assert.equal(
     await p.evaluate(() => {
       localStorage.atlasFiles = 'bad'
@@ -195,6 +215,13 @@ module.exports = async (p, root, out) => {
     }),
     'unavailable',
   )
+  // The page says so when the browser cannot keep a file.
+  await p.goto(root + '/apps/offer/start/index.html')
+  const f = p.frameLocator('iframe')
+  await f.locator('#example').click()
+  await f.locator('#finish').click()
+  await f.locator('#transfer').click()
+  await p.getByText('This browser cannot keep files.').waitFor()
   assert.equal(await p.evaluate(() => localStorage.atlasFiles), 'bad')
   await p.goto(root + '/artifacts/customer.html')
   await click('.helper summary')
@@ -217,9 +244,6 @@ module.exports = async (p, root, out) => {
   )
   await click('#finish')
   assert((await p.inputValue('#output')).includes('Interview 7'))
-  await p.check('#approve')
-  await p.fill('#output', 'Edited')
-  assert(await p.locator('#save').isDisabled())
   assert.deepEqual(errors, [])
   console.log(
     'stale tab, source attribution, draft recovery, correction and consent tests passed',

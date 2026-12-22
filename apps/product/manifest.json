@@ -3,59 +3,59 @@
   "id": "product",
   "title": "Product brief",
   "category": "Product",
-  "summary": "What does our product actually do? Explain its capabilities and limits in a reusable brief.",
-  "minutes": 5,
+  "summary": "What does our product actually do? Keep what works apart from what is planned.",
+  "minutes": 4,
   "file": "product.md",
   "keywords": "product description features shipped availability roadmap capabilities",
   "fields": [
     [
       "Product",
-      "What is the product in plain language?",
+      "What is the product, in plain words?",
       "Fjord Kayak half-day tour"
     ],
     [
-      "User",
-      "Who uses it and for what?",
+      "For",
+      "Who uses it, and for what?",
       "Beginners who want to see the fjord from the water."
     ],
     [
-      "How it works",
+      "How it goes",
       "What happens from start to finish?",
       "Meet at the dock, fit gear, practise and paddle with a guide."
     ],
     [
-      "Limits",
+      "Not included",
       "What is outside the promise?",
       "No transfers. Routes depend on weather."
     ],
     [
-      "Available now",
-      "What can a new user actually do today?",
+      "Works today",
+      "What can someone do with it today?",
       "Book a morning tour and reserve equipment."
     ],
     [
-      "Evidence",
-      "Which release, observation or dated source verifies it?",
-      "Booking page checked 8 June · fictional example"
+      "How we know",
+      "Who checked that it works, and when?",
+      "Booking page checked 8 June, a fictional check"
     ],
     [
-      "Planned only",
-      "What must stay out of public promises?",
+      "Only planned",
+      "What is planned but not built?",
       "Sunset tours and hotel pickup."
     ],
     [
       "Source and date",
-      "Where can someone check this? Use only approved material.",
-      "Fjord Kayak · fictional example"
+      "Where does this come from, and when?",
+      "Fjord Kayak, a fictional example"
     ]
   ],
   "guidance": {
     "opening": "What can someone use today, and what is still only planned?",
-    "proof": "Sort each feature into shipped, promised or unclear. Quote the entry that supports each label and flag shipped claims that lack a date or release.",
-    "check": "No feature appears in both lists, and each shipped item has a date or release you entered.",
-    "challenge": "Pick one 'shipped' feature: could a new user find and use it without your help?"
+    "proof": "Which features can the website mention today, and which must wait? Quote the section behind each one.",
+    "check": "Nothing from Only planned is promised, and each feature that works today has a check behind it.",
+    "challenge": "Could a new user find and use this today without your help?"
   },
-  "version": "1.0.1",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

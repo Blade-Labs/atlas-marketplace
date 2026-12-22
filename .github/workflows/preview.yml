@@ -5,6 +5,11 @@ on:
 permissions:
   contents: read
 
+# Both workflows build with the same values, or the release would not match the reviewed preview.
+env:
+  MARKETPLACE_ORIGIN: ${{ vars.MARKETPLACE_ORIGIN }}
+  MARKETPLACE_VISIBILITY: ${{ vars.MARKETPLACE_VISIBILITY }}
+
 jobs:
   preview:
     name: Marketplace preview

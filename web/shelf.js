@@ -1,4 +1,4 @@
-// My Atlas and the review of a finished file. Used by the front page and by every start page.
+// My Atlas: keeping a file, opening it and choosing between two. Used by the front page and by every start page.
 const $ = (s) => document.querySelector(s)
 const modal = $('#modal')
 const byId = (id) => apps.find((a) => a.id === id)
@@ -6,6 +6,30 @@ const byId = (id) => apps.find((a) => a.id === id)
 const frontPage = document.documentElement.dataset.home ?? ''
 const appPage = (id) =>
   frontPage.replace('index.html', '') + 'apps/' + id + '/index.html'
+
+// Whether the open dialog holds text that the user changed and has not saved.
+let hasEdits = () => false
+const mayLeave = () =>
+  !hasEdits() || confirm('Leave without your changes to this text?')
+function closeDialog() {
+  if (mayLeave()) modal.close()
+}
+modal.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return
+  e.preventDefault()
+  closeDialog()
+})
+// The back gesture on a phone. A file picker inside the dialog sends the same event.
+modal.addEventListener('cancel', (e) => {
+  if (e.target === modal && !mayLeave()) e.preventDefault()
+})
+// This event comes late: by then the next dialog may be open, and that one keeps its warning.
+modal.addEventListener('close', () => {
+  if (!modal.open) hasEdits = () => false
+})
+window.addEventListener('beforeunload', (e) => {
+  if (hasEdits()) e.preventDefault()
+})
 
 window.addEventListener('storage', (e) => {
   if (e.key === 'atlasFiles' || !e.key) {
@@ -20,6 +44,7 @@ function counts() {
     icon('folder') + 'My Atlas' + (kept ? ' (' + kept + ')' : '')
 }
 function dialog(title, html) {
+  hasEdits = () => false
   modal.innerHTML =
     '<div class="top row"><h2 id="modalTitle">' +
     esc(title) +
@@ -28,7 +53,7 @@ function dialog(title, html) {
     '</button></div><div class="content">' +
     html +
     '<div role="status" class="feedback"></div></div>'
-  $('.close').onclick = () => modal.close()
+  $('.close').onclick = closeDialog
   if (!modal.open) modal.showModal()
   modal.scrollTop = 0
   $('.close').focus({ preventScroll: true })
@@ -56,27 +81,66 @@ async function copy(t) {
   }
 }
 
-// `expected` is what this browser held when the work began. A different file there now means
-// another tab changed it, and saving stops instead of replacing it.
-function review(a, text, { expected, backLabel, back }) {
+// Keeps a text in this browser. It asks only when that would replace a different file. `opened`
+// is the saved text that the user was working on, which may be replaced without a question.
+// `kept` runs once the text is saved and `back` when the user holds on to the saved file.
+function keep(a, text, { opened, kept, back }) {
+  const stored = currentFiles()?.[a.id]
+  if (stored !== undefined && stored !== text && stored !== opened)
+    chooseFile(a, stored, text, { kept, back })
+  else if (saveFile(a.id, text, stored) === 'saved') kept()
+  else return false
+  return true
+}
+const cannotKeep =
+  'This browser cannot keep files. Download your text before you close.'
+// Both files, with the lines that only one of them has marked.
+function chooseFile(a, stored, text, { kept, back }) {
+  const marked = (body, other) => {
+    const same = new Set(other.split('\n'))
+    return body
+      .split('\n')
+      .map((x) => (same.has(x) ? esc(x) : `<mark>${esc(x)}</mark>`))
+      .join('\n')
+  }
+  const side = (id, title, body, other, label, kind) =>
+    `<section><h3>${title}</h3><pre tabindex="0" aria-label="${title}">${marked(body, other)}</pre><button id="${id}" class="${kind}">${label}</button></section>`
+  dialog(
+    'You already have ' + a.file,
+    `<p>My Atlas holds one ${esc(a.file)}. Which one do you want to keep?</p><div class="two-files">
+    ${side('keepStored', 'Saved before', stored, text, 'Keep the saved one', '')}
+    ${side('keepNew', 'New', text, stored, 'Use the new one', 'primary')}</div>`,
+  )
+  // Starts each text at its first difference.
+  modal.querySelectorAll('pre').forEach((pre) => {
+    const first = pre.querySelector('mark')
+    if (first) pre.scrollTop = first.offsetTop - pre.offsetTop - 40
+  })
+  // Text from an app is still in the app. Text from My Atlas is only here.
+  hasEdits = () => back === showFolder
+  $('#keepStored').onclick = back
+  $('#keepNew').onclick = () => {
+    if (!keep(a, text, { opened: stored, kept, back })) status(cannotKeep)
+  }
+}
+// A file from My Atlas or from the user's computer, to read, change and keep.
+function openFile(a, text, opened) {
   dialog(
     'Your ' + a.file,
-    '<label class="field">Read it once and change anything you like<textarea class="output" spellcheck="false"></textarea></label><div class="row"><button id="back">' +
-      esc(backLabel) +
-      '</button><button id="copy">Copy</button><button id="dl">Download</button><button id="keep" class="primary">Save to My Atlas</button></div><p>My Atlas keeps files in this browser only. Download a copy too, so clearing your browser cannot lose it.</p><details><summary>Keep it in Google Drive or OneDrive</summary><p>Choose a folder that your computer already syncs, or download the file and upload it yourself.</p><button id="picker">Choose a folder</button></details>' +
+    '<label class="field">Change anything you like<textarea class="output" spellcheck="false"></textarea></label><div class="row"><button id="back">Back to My Atlas</button><button id="copy">Copy</button><button id="dl">Download</button><button id="keep" class="primary">Save</button></div><details><summary>Keep it in Google Drive or OneDrive</summary><p>Choose a folder that your computer already syncs, or download the file and upload it yourself.</p><button id="picker">Choose a folder</button></details>' +
       atlasHelp(a) +
       reuseCheck(a),
   )
   $('.output').value = text
   bindPrompts()
   const value = () => $('.output').value
+  hasEdits = () => value() !== text
   $('.output').oninput = () => {
     for (const id of ['keep', 'dl', 'picker', 'copy'])
       $('#' + id).disabled = !value().trim()
   }
   $('#back').onclick = () => {
-    if (value() === text || confirm('Leave without your changes to this text?'))
-      back()
+    if (mayLeave()) showFolder()
   }
   $('#copy').onclick = () => copy(value())
   $('#dl').onclick = () => download(a.file, value())
@@ -116,24 +180,12 @@ function review(a, text, { expected, backLabel, back }) {
     }
   }
   $('#keep').onclick = () => {
-    if (
-      expected &&
-      expected !== value() &&
-      !confirm('Replace the ' + a.file + ' you saved before?')
-    )
-      return
-    const outcome = saveFile(a.id, value(), expected)
-    if (outcome !== 'saved') {
-      status(
-        outcome === 'stale'
-          ? 'This file changed in another tab. Download your text, then open the newer file.'
-          : 'This browser cannot keep files. Download your text before you close.',
-      )
-      return
+    const kept = () => {
+      showFolder()
+      status('Saved in this browser.')
     }
-    showFolder()
-    nextSteps(a)
-    status('Saved in this browser.')
+    if (!keep(a, value(), { opened, kept, back: showFolder }))
+      status(cannotKeep)
   }
 }
 function atlasHelp(a) {
@@ -151,22 +203,7 @@ function bindPrompts() {
   for (const button of modal.querySelectorAll('[data-copy]'))
     button.onclick = () => copy(button.previousElementSibling.textContent)
 }
-function nextSteps(a) {
-  const others = apps
-    .filter((x) => x.id !== a.id && folder[x.id])
-    .map((x) => x.file)
-  $('.content').insertAdjacentHTML(
-    'afterbegin',
-    `<section class="note"><h3>${esc(a.file)} is ready</h3>
-      <p>Download it and attach it to your next chat.${others.length ? ' Check that it agrees with ' + esc(others.join(', ')) + '.' : ''}</p>
-      <button id="downloadSaved">Download ${esc(a.file)}</button>
-      ${reuseCheck(a)}</section>`,
-  )
-  $('#downloadSaved').onclick = () => download(a.file, folder[a.id])
-  bindPrompts()
-}
-
-function memoryStarter() {
+function firstFile() {
   const link = (id, label, kind) =>
     byId(id)
       ? '<a class="btn ' +
@@ -180,10 +217,7 @@ function memoryStarter() {
   return `<section class="note"><h3>Start with one file</h3>
     <p>Write down the one thing you keep repeating to your AI.</p>
     <p class="tabs">${link('company', 'Explain my company', 'primary')}
-    ${link('decision', 'Record a decision', '')}</p></section>
-    <details><summary>Use a folder you already have in Drive or OneDrive</summary>
-    <p>This site cannot see your drive. If your chat is connected to it, paste this text there.</p>
-    <pre>${esc(memoryFolder)}</pre><button id="setupMemory" data-copy="before">Copy text</button></details>`
+    ${link('decision', 'Record a decision', '')}</p></section>`
 }
 // A file can outlive its app. It stays here and can still be downloaded.
 const unlisted = (id) => ({
@@ -192,9 +226,38 @@ const unlisted = (id) => ({
   path: 'unlisted/' + id + '.md',
   file: id + '.md',
 })
-const folderRow = (a, path) =>
-  `<div class="row folderitem"><div><strong>${esc(a.title)}</strong><small${a.entry === 'design' ? ' id="skillPath"' : ''}>${esc(path)}</small></div>
-  <button data-edit="${esc(a.id)}">${byId(a.id) ? 'Open' : 'Download'}</button><button data-remove="${esc(a.id)}">Remove</button></div>`
+// The first words of a file, without its settings, headings and dates.
+function glance(text) {
+  const lines = text.replace(/^---\n[^]*?\n---\n/, '').split('\n')
+  return lines
+    .filter((x) => x.trim() && !/^(#|Evidence · |Fictional example)/.test(x))
+    .join(' ')
+    .slice(0, 180)
+}
+function savedSheet(a, path) {
+  const button = (name, label) =>
+    `<button data-${name}="${esc(a.id)}">${label}<span class="sr-only"> ${esc(a.file)}</span></button>`
+  return `<section class="paper" style="--tone:${tone(a.id)}">
+    <span class="paper-tab">${esc(a.file)}</span>
+    <div class="paper-body"><h3>${esc(a.title)}</h3>
+    ${a.entry === 'design' ? `<small id="skillPath">${esc(path)}</small>` : ''}
+    <p>${esc(glance(folder[a.id]))}</p>
+    <div class="row">${byId(a.id) ? button('edit', 'Open') : ''}${button('download', 'Download')}${button('remove', 'Remove')}</div></div></section>`
+}
+// One app to make next, picked by what is here already.
+function nextFile(files) {
+  const related = files.flatMap((a) => pointers[a.id]?.related ?? [])
+  const next = [...related.map(byId), ...apps].find((a) => a && !folder[a.id])
+  if (!next) return ''
+  const { headline } = pointers[next.id]
+  const words = headline === next.title ? next.summary : headline
+  return `<a class="make-next" href="${appPage(next.id)}">${cover(next.id)}<span><b>Make next: ${esc(next.title)}</b>${esc(words)}</span></a>`
+}
+const driveFolder = `<details><summary>Use a folder you already have in Drive or OneDrive</summary>
+    <p>This site cannot see your drive. If your chat is connected to it, paste this text there.</p>
+    <pre>${esc(memoryFolder)}</pre><button id="setupMemory" data-copy="before">Copy text</button></details>`
+const addFile = `<section class="add-file"><div><b>Add a file you downloaded here before</b><small>You can read it before it is saved.</small></div>
+    <label class="btn">Choose a file<input type="file" id="import" accept=".md"></label></section>`
 const skillChoice = (skill) =>
   `<p>Your design skill is packed as a draft, so nothing changes until you switch it on.</p>
   <label class="check"><input id="includeSkill" type="checkbox" autocomplete="off"><span>Switch it on for the folder I unzip into, at <code>${esc(skill.path)}</code>. I have read it.</span></label>`
@@ -213,14 +276,17 @@ function showFolder() {
       : a.path
   dialog(
     'My Atlas',
-    '<p>The files you saved in this browser. Nobody else can see them. Download the folder to keep a copy.</p>' +
-      files
-        .map((a) => folderRow(a, a === skill ? zipPath(a) : a.file))
-        .join('') +
-      (skill ? skillChoice(skill) : '') +
-      (files.length ? folderDownload : '') +
-      memoryStarter() +
-      '<label class="field">Add a file you downloaded here before<small>You can read it before it is saved.</small><input type="file" id="import" accept=".md"></label>',
+    '<p>The files you saved in this browser. Nobody else can see them. Download a copy too, so clearing your browser cannot lose them.</p>' +
+      (files.length
+        ? '<div class="papers">' +
+          files.map((a) => savedSheet(a, zipPath(a))).join('') +
+          '</div>' +
+          (skill ? skillChoice(skill) : '') +
+          folderDownload +
+          nextFile(files)
+        : firstFile()) +
+      driveFolder +
+      addFile,
   )
   bindPrompts()
   if (!currentFiles())
@@ -233,21 +299,21 @@ function showFolder() {
       status('Choose a file made by one of these apps, with its original name.')
       return
     }
-    const expected = folder[a.id]
     const data = await f.text()
     if (!modal.open || !e.target.isConnected) return
     if (!data.trim()) {
       status('The file is empty.')
       return
     }
-    openFile(a, data, expected)
+    openFile(a, data)
   }
   modal.querySelectorAll('[data-edit]').forEach((button) => {
     const id = button.dataset.edit
-    button.onclick = () =>
-      byId(id)
-        ? openFile(byId(id), folder[id], folder[id])
-        : download(id + '.md', folder[id])
+    button.onclick = () => openFile(byId(id), folder[id], folder[id])
+  })
+  modal.querySelectorAll('[data-download]').forEach((button) => {
+    const { id, file } = files.find((a) => a.id === button.dataset.download)
+    button.onclick = () => download(file, folder[id])
   })
   modal.querySelectorAll('[data-remove]').forEach((button) => {
     const id = button.dataset.remove
@@ -276,9 +342,6 @@ function showFolder() {
           ],
         ]),
       )
-}
-function openFile(a, text, expected) {
-  review(a, text, { expected, backLabel: 'Back to My Atlas', back: showFolder })
 }
 // ZIP stored entries, UTF-8 filenames and contents.
 function zip(files) {

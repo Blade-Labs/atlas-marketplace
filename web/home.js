@@ -1,5 +1,15 @@
 // The front page: search, bookmarks, My Atlas and the short reading pages.
 const main = $('#main')
+const searchStopWords = new Set(
+  'i m a an ai am and are at be but can did do does don for from get have how in is it its keep keeps me my need not of on or our re so t than that the them they this to us want was we what when who will with you your'.split(
+    ' ',
+  ),
+)
+// Without a plural ending, so that "buys" finds "buy".
+function searchWords(text) {
+  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
+  return words.map((word) => (word.length > 3 ? word.replace(/s$/, '') : word))
+}
 const categories = ['All apps', ...new Set(apps.map((a) => a.category))]
 let saved = []
 let category = categories[0]
@@ -42,9 +52,6 @@ modal.onclose = () => {
     history.replaceState(null, '', location.pathname + beforeFolder)
 }
 
-const makerLink = (name) =>
-  '<a href="#maker/' + encodeURIComponent(name) + '">' + esc(name) + '</a>'
-
 function card(a) {
   const marked = saved.includes(a.id)
   return `<section class="card">${cover(a.id)}
@@ -60,45 +67,78 @@ const featured = ['design', 'customer', 'decision']
 const rank = (a) =>
   (featured.indexOf(a.id) + featured.length + 1) % (featured.length + 1)
 const orders = {
-  Featured: (a, b) => rank(a) - rank(b),
+  Featured: null, // or the best match first, while the user searches
   Quickest: (a, b) => a.minutes - b.minutes,
   'Name A–Z': (a, b) => a.title.localeCompare(b.title),
 }
-function empty(title, text) {
-  return `<div class="empty"><h3>${title}</h3><p>${text}</p><button id="clear">See all apps</button></div>`
+// The words an app is found by, and what a match in each place is worth.
+const findable = new Map(
+  apps.map((a) => [
+    a,
+    [
+      [3, searchWords(a.title)],
+      [2, searchWords(a.keywords + ' ' + pointers[a.id].search)],
+      [1, searchWords([a.summary, a.category, a.file, a.maker].join(' '))],
+    ],
+  ]),
+)
+function worth(a, term) {
+  const place = findable
+    .get(a)
+    .find(([, words]) => words.some((word) => word.startsWith(term)))
+  return place ? place[0] : 0
+}
+// The apps that match every word, best first. When there are none, the nearest three.
+function search(list) {
+  const filename = query.trim().toLowerCase()
+  const sameFile = list.filter((a) => a.file.toLowerCase() === filename)
+  if (sameFile.length) return { items: sameFile, exact: true }
+  const terms = searchWords(query).filter((word) => !searchStopWords.has(word))
+  const found = list.map((a) => {
+    const each = terms.map((term) => worth(a, term))
+    return { a, all: each.every(Boolean), sum: each.reduce((n, x) => n + x, 0) }
+  })
+  found.sort((x, y) => y.sum - x.sum || rank(x.a) - rank(y.a))
+  const matching = found.filter(({ all }) => all)
+  const exact = matching.length > 0
+  const nearest = exact ? matching : found.slice(0, 3)
+  return { items: nearest.map(({ a }) => a), exact }
+}
+// The note takes the places that the last row of cards leaves open.
+function startNote(cards) {
+  const open = (columns) => columns - (cards % columns)
+  return `<aside class="note filler" style="--of-three:${open(3)};--of-two:${open(2)}"><h2>One file is a good start</h2><p>When several files answer the same question, Atlas keeps the source and the date with each answer, so you can check.</p><a class="btn" href="#guide">When Atlas helps</a></aside>`
+}
+function aboveList(items, exact) {
+  if (!exact)
+    return '<p class="above">Nothing matches all of that. These come closest.</p>'
+  if (
+    !searchWords(query).includes('memory') ||
+    !items.some((a) => a.id === 'company')
+  )
+    return ''
+  return '<aside class="above memory-start" aria-label="AI memory"><p>Start with a company snapshot. The files you save here are in My Atlas.</p><a class="btn" href="#folder">Open My Atlas</a></aside>'
 }
 function listing() {
-  const onSaved = location.hash === '#saved'
-  const filename = query.trim().toLowerCase()
-  const isFile = apps.some((a) => a.file.toLowerCase() === filename)
-  const terms = searchWords(query).filter((word) => !searchStopWords.has(word))
-  const items = apps
-    .filter(
-      (a) =>
-        (!onSaved || saved.includes(a.id)) &&
-        (category === categories[0] || category === a.category) &&
-        (isFile ? a.file.toLowerCase() === filename : matches(a, terms)),
-    )
-    .sort(orders[sort])
+  const list = $('#list')
   if (!apps.length) {
-    $('#list').innerHTML =
+    list.innerHTML =
       '<div class="empty">No apps are listed yet. Files you saved are still in My Atlas.</div>'
     return
   }
-  const memory =
-    terms.includes('memory') && items.some((a) => a.id === 'company')
-      ? '<aside class="memory-start" aria-label="AI memory"><p>Start with a company snapshot. The files you save here are in My Atlas.</p><a class="btn" href="#folder">Open My Atlas</a></aside>'
-      : ''
-  $('#list').innerHTML = items.length
-    ? memory + items.map(card).join('')
-    : onSaved
-      ? empty('No bookmarks yet', 'Use the bookmark on an app to keep it here.')
-      : empty('No matching apps', 'Try other words, or look through them all.')
-  if ($('#clear'))
-    $('#clear').onclick = () => {
-      if (shown === 'explore') market()
-      else location.hash = 'explore'
-    }
+  if (location.hash === '#saved') {
+    const kept = apps.filter((a) => saved.includes(a.id))
+    list.innerHTML =
+      kept.map(card).join('') ||
+      '<div class="empty"><h2>No bookmarks yet</h2><p>Use the bookmark on an app to keep it here.</p><a class="btn" href="#explore">See all apps</a></div>'
+    return
+  }
+  const { items, exact } = search(
+    apps.filter((a) => [categories[0], a.category].includes(category)),
+  )
+  if (orders[sort]) items.sort(orders[sort])
+  list.innerHTML =
+    aboveList(items, exact) + items.map(card).join('') + startNote(items.length)
 }
 // Every view starts from an unfiltered list.
 function show(view) {
@@ -115,8 +155,11 @@ const categoryIcons = {
   Strategy: 'flag',
 }
 function market() {
+  const begin = byId('company')
+    ? `<a class="btn primary" href="apps/company/start/index.html">Make your first file</a>`
+    : ''
   const example = byId('design')
-    ? `<a class="btn primary hero-example" href="${appPage('design')}#example">See a finished one</a>`
+    ? `<a class="btn" href="${appPage('design')}#example">See a finished one</a>`
     : ''
   const tabs = categories
     .map(
@@ -127,7 +170,7 @@ function market() {
   show(`<section class="hero">${scene()}
     <h1>Stop explaining your business to your AI</h1>
     <p>Small free apps. Answer a few questions and keep a file that any AI chat can read.</p>
-    ${example}
+    <div class="tabs hero-start">${begin}${example}</div>
     <label class="search">${icon('search')}<input type="search" aria-label="Search apps" placeholder="What do you keep repeating?"><kbd>/</kbd></label></section>
     <div class="filters"><div class="tabs">${tabs}</div>
     <label class="sort">${icon('sort')}<select aria-label="Sort apps">${Object.keys(
@@ -135,13 +178,12 @@ function market() {
     )
       .map((name) => '<option>' + name + '</option>')
       .join('')}</select>${icon('chev')}</label></div>
-    <div id="list" class="grid"></div>
-    <aside class="note"><h3>One file is a good start</h3><p>When your folder grows and your AI picks the wrong file, Atlas helps it find the right one.</p><a class="btn" href="#guide">When Atlas helps</a></aside>`)
-  $('.tabs').onclick = (e) => {
+    <div id="list" class="grid"></div>`)
+  $('.filters .tabs').onclick = (e) => {
     const chosen = e.target.closest('button')
     if (!chosen) return
     category = chosen.dataset.cat
-    for (const tab of $('.tabs').children) {
+    for (const tab of $('.filters .tabs').children) {
       tab.classList.toggle('active', tab === chosen)
       tab.setAttribute('aria-pressed', tab === chosen)
     }
@@ -180,21 +222,6 @@ document.addEventListener('keydown', (e) => {
   search.focus()
 })
 
-const searchStopWords = new Set(
-  'i a an the is my your our to me and who how get in on need with want us for what did we'.split(
-    ' ',
-  ),
-)
-function searchWords(text) {
-  return text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
-}
-function matches(a, terms) {
-  const words = searchWords(
-    [a.title, a.summary, a.keywords, a.category, a.file, a.maker].join(' '),
-  )
-  return terms.every((term) => words.some((word) => word.startsWith(term)))
-}
-
 function savedApps() {
   const gone = saved.some((id) => !byId(id))
   show(
@@ -216,26 +243,29 @@ function offlineCopies() {
     ${apps.length ? '<a class="btn primary" download href="artifacts/Atlas-artifacts.zip">Download all (.zip)</a>' : ''}</div>
     <div class="grid">${copies}</div>`)
 }
-function makers() {
-  const names = [...new Set(apps.map((a) => a.maker))]
-  show(
-    `<div class="lead"><h1>Makers</h1>${names.map((name) => '<p>' + makerLink(name) + '</p>').join('')}</div>`,
-  )
-}
-function maker(name) {
-  const made = apps.filter((a) => a.maker === name)
-  show(
-    `<div class="lead"><h1>${esc(name)}</h1><p>${made.length === 1 ? 'One app' : made.length + ' apps'}</p></div><div class="grid" id="list">${made.map(card).join('')}</div>`,
-  )
-}
+// One picture of what Atlas is for. The business is the one in the example files.
 function guide() {
-  show(`<article class="read"><h1>When Atlas helps</h1>
-    <h2>Start with a file</h2><p>Make one with an app here, download it and attach it to your next chat. That is all most people need at first.</p>
-    <h2>Check that it works</h2><p>Attach the file to a new chat and ask something it should answer. If the answer is right, keep going with your folder. <a href="#folder">Open My Atlas</a></p>
-    <h2>When a folder is not enough</h2><p>The folder grows. Your AI picks last year’s version, or cannot say where an answer came from. Atlas is for that moment. It finds the right file and shows you the source.</p>
-    <h2>Try both before you move</h2><p>Ask the same question with your folder and with Atlas. Compare the sources and what each one missed. Move only if Atlas is better for you.</p>
-    <h2>You approve every change</h2><p>Atlas shows the exact text and where it will go before anything is saved. If something is unclear, keep your download.</p>
-    <a class="btn" href="#explore">See all apps</a></article>`)
+  const prices = [
+    ['prices-2026.md', '450 kr'],
+    ['website-copy.md', 'From 490 kr'],
+    ['decision.md', '590 kr, with breakfast'],
+  ]
+  show(`<article class="guide"><h1>When Atlas helps</h1>
+    <p class="intro">A folder of files is enough for many businesses. It gets harder when the files stop agreeing with each other.</p>
+    <figure><div class="scene">
+    <section class="versions"><h2>One folder, three prices</h2>
+    <ul class="pile">${prices.map(([file, price]) => `<li><span>${file}</span>${price}</li>`).join('')}</ul>
+    <p>Each was written on a different day. Which one is meant today?</p></section>
+    <section class="uses"><h2>What Atlas is for</h2>
+    <div class="talk"><p class="question">What does the morning tour cost?</p>
+    <p class="answer"><b>590 kr, with breakfast</b><span class="source">${icon('file')}decision.md</span><span class="source">${icon('clock')}4 March 2027</span></p></div>
+    <p>It keeps the source and the date with each answer, so you can check.</p>
+    <div class="talk"><p class="answer">Mark the old price as replaced? <span class="choice">Yes</span><span class="choice">Not now</span></p></div>
+    <p>It asks before it changes anything.</p>
+    <p>It works with the AI agents you already use.</p></section>
+    </div><figcaption>An illustration with an invented business. Any AI can pick the wrong file, so look at the source.</figcaption></figure>
+    <p>Not sure you need it? Ask a few of your own questions with your folder and with Atlas, and compare.</p>
+    <p class="tabs"><a class="btn primary" href="#folder">Open My Atlas</a><a class="btn" href="#explore">See all apps</a></p></article>`)
 }
 function notFound() {
   show(
@@ -253,7 +283,6 @@ const views = {
   saved: savedApps,
   artifacts: offlineCopies,
   guide,
-  maker: makers,
 }
 let shown
 function route() {
@@ -269,18 +298,21 @@ function route() {
     showFolder()
     return
   }
-  if (modal.open) modal.close()
+  if (modal.open) {
+    if (!mayLeave()) {
+      history.pushState(null, '', '#folder')
+      return
+    }
+    modal.close()
+  }
   // Leaving My Atlas keeps the search the user had underneath it.
   if (shown === key) return
   shown = key
   for (const link of document.querySelectorAll('nav a'))
     if (link.hash === '#' + key) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
-  const name = apps.find(
-    (a) => 'maker/' + encodeURIComponent(a.maker) === key,
-  )?.maker
-  if (name) maker(name)
-  else (Object.hasOwn(views, key) ? views[key] : notFound)()
+  const view = Object.hasOwn(views, key) ? views[key] : notFound
+  view()
   window.scrollTo(0, 0)
 }
 countSaved()

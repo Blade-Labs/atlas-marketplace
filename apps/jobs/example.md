@@ -1,88 +1,53 @@
 # Jobs to be done
 
-Fictional example, possibly edited. Replace with evidence before use.
-
-When I have one free morning in Bergen, I want to get out on the fjord without planning a route, so that I can enjoy the water and still catch my train.
+Fictional example, possibly edited. Do not use it as evidence.
 
 ## Situation
 
 I have one free morning in Bergen
 
-Evidence · Owner statement
-
-## Motivation
+## What they want
 
 get out on the fjord without planning a route
 
-Evidence · Owner statement
-
-## Outcome
+## What it gives
 
 I can enjoy the water and still catch my train
 
-Evidence · Owner statement
-
-## Alternative
+## The old way
 
 Book a large sightseeing cruise.
 
-Evidence · Owner statement
-
-## Emotional
+## How they want to feel
 
 Confident on the water
 
-Evidence · Owner statement
-
-## Social
+## How they want to be seen
 
 A capable trip planner
-
-Evidence · Owner statement
 
 ## Push
 
 Crowded cruises feel impersonal.
 
-Evidence · Owner statement
-
 ## Pull
 
 A guide who can teach beginners.
 
-Evidence · Owner statement
-
-## Anxiety
+## Worry
 
 Capsizing on the first outing.
 
-Evidence · Owner statement
+A guess. Check it before you use it.
 
 ## Habit
 
 The cruise is already in the itinerary.
 
-Evidence · Owner statement
-
-## Outcome measure
+## How to measure it
 
 Reduce the time needed to find a suitable route before a morning departure.
 
-Evidence · Owner statement
-
 ## Source and date
 
-Fjord Kayak · fictional example
-
-Evidence · Owner statement
-
-## Test the switch (draft)
-
-Push · Crowded cruises feel impersonal.
-Pull · A guide who can teach beginners.
-
-Check the outcome for a direction, a measure, an object and a circumstance. No survey score is implied.
-
-## Reuse check
-
-The job statement describes progress, not a product, and all four forces have an entry.
+Fjord Kayak, a fictional example

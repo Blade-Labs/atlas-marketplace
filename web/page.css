@@ -153,6 +153,11 @@
   min-height: 17rem;
   max-height: 36rem;
 }
+@media (min-width: 72rem) {
+  .wide .opening-picture {
+    margin-top: -3rem;
+  }
+}
 .wide .opening .opening-picture::after {
   background: linear-gradient(var(--sky), transparent 4rem);
 }
@@ -230,7 +235,7 @@
   margin: 0;
 }
 
-.road img {
+.photograph img {
   display: block;
   width: 100%;
   height: auto;
@@ -268,199 +273,6 @@
   height: 1.7rem;
   border-radius: 50%;
   border: 2px solid #fffdf6;
-}
-
-.tones {
-  text-align: center;
-  max-width: 54rem;
-  margin: auto;
-}
-.tones span {
-  display: block;
-  font: 600 1.05rem/1.4 var(--body);
-  letter-spacing: 0;
-}
-.app-page .tones .never {
-  font: italic 450 clamp(1.4rem, 2.4vw, 1.9rem) / 1.25 var(--title);
-  color: var(--text);
-}
-.app-page .tones .always {
-  position: relative;
-  margin: 1.8rem 0;
-  padding: clamp(1.6rem, 4vw, 3.2rem);
-  border-radius: 2rem;
-  background: var(--tone);
-  font: 520 clamp(2rem, 4.4vw, 3.7rem) / 1.06 var(--title);
-  letter-spacing: -0.03em;
-}
-.always::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -1.5rem;
-  border: solid transparent;
-  border-width: 1.6rem 1.2rem 0;
-  border-top-color: var(--tone);
-}
-.app-page .tone-note {
-  padding-top: 0.8rem;
-  color: var(--text);
-}
-
-.ticket {
-  display: grid;
-  grid-template-columns: 1.9fr 1fr;
-}
-.ticket-main,
-.ticket-stub {
-  background: var(--tone);
-  padding: clamp(1.5rem, 4vw, 3.4rem);
-  border-radius: 1.4rem;
-}
-.ticket-main .say {
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  margin-bottom: 1.4rem;
-}
-.ticket-main p:last-child {
-  font-size: 1.3rem;
-}
-.ticket-stub {
-  border-left: 3px dashed var(--deep);
-  background: #ffe09a;
-  display: grid;
-  gap: 1.3rem;
-  align-content: center;
-}
-.app-page .ticket-check {
-  grid-column: 1 / -1;
-  padding-top: 1.2rem;
-  color: var(--text);
-}
-.app-page .ticket-check b {
-  display: inline;
-}
-
-.ache > .say {
-  background: #f36638;
-  color: #1c0d06;
-  padding: clamp(1.6rem, 5vw, 4rem);
-  border-radius: 1.6rem 1.6rem 0 0;
-  font-size: clamp(2rem, 4.6vw, 3.9rem);
-}
-.ache-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  overflow: hidden;
-  border-radius: 0 0 1.6rem 1.6rem;
-}
-.ache-steps p {
-  padding: 1.6rem clamp(1rem, 2.4vw, 2.2rem);
-  background: #ffb27a;
-}
-.ache-steps p:nth-child(2) {
-  background: #ffd08f;
-}
-.ache-steps p:nth-child(3) {
-  background: #ffe9c0;
-}
-
-.shelf-pair {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 1.2rem;
-}
-.today,
-.later {
-  padding: clamp(1.5rem, 3.4vw, 3rem);
-  border-radius: 1.6rem;
-}
-.today {
-  background: var(--tone);
-}
-.later {
-  border: 2px dashed #6d8fa3;
-}
-.shelf-pair .say {
-  margin: 1.2rem 0 1rem;
-}
-.later .say {
-  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
-}
-.app-page .later :is(p, h3),
-.app-page .shelf-name {
-  color: var(--ink);
-}
-.shelf-name {
-  grid-column: 1 / -1;
-}
-
-.pull {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  text-align: center;
-}
-.pull > .say {
-  grid-column: 1 / -1;
-  max-width: 48rem;
-  margin: 0 auto 2.4rem;
-  color: var(--ink);
-  font-size: clamp(1.9rem, 4vw, 3.3rem);
-}
-.pull-side {
-  background: var(--tone);
-  padding: 1.8rem clamp(1.6rem, 5vw, 4.5rem);
-  display: grid;
-  gap: 0.35rem;
-  align-content: center;
-}
-.toward {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 2.6rem) 0,
-    100% 50%,
-    calc(100% - 2.6rem) 100%,
-    0 100%
-  );
-  border-radius: 1.4rem 0 0 1.4rem;
-}
-.back {
-  background: #f7b8a0;
-  clip-path: polygon(2.6rem 0, 100% 0, 100% 100%, 2.6rem 100%, 0 50%);
-  border-radius: 0 1.4rem 1.4rem 0;
-}
-
-.heard {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: end;
-}
-.heard blockquote {
-  background: var(--tone);
-  padding: clamp(1.6rem, 5vw, 4rem);
-  border-radius: 2rem 2rem 2rem 0.3rem;
-  font: 520 clamp(2.1rem, 4.6vw, 4rem) / 1.04 var(--title);
-  letter-spacing: -0.03em;
-}
-.heard footer {
-  display: block;
-  border: 0;
-  padding: 1.6rem 0 0;
-  font: 400 1.05rem/1.4 var(--body);
-  letter-spacing: 0;
-}
-.heard-notes {
-  display: grid;
-  gap: 1.2rem;
-}
-.heard-notes p {
-  background: #ffe9a8;
-  padding: 1.4rem;
-  rotate: 1.2deg;
-  box-shadow: 0 0.6rem 1.6rem #173e391a;
-}
-.heard-notes p + p {
-  rotate: -1deg;
 }
 
 .letter {
@@ -511,12 +323,16 @@
   border-radius: 0.6rem 0.6rem 0 0;
 }
 .sheet-body {
-  background: var(--sheet);
-  padding: 1.8rem 2rem;
   height: 25rem;
   overflow: hidden;
   border-radius: 0 0.6rem 0.6rem;
   mask: linear-gradient(#000 70%, transparent);
+}
+/* The paper is as long as its text, however long that is. The window above cuts off both. */
+.sheet-body > div {
+  background: var(--sheet);
+  min-height: 100%;
+  padding: 1.8rem 2rem;
 }
 .sheet p {
   color: #4a5a55;
@@ -694,24 +510,16 @@
 }
 @media (max-width: 58rem) {
   .buyer,
-  .ticket,
-  .ache-steps,
-  .shelf-pair,
-  .heard,
   .reuse-it,
   .after {
     grid-template-columns: 1fr;
   }
-  .road img {
+  .photograph img {
     max-width: 32rem;
     margin: auto;
   }
   .buyer-picture {
     height: clamp(15rem, 56vw, 26rem);
-  }
-  .ticket-stub {
-    border-left: 0;
-    border-top: 3px dashed var(--deep);
   }
   .left .sheet {
     order: 0;
@@ -723,17 +531,6 @@
 @media (max-width: 42rem) {
   .mock {
     padding: 1rem 1rem 1.2rem;
-  }
-  .pull {
-    grid-template-columns: 1fr;
-    gap: 0.8rem;
-  }
-  .pull-side {
-    clip-path: none;
-    border-radius: 1.2rem;
-  }
-  .pull .say {
-    margin-bottom: 1rem;
   }
 }
 

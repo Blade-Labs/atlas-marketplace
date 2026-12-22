@@ -1,49 +1,33 @@
 # Interview notes
 
-Fictional example, possibly edited. Replace with evidence before use.
+Fictional example, possibly edited. Do not use it as evidence.
 
-## Context
+## Who and when
 
 Guest A, after a morning tour in May
 
-Evidence · Owner statement
-
-## Verbatim quote
+## Their words
 
 I nearly booked the cruise because I had never paddled.
 
-Evidence · Owner statement
-
-## Interpretation
+## What it might mean
 
 Experience requirements may be unclear.
 
-Evidence · Owner statement
-
-## Follow-up
+## Ask next
 
 What made you decide the tour would work for you?
 
-Evidence · Owner statement
+## Where to find it
 
-## Source locator
-
-Anonymised interview A · 02:16
-
-Evidence · Owner statement
+Interview A, minute 2:16
 
 ## Source and date
 
-Fjord Kayak · fictional example
+Fjord Kayak, a fictional example
 
-Evidence · Owner statement
+## Can you quote this?
 
-## Evidence check (draft)
+Yes, after checking it against interview A, minute 2:16.
 
-Locate the exact quote before using it as evidence.
-
-Next question — What made you decide the tour would work for you?
-
-## Reuse check
-
-Every quotation matches the original including provenance.
+Our reading of it is not part of the quote.

@@ -1,0 +1,1030 @@
+[
+  {
+    "name": "web shop, WhatsApp",
+    "text": "[14/12, 09:12] Priya: ok so are we doing the shopify thing or not\n[14/12, 09:13] Marek: i still think woocomerce is cheaper\n[14/12, 09:13] Marek: like 0/month vs 39\n[14/12, 09:15] Priya: yeah but who fixes it when it breaks. last time site was down 2 days before eid 😭\n[14/12, 09:16] Marek: true\n[14/12, 09:20] Dan: can someone send me the logo pls\n[14/12, 09:22] Priya: etsy only is also an option but they take 6.5% and we dont own the customers\n[14/12, 09:31] Marek: ok fine lets go shopify, 39 a month, bc nobody here can fix wordpress\n[14/12, 09:31] Priya: 👍 done\n[14/12, 09:33] Dan: im ok but if fees go over 100/mo i want to look at it again\n[14/12, 09:40] Priya: who moves the old orders over??\n[14/12, 09:41] Marek: dunno lets see after xmas",
+    "expect": {
+      "question": [
+        "shopify thing"
+      ],
+      "choice": [
+        "shopify"
+      ],
+      "status": "agreed",
+      "reason": [
+        "fix wordpress"
+      ],
+      "who": [
+        "marek"
+      ],
+      "when": [
+        "14/12"
+      ],
+      "disagree": null
+    }
+  },
+  {
+    "name": "web shop, plain names",
+    "text": "Priya: ok so are we doing the shopify thing or not\nMarek: i still think woocomerce is cheaper\nPriya: yeah but who fixes it when it breaks\nMarek: ok fine lets go shopify, 39 a month, bc nobody here can fix wordpress\nPriya: 👍 done\nDan: if fees go over 100/mo i want to look at it again\nPriya: who moves the old orders over??",
+    "expect": {
+      "question": [
+        "shopify thing"
+      ],
+      "choice": [
+        "shopify"
+      ],
+      "status": "agreed",
+      "reason": [
+        "fix wordpress"
+      ],
+      "who": [
+        "marek"
+      ],
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "web shop, Slack",
+    "text": "priya  9:12 AM\nso shopify or woo?\nmarek  9:31 AM\ngoing with shopify because nobody here can fix wordpress when it breaks\npriya  9:33 AM\nok but tom still wants etsy. do we keep the old domain?",
+    "expect": {
+      "question": [
+        "shopify or woo"
+      ],
+      "choice": [
+        "shopify"
+      ],
+      "status": "agreed",
+      "reason": [
+        "fix wordpress"
+      ],
+      "who": [
+        "marek"
+      ],
+      "when": null,
+      "disagree": [
+        "etsy"
+      ]
+    }
+  },
+  {
+    "name": "one line",
+    "text": "we go with shopify not woocomerce bc nobody can fix wordpress",
+    "expect": {
+      "question": null,
+      "choice": [
+        "shopify"
+      ],
+      "status": "agreed",
+      "reason": [
+        "fix wordpress"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "market stall, second language",
+    "text": "yesterday me and Ola we decide to stop sell in market on sunday, is too much work for few money. we will do only online order. Ola is not happy, he like the market. we look again in summer",
+    "expect": {
+      "question": null,
+      "choice": [
+        "stop sell in market"
+      ],
+      "status": "agreed",
+      "reason": [
+        "too much work"
+      ],
+      "who": [
+        "ola"
+      ],
+      "when": null,
+      "disagree": [
+        "not happy"
+      ]
+    }
+  },
+  {
+    "name": "hire, sloppy",
+    "text": "ok hiring anna instead of the agency, shes cheaper + knows our stuff. starts jan. still need to sort contract",
+    "expect": {
+      "question": null,
+      "choice": [
+        "anna"
+      ],
+      "status": "agreed",
+      "reason": [
+        "cheaper"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "launch, email",
+    "text": "Hi all, thanks for the call today. We agreed to move the launch to 3 February because the packaging won't arrive until late January. We considered launching without boxes but Sam thought it would look cheap. Lena will tell the shops. We still need to decide whether to run the ads anyway. Best, Jo",
+    "expect": {
+      "question": null,
+      "choice": [
+        "move the launch",
+        "3 february"
+      ],
+      "status": "agreed",
+      "reason": [
+        "packaging won't arrive"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "bakery van, quoted email",
+    "text": "Hi Tomas,\n\nFine by me, let's lease the van. Buying one would eat all the cash we have for the oven.\n\nInes\n\nOn Mon, 8 Feb 2027 at 18:02, Tomas Brandt wrote:\n> Hi Ines,\n> The garage called again. Do we buy the van or lease it?\n> I need to tell them by Thursday.\n> Tomas",
+    "expect": {
+      "question": [
+        "buy the van or lease"
+      ],
+      "choice": [
+        "lease the van"
+      ],
+      "status": "agreed",
+      "reason": [
+        "eat all the cash"
+      ],
+      "who": [
+        "ines"
+      ],
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "yoga studio, Teams",
+    "text": "[10:02] Farah Aziz\nMorning! Should we drop the 7am class? Only two people came last week\n[10:05] Joost de Wit\nI don't like that, the two who come are our oldest members\n[10:09] Farah Aziz\nWhat about moving it to 8 instead\n[10:11] Joost de Wit\nYes, that works for me\n[10:12] Farah Aziz\nGreat, moving it to 8 from March then",
+    "expect": {
+      "question": [
+        "drop the 7am class"
+      ],
+      "choice": [
+        "to 8"
+      ],
+      "status": "agreed",
+      "reason": null,
+      "who": [
+        "farah"
+      ],
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "coffee roaster, WhatsApp dash",
+    "text": "03/05/2027, 21:14 - Nneka: did the new bags come\n03/05/2027, 21:15 - Sipho: not yet\n03/05/2027, 21:20 - Nneka: im thinking we could try a subscription, like 1 bag a month\n03/05/2027, 21:22 - Sipho: maybe. need to check the postage cost first\n03/05/2027, 21:23 - Nneka: ok look at it and tell me",
+    "expect": {
+      "question": null,
+      "choice": [
+        "subscription"
+      ],
+      "status": "proposed",
+      "reason": null,
+      "who": [
+        "nneka"
+      ],
+      "when": [
+        "03/05/2027"
+      ],
+      "disagree": null
+    }
+  },
+  {
+    "name": "dental lab, no decision",
+    "text": "Lucía: supplier says the zirconia is late again\nPavel: how late\nLucía: 2 weeks maybe 3\nPavel: ugh. i call them tomorrow\nLucía: thx. also the printer is making that noise\nPavel: will have a look",
+    "expect": {
+      "question": null,
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "landscaping, still open",
+    "text": "Hey both, had a long call with the council about the park job. They want an answer by the 20th. It is good money but it means no private gardens until June. Honestly I can't decide. What do you two think?",
+    "expect": {
+      "question": null,
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "game studio, voice note text",
+    "text": "so quick update, after the call with Renske and the publisher we decided not to do the console version this year, mainly since we would need two more people and we cant pay them. renske is still not convinced, she thinks we lose the christmas sales. lets look at it again when the pc version hits 20k copies",
+    "expect": {
+      "question": null,
+      "choice": [
+        "not to do the console version"
+      ],
+      "status": "agreed",
+      "reason": [
+        "two more people"
+      ],
+      "who": [
+        "renske"
+      ],
+      "when": null,
+      "disagree": [
+        "not convinced"
+      ]
+    }
+  },
+  {
+    "name": "tutoring, pricing proposal",
+    "text": "Hi Amal, I went through the numbers. I would suggest we raise the group lessons from 18 to 22 euros in September, because the room got more expensive. Can you sleep on it and tell me what you think? Greta",
+    "expect": {
+      "question": null,
+      "choice": [
+        "raise the group lessons"
+      ],
+      "status": "proposed",
+      "reason": [
+        "room got more expensive"
+      ],
+      "who": [
+        "greta"
+      ],
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "food truck, changed mind",
+    "text": "Kofi: festival in Leeds or the wedding on the 12th?\nBea: festival!! more people\nKofi: wedding pays upfront tho\nBea: hmm true. but i hate weddings\nKofi: they pay 1400\nBea: ok ok wedding it is, 1400 upfront is safer\nKofi: deal, i'll tell them",
+    "expect": {
+      "question": [
+        "festival in leeds or the wedding"
+      ],
+      "choice": [
+        "wedding"
+      ],
+      "status": "agreed",
+      "reason": [
+        "safer"
+      ],
+      "who": [
+        "bea"
+      ],
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "clinic software, Slack bots",
+    "text": "Hana Kim  [11:41 AM]\nBooking tool: we have to pick one today\nHana Kim  [11:42 AM]\nI tried both, calendly has no reminders by sms\nOlu  [11:50 AM]\nthen simplybook. patients never read email\nHana Kim  [11:51 AM]\n+1\nOlu  [11:52 AM]\nbooked the yearly plan",
+    "expect": {
+      "question": null,
+      "choice": [
+        "simplybook"
+      ],
+      "status": "agreed",
+      "reason": [
+        "never read email"
+      ],
+      "who": [
+        "olu"
+      ],
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "bakery flour, reason in another line",
+    "text": "[02/06/2027, 07:40] Ilse: flour again.. Hoffmann or stay with the mill??\n[02/06/2027, 07:42] Ravi: the mill forgot us twice in may\n[02/06/2027, 07:43] Ilse: hoffmann is 30 cent more tho\n[02/06/2027, 07:50] Ravi: yes but they come every morning, we never wait\n[02/06/2027, 07:58] Ilse: ok fine hoffmann it is then. from monday\n[02/06/2027, 07:58] Ravi: 👍",
+    "expect": {
+      "question": [
+        "hoffmann or stay"
+      ],
+      "choice": [
+        "hoffmann"
+      ],
+      "status": "agreed",
+      "reason": [
+        "every morning"
+      ],
+      "who": [
+        "ilse"
+      ],
+      "when": [
+        "02/06/2027"
+      ],
+      "disagree": null,
+      "before": null
+    },
+    "reasonLine": [
+      "every morning"
+    ]
+  },
+  {
+    "name": "gym plan, lets do that",
+    "text": "noor  4:02 PM\nso do we drop the day pass or not\nEmil B  4:03 PM\nid keep it, half our members started with one\nnoor  4:05 PM\nsure but nobody buys it twice and the desk is flooded\nEmil B  4:08 PM\nhmm. what about a 3 visit card insted\nnoor  4:09 PM\nok lets do that. day pass ends 1 may\nEmil B  4:10 PM\nfine by me",
+    "expect": {
+      "question": [
+        "drop the day pass"
+      ],
+      "choice": [
+        "3 visit card"
+      ],
+      "status": "agreed",
+      "reason": [
+        "desk is flooded"
+      ],
+      "who": [
+        "noor"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "reasonLine": [
+      "desk is flooded"
+    ],
+    "tap": {
+      "press": "Noor: ok lets do that.",
+      "choice": [
+        "3 visit card"
+      ],
+      "who": "Noor",
+      "notPath": "3 visit card"
+    }
+  },
+  {
+    "name": "studio lease, long email",
+    "text": "From: Marit Dahl\nTo: Jonas, Pia\nDate: 9 Sep 2026\nSubject: Re: studio\n\nHi both,\n\nAfter we saw it on Monday we have decided to not take the harbour studio. The light is great but the contract is for 6 years and nobody knows how many we are next year. We keep the garage until spring.\n\nPia, can you tell the owner?\n\nMarit\n\n> On 8 Sep Jonas wrote:\n> I think we should take it, best one so far",
+    "expect": {
+      "question": null,
+      "choice": [
+        "not take the harbour studio"
+      ],
+      "status": "agreed",
+      "reason": [
+        "6 years"
+      ],
+      "who": null,
+      "when": [
+        "9 sep 2026"
+      ],
+      "disagree": null,
+      "before": null
+    },
+    "reasonLine": [
+      "6 years"
+    ]
+  },
+  {
+    "name": "label design, only opinions",
+    "text": "Rosa: did you see the label drafts\nFemi: yes I like the blue one but the letters are tiny\nRosa: i prefer green to be honest\nFemi: lets ask Dele when he is in\nRosa: ok",
+    "expect": {
+      "question": null,
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "tap": {
+      "press": "Femi: yes I like the blue one but the letters are tiny",
+      "choice": [
+        "blue one"
+      ],
+      "who": "Femi"
+    }
+  },
+  {
+    "name": "course launch, proposal waits",
+    "text": "Hugo: i propose we move the course to april, the videos are not ready and i dont want to refund anyone\nLien: maybe.. need to think, the school expects march\nHugo: ok think about it and we talk friday",
+    "expect": {
+      "question": null,
+      "choice": [
+        "move the course to april"
+      ],
+      "status": "proposed",
+      "reason": [
+        "videos are not ready"
+      ],
+      "who": [
+        "hugo"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    }
+  },
+  {
+    "name": "label Proposal",
+    "text": "Proposal: raise the day rate to 520 because the fuel costs more",
+    "expect": {
+      "question": null,
+      "choice": [
+        "raise the day rate"
+      ],
+      "status": "proposed",
+      "reason": [
+        "fuel costs more"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    }
+  },
+  {
+    "name": "crates, second language",
+    "text": "Hello Tomo, about the crates. We was thinking wood because is strong, but shop in Lyon not want. So we choose carton, even it cost 0.20 more each one. My sister say metal is more nice but it is too heavy for post. Please order 500. Bao",
+    "expect": {
+      "question": null,
+      "choice": [
+        "carton"
+      ],
+      "status": "agreed",
+      "reason": [
+        "shop in lyon not want"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "reasonLine": [
+      "lyon not want"
+    ]
+  },
+  {
+    "name": "first hire, changed later",
+    "text": "Kira: ok so we hire Paul as the full time cook, agreed?\nSol: agreed!\nKira: 🎉\nKira: hmm wait. spoke to the bank, we cant pay a full time before june\nSol: ugh. so someone part time?\nKira: yes lets take Mina 3 evenings a week instead. we look at it again in june\nSol: ok good",
+    "expect": {
+      "question": null,
+      "choice": [
+        "mina"
+      ],
+      "status": "agreed",
+      "reason": [
+        "cant pay a full time"
+      ],
+      "who": [
+        "kira"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": [
+        "paul"
+      ]
+    },
+    "reasonLine": [
+      "cant pay a full time"
+    ]
+  },
+  {
+    "name": "shop hours, a small yes",
+    "text": "Greta: hey should we open mondays?\nOtis: no way im half dead\nGreta: only until easter?\nOtis: ok only the 2 mondays before easter, 10-15, then closed again. its when people buy eggs\nGreta: deal",
+    "expect": {
+      "question": [
+        "open mondays"
+      ],
+      "choice": [
+        "2 mondays before easter"
+      ],
+      "status": "agreed",
+      "reason": [
+        "people buy eggs"
+      ],
+      "who": [
+        "otis"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "reasonLine": [
+      "people buy eggs"
+    ]
+  },
+  {
+    "name": "dog groomers, second van",
+    "text": "[09/03/2026, 18:41:07] Aoife: lads are we getting the second van or hiring someone for the shop\n[09/03/2026, 18:43:50] Declan: Did anyone feed the parrot btw\n[09/03/2026, 18:44:12] Aoife: yes he bit me\n[09/03/2026, 18:47:33] Declan: Van for me. We turned away 11 call outs in February\n[09/03/2026, 18:49:02] Niamh: no way, the insurance on the first one nearly killed us\n[09/03/2026, 18:52:40] Declan: I got a quote, 1,480 for the year for both if we stay with the same broker\n[09/03/2026, 18:53:15] Niamh: both??\n[09/03/2026, 18:53:29] Declan: both\n[09/03/2026, 18:58:01] Niamh: ok fair enough, I'm in then\n[09/03/2026, 19:01:44] Aoife: Grand so, second van it is. Declan will you ring the garage in the morning\n[09/03/2026, 19:02:10] Declan: 👍",
+    "expect": {
+      "question": [
+        "second van",
+        "hiring"
+      ],
+      "choice": [
+        "second van"
+      ],
+      "status": "agreed",
+      "reason": [
+        "turned away 11"
+      ],
+      "who": [
+        "aoife"
+      ],
+      "when": [
+        "09/03/2026"
+      ],
+      "disagree": null
+    }
+  },
+  {
+    "name": "pottery studio, etsy",
+    "text": "Tomasz  9:14 AM\nmorning. so what are we doing about Etsy, keep it or close the shop there?\nRenée  9:16 AM\nfees were 19% of what we took there last month once you count the ads\nOfelia  9:21 AM\nI still get my regulars through there though. the mug people\nTomasz  9:22 AM\nalso kiln 2 is at 600, dont open it\nRenée  9:25 AM\nthey can buy on our own site\n:+1: 1\nTomasz  9:40 AM\nRight, we close Etsy at the end of the month. I'll put a note on the listings\nOfelia  9:44 AM\nok, your call, but I still think it's a mistake. we will lose the mug people",
+    "expect": {
+      "question": [
+        "etsy",
+        "keep it or close"
+      ],
+      "choice": [
+        "close etsy"
+      ],
+      "status": "agreed",
+      "reason": [
+        "19%"
+      ],
+      "who": [
+        "tomasz"
+      ],
+      "when": null,
+      "disagree": [
+        "lose the mug people"
+      ]
+    }
+  },
+  {
+    "name": "plumbers, call-out fee",
+    "text": "[2:14 PM] Thandeka Mokoena\nGuys the small jobs are killing us. Drove to Benoni and back this morning for a washer\n[2:16 PM] Pieter Nel\nhaha the famous washer\n[2:20 PM] Thandeka Mokoena\nWhat if we charge a R350 call-out fee and take it off the bill when they go ahead with the job? Then at least the diesel is covered\n[2:31 PM] Pieter Nel\nHmm. Let me look at what the others charge first\n[2:33 PM] Lerato\nGeyser for Mrs Adams arrived, it's by the back door\n[2:40 PM] Thandeka Mokoena\nThanks Lerato. Ok Pieter no rush, shout when you've looked",
+    "expect": {
+      "question": null,
+      "choice": [
+        "r350",
+        "call-out fee"
+      ],
+      "status": "proposed",
+      "reason": [
+        "diesel is covered"
+      ],
+      "who": [
+        "thandeka"
+      ],
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "greeting cards, printer",
+    "text": "From: Bence Halmi\nSent: Friday, 6 November 2026 09:31\nTo: Marta Oyelaran\nSubject: Re: printer for the spring cards\n\nHi Marta,\n\nSorry for the slow answer, the little one was ill. Yes, let's go with the printer in Leeds. They will do a run of 300 and Gdansk won't start under 2,000.\nCan you send them the bleed files?\n\nBence\n\n> On Thu, 5 Nov 2026 at 16:08, Marta Oyelaran wrote:\n> Hi Bence, should we stay with Gdansk for the spring cards or try the printer in Leeds?\n> Samples from both are on your desk. Leeds is a bit yellower but I don't mind it.",
+    "expect": {
+      "question": [
+        "gdansk",
+        "leeds"
+      ],
+      "choice": [
+        "leeds"
+      ],
+      "status": "agreed",
+      "reason": [
+        "300"
+      ],
+      "who": [
+        "bence"
+      ],
+      "when": [
+        "6 november 2026"
+      ],
+      "disagree": null
+    }
+  },
+  {
+    "name": "candle makers, christmas market",
+    "text": "do we do the xmas market this yr or not\nstall is 640 for the wkend, same as last yr\ni had flu last yr dont remember any of it lol\nwe cant do both that and the online orders with just us 2\nyeah true\nok lets skip the market then and just do online\nagreed. thank god\ncan u get more brown tape when ur out",
+    "expect": {
+      "question": [
+        "xmas market"
+      ],
+      "choice": [
+        "skip the market"
+      ],
+      "status": "agreed",
+      "reason": [
+        "cant do both"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "one line, accounting tool",
+    "text": "Quick one for everybody, we're going with Xero from 1 July because the bookkeeper already knows it, so please nobody renew the QuickBooks thing",
+    "expect": {
+      "question": null,
+      "choice": [
+        "xero"
+      ],
+      "status": "agreed",
+      "reason": [
+        "bookkeeper already knows it"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "caterers, school lunches",
+    "text": "12/08/2026, 08:15 - Kofi: Good morning. The school called again about the lunches\n12/08/2026, 08:15 - Kofi: Should we take the school contract?\n12/08/2026, 08:22 - Abena: Morning. How many plates is it\n12/08/2026, 08:24 - Kofi: 300, maybe 350 in second term\n12/08/2026, 08:31 - Abena: Ei. And they pay monthly or per week?\n12/08/2026, 08:33 - Kofi: She did not say\n12/08/2026, 08:40 - Yaw: <Media omitted>\n12/08/2026, 08:41 - Yaw: is this our cooler box or the church's\n12/08/2026, 08:47 - Abena: Church. Kofi ask her about the payment and I will check the gas price\n12/08/2026, 08:50 - Kofi: Ok I will call her after 2, we talk in the evening",
+    "expect": {
+      "question": [
+        "school contract"
+      ],
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "bike workshop, service price",
+    "text": "Luca: hello, I have make the numbers yesterday night\nLuca: I propose we rise the basic service from 45 to 55 euro, because the parts are cost much more since the spring\nIlse: 55 is a lot. The students will go to the other shop, I am not convinced\nLuca: the other shop is close on Saturday\nIlse: yes but still, they will go\nLuca: ok think about it please, we speak Monday\nIlse: ok. And who has take the 15 key again??",
+    "expect": {
+      "question": null,
+      "choice": [
+        "55"
+      ],
+      "status": "proposed",
+      "reason": [
+        "parts",
+        "much more"
+      ],
+      "who": [
+        "luca"
+      ],
+      "when": null,
+      "disagree": [
+        "students will go to the other shop"
+      ]
+    }
+  },
+  {
+    "name": "whatsapp export, kiln repair or replace",
+    "text": "[09/03/2026, 08:12:41] Inês Tavares: morning, kiln 2 tripped again overnight 😩 half the mugs are cracked\n[09/03/2026, 08:14:03] Duarte: again?? that's the third time since Christmas\n[09/03/2026, 08:15:30] Inês Tavares: so do we repair it or buy a new one?\n[09/03/2026, 08:19:55] Duarte: I'd repair. The guy from Braga charges 400 and he can come Friday\n[09/03/2026, 08:21:10] Mafalda Reis: honestly I would rather replace it, we keep paying for the same fault\n[09/03/2026, 08:22:47] Mafalda Reis: <Media omitted>\n[09/03/2026, 08:26:02] Duarte: nice crack pattern, we could sell it as art lol\n[09/03/2026, 11:40:18] Inês Tavares: ok spoke to the bank. We buy the new 200 litre kiln and sell the old one for parts\n[09/03/2026, 11:41:36] Duarte: fair enough, fine by me\n[09/03/2026, 11:43:09] Mafalda Reis: 🙌",
+    "expect": {
+      "question": [
+        "repair",
+        "new one"
+      ],
+      "choice": [
+        "new 200 litre kiln"
+      ],
+      "status": "agreed",
+      "reason": [
+        "same fault"
+      ],
+      "who": [
+        "inês"
+      ],
+      "when": [
+        "09/03/2026"
+      ],
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "buy the new 200 litre kiln"
+      ]
+    ],
+    "reasonLine": [
+      "paying for the same fault"
+    ]
+  },
+  {
+    "name": "slack copy, short yes to a suggestion",
+    "text": "Rohan Pillai  9:47 AM\nthe courier is putting prices up again from next month, 11% this time\nRohan Pillai  9:48 AM\nwhat do we do about free delivery?\nTeagan Boyle  9:55 AM\nCould keep it but only for orders over $80? Average basket is 62 so most people would add one more candle\nRohan Pillai  9:56 AM\nhmm\nTeagan Boyle  9:56 AM\nalso the label printer is out of ink, does anyone know where the spare is\nMarcus Oyelaran  10:03 AM\nsecond drawer under the sink, don't ask\nRohan Pillai  10:10 AM\nyes let's do that, the $80 thing. I'll change the banner tonight",
+    "expect": {
+      "question": [
+        "free delivery"
+      ],
+      "choice": [
+        "orders over $80"
+      ],
+      "status": "agreed",
+      "reason": [
+        "add one more candle"
+      ],
+      "who": [
+        "rohan"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "yes let's do that"
+      ],
+      [
+        "only for orders over $80"
+      ]
+    ],
+    "reasonLine": [
+      "average basket is 62"
+    ]
+  },
+  {
+    "name": "name: text, nothing decided",
+    "text": "Hanneke: did you see the mail from the landlord about the second unit\nJoost: yes. 1.150 a month, no parking\nHanneke: we do need the space, the bikes are standing in the hallway\nJoost: but winter is slow, last January we repaired 14 bikes in total\nHanneke: true\nJoost: can you ask him if it can start in April?\nHanneke: I will call him tomorrow. Then we talk again on Sunday\nJoost: ok. bring the good coffee",
+    "expect": {
+      "question": null,
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": null,
+    "reasonLine": null
+  },
+  {
+    "name": "quoted email reply",
+    "text": "Hi Callum,\n\nThanks for sending these over. I've been through all three quotes with Moira and we'd like to go with Fennick & Sons for the packaging. They were not the cheapest, but they are the only ones who can print runs under 500.\n\nCould you let the other two know politely?\n\nBest,\nIsla\n\nOn Tue, 14 Apr 2026 at 16:22, Callum Drever wrote:\n> Hi Isla,\n> Quotes attached. Which printer do you want for the new soap boxes?\n> Harbour Print is cheapest by some way, Fennick & Sons are in the middle.\n> I need to know by the end of the week if we want to make the June fairs.\n> Callum",
+    "expect": {
+      "question": [
+        "which printer",
+        "soap boxes"
+      ],
+      "choice": [
+        "fennick & sons"
+      ],
+      "status": "agreed",
+      "reason": [
+        "runs under 500"
+      ],
+      "who": [
+        "isla"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "go with fennick & sons"
+      ]
+    ],
+    "reasonLine": [
+      "only ones",
+      "runs under 500"
+    ]
+  },
+  {
+    "name": "teams copy, open proposal",
+    "text": "Yusuf Demirel\n12/05/2026 13:02\nHi both, the food truck permit for the harbour is only valid until end of June. After that we have no place for the summer.\nLena Brandt\n12/05/2026 13:10\nWhat about the brewery yard? Do they still search somebody?\nYusuf Demirel\n12/05/2026 13:31\nI called them. My proposal is that we take the brewery yard from Thursday to Saturday and leave Sunday free. They have already electricity and toilets there, so we don't need the generator.\nLena Brandt\n12/05/2026 13:33\nSounds interesting, I must check with my babysitter for the Thursdays\nEmre K.\n12/05/2026 13:50\nI am in the dentist, will read later",
+    "expect": {
+      "question": null,
+      "choice": [
+        "brewery yard",
+        "thursday to saturday"
+      ],
+      "status": "proposed",
+      "reason": [
+        "electricity"
+      ],
+      "who": [
+        "yusuf"
+      ],
+      "when": [
+        "12/05/2026"
+      ],
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "we take the brewery yard",
+        "thursday to saturday"
+      ]
+    ],
+    "reasonLine": [
+      "already electricity and toilets"
+    ]
+  },
+  {
+    "name": "one line, lower case, no names",
+    "text": "just so its written down somewhere, were switching to the 5kg sacks for all the cafe orders, the small bags take forever to pack and we loose money on every one",
+    "expect": {
+      "question": null,
+      "choice": [
+        "5kg sacks"
+      ],
+      "status": "agreed",
+      "reason": [
+        "forever to pack"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "switching to the 5kg sacks"
+      ]
+    ],
+    "reasonLine": [
+      "take forever to pack"
+    ]
+  },
+  {
+    "name": "lower case typos, earlier decision replaced",
+    "text": "dee: right so fri or sat for the opening\nkofi: friday. everyones got money on a friday\ndee: ok friday 19th it is then, il tell the dj\nkofi: 👍\ndee: also did u pay the sign guy\nkofi: half. he gets the rest when the lights actualy work\ndee: lol fair\nkofi: dee just seen theres a big match on the friday night, nobody will come for a haircut an drinks\ndee: oh for gods sake\ndee: ok scrap friday, were opening on saturday 20th instead. il ring the dj back\nkofi: sound",
+    "expect": {
+      "question": [
+        "fri or sat",
+        "opening"
+      ],
+      "choice": [
+        "saturday 20th"
+      ],
+      "status": "agreed",
+      "reason": [
+        "big match"
+      ],
+      "who": [
+        "dee"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": [
+        "friday 19th"
+      ]
+    },
+    "line": [
+      [
+        "opening on saturday 20th"
+      ]
+    ],
+    "reasonLine": [
+      "big match on the friday"
+    ]
+  },
+  {
+    "name": "paragraph without names, only thinking",
+    "text": "Been going round in circles on this all week. The accountant thinks we should register for VAT now, my brother says wait until we actually hit the threshold, and I can see both sides. If we register we can claim back the oven and the van, which is real money, but then every wedding cake goes up in price or we eat the difference. We did 71k in the last twelve months so it is coming either way. Would love to hear from anyone who registered early, was it worth the hassle? Also if anyone has a decent bookkeeper near Leeds please shout.",
+    "expect": {
+      "question": null,
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": null,
+    "reasonLine": null
+  },
+  {
+    "name": "whatsapp android, short go ahead reply",
+    "text": "02/07/2026, 19:04 - Wanjiru: Good evening team. Milk supplier has failed us again today, 40 litres short\n02/07/2026, 19:06 - Otieno: Haki 😤 third time this month\n02/07/2026, 19:09 - Wanjiru: Customers were sent away at 4pm. It is not good for our name\n02/07/2026, 19:15 - Otieno: I suggest we split the order, half from Kamau's farm and half from the cooperative. If one fails we still have yoghurt to sell\n02/07/2026, 19:16 - Achieng: Who has the key for the cold room?\n02/07/2026, 19:17 - Otieno: Me, I am coming\n02/07/2026, 19:31 - Wanjiru: Yes, go ahead with that\n02/07/2026, 19:32 - Otieno: Sawa, I call them in the morning",
+    "expect": {
+      "question": null,
+      "choice": [
+        "split the order"
+      ],
+      "status": "agreed",
+      "reason": [
+        "if one fails"
+      ],
+      "who": [
+        "wanjiru"
+      ],
+      "when": [
+        "02/07/2026"
+      ],
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "yes, go ahead with that"
+      ],
+      [
+        "split the order",
+        "half from the cooperative"
+      ]
+    ],
+    "reasonLine": [
+      "if one fails",
+      "still have yoghurt"
+    ]
+  },
+  {
+    "name": "non-native english, objection stays",
+    "text": "Giulia: Hello, we must close the question of the booking software before the season start\nPavel: We have test two, Rowbook and the other one with the green logo\nGiulia: I prefer Rowbook. The guides can see the changes on the phone without to call me\nPavel: For me is too expensive, 90 euro every month also in winter when we have zero kayaks in water\nGiulia: I know, but last summer we had two times double booking and we gave back 600 euro\nTomas: I dont care which one, only please not again the paper calendar\nGiulia: Ok I have decided, we take Rowbook, I pay the first month today\nPavel: Ok you are the boss, but I still think is too expensive for the winter",
+    "expect": {
+      "question": [
+        "booking software"
+      ],
+      "choice": [
+        "rowbook"
+      ],
+      "status": "agreed",
+      "reason": [
+        "double booking"
+      ],
+      "who": [
+        "giulia"
+      ],
+      "when": null,
+      "disagree": [
+        "too expensive"
+      ],
+      "before": null
+    },
+    "line": [
+      [
+        "we take rowbook"
+      ]
+    ],
+    "reasonLine": [
+      "double booking"
+    ]
+  },
+  {
+    "name": "forwarded message, waiting for answer",
+    "text": "Hey Priyanka, hope the little one is sleeping better!! Quick one about the Diwali boxes. I was thinking we could drop the glass jars this year and use tins instead, since eleven jars arrived broken last time and I spent a whole evening on refunds. Tins are about 30p more each. I haven't ordered anything yet, let me know what you think and I'll get samples. Also your blue dish is still at mine.\nFarah x",
+    "expect": {
+      "question": null,
+      "choice": [
+        "tins"
+      ],
+      "status": "proposed",
+      "reason": [
+        "jars arrived broken"
+      ],
+      "who": [
+        "farah"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "drop the glass jars",
+        "tins instead"
+      ]
+    ],
+    "reasonLine": [
+      "eleven jars arrived broken"
+    ]
+  },
+  {
+    "name": "slack copy with date, no reason given",
+    "text": "Beatriz Longo  [3 Sep 2026 at 14:20]\nquick check before I send the job ad, is this full time or part time?\nNate Whitcombe  [3 Sep 2026 at 14:26]\nPart time. Three days a week, Tuesday to Thursday\nBeatriz Longo  [3 Sep 2026 at 14:27]\ngreat, and salary in the ad or not\nNate Whitcombe  [3 Sep 2026 at 14:41]\nsorry was with the vet inspector. can we do salary tomorrow, my head is full of sheep\nBeatriz Longo  [3 Sep 2026 at 14:42]\nhaha ok",
+    "expect": {
+      "question": [
+        "full time or part time"
+      ],
+      "choice": [
+        "part time"
+      ],
+      "status": "agreed",
+      "reason": null,
+      "who": [
+        "nate"
+      ],
+      "when": [
+        "3 sep 2026"
+      ],
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "part time. three days a week"
+      ]
+    ],
+    "reasonLine": null
+  }
+]

@@ -1,0 +1,363 @@
+[
+  {
+    "name": "upholstery van whatsapp",
+    "text": "[14/09/2026, 08:12:40] Maeve Corrigan: morning. van failed the test again, rear brakes this time\n[14/09/2026, 08:13:02] Maeve Corrigan: 1,150 to put it right\n[14/09/2026, 08:20:17] Tadhg: ah for gods sake\n[14/09/2026, 08:21:55] Tadhg: do we fix it or get rid?\n[14/09/2026, 08:26:31] Maeve Corrigan: thats the third big bill since January and its only worth about 2 grand\n[14/09/2026, 08:31:09] Tadhg: we could lease one off Hanlon's, 290 a month and the servicing is included\n[14/09/2026, 08:31:44] Tadhg: did you ring the lady about the chaise btw\n[14/09/2026, 08:40:03] Maeve Corrigan: yeah go for it\n[14/09/2026, 08:40:20] Maeve Corrigan: and yes rang her, shes away til Thursday",
+    "expect": {
+      "question": [
+        "fix it",
+        "get rid"
+      ],
+      "choice": [
+        "lease",
+        "hanlon"
+      ],
+      "status": "agreed",
+      "reason": [
+        "third big bill"
+      ],
+      "who": [
+        "maeve"
+      ],
+      "when": [
+        "14/09/2026"
+      ],
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "lease one",
+        "hanlon"
+      ],
+      [
+        "yeah go for it"
+      ]
+    ],
+    "reasonLine": [
+      "third big bill"
+    ]
+  },
+  {
+    "name": "booking software deposits slack",
+    "text": "Priya Nair\n  9:41 AM\nok can we settle deposits today. do we charge one for group bookings or not?\n\nCallum Reid\n  9:44 AM\nI'd say no. Every extra step at checkout loses us people, we saw that with the phone field\n\nZsofia\n  9:47 AM\ndisagree, sorry. Two groups of 12 didn't show up in October and we'd turned away walk-ins both nights :melting_face:\n\nCallum Reid\n  9:49 AM\nhm ok I'd forgotten it was both nights\n\nPriya Nair\n  9:58 AM\nRight, decision: 20% deposit for groups of 8 or more, nothing for smaller tables. Callum can you get it in before the weekend\n:+1: 2\n\nCallum Reid\n  10:02 AM\nyep, fair enough",
+    "expect": {
+      "question": [
+        "group bookings"
+      ],
+      "choice": [
+        "20% deposit",
+        "8 or more"
+      ],
+      "status": "agreed",
+      "reason": [
+        "didn't show up"
+      ],
+      "who": [
+        "priya"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "20% deposit",
+        "groups of 8"
+      ]
+    ],
+    "reasonLine": [
+      "groups of 12",
+      "didn't show"
+    ]
+  },
+  {
+    "name": "trade fair stand teams replaced",
+    "text": "Henrik Solberg  03/11/2026 13:05\nThe organiser wants an answer on the stand. Which size are we taking for the spring fair?\nAmina Yusuf  03/11/2026 13:11\nLast year we were climbing over each other in the small one\nHenrik Solberg  03/11/2026 13:20\nOK, then we take the 18 m2 corner stand. I'll tell them.\nAmina Yusuf  03/11/2026 13:21\nSuper\nHenrik Solberg  05/11/2026 09:32\nBad news, I got the full quote now. The corner one comes to 9,400 with power and carpet, that is our whole spring budget.\nAmina Yusuf  05/11/2026 09:40\nOuch. And the lamps still need new packaging before then\nHenrik Solberg  05/11/2026 09:52\nChange of plan: we book the 12 m2 row stand and leave the sofa at home.\nAmina Yusuf  05/11/2026 09:53\nAgreed. Poor sofa",
+    "expect": {
+      "question": [
+        "which size"
+      ],
+      "choice": [
+        "12 m2"
+      ],
+      "status": "agreed",
+      "reason": [
+        "whole spring budget"
+      ],
+      "who": [
+        "henrik"
+      ],
+      "when": [
+        "05/11/2026"
+      ],
+      "disagree": null,
+      "before": [
+        "18 m2"
+      ]
+    },
+    "line": [
+      [
+        "12 m2",
+        "row stand"
+      ]
+    ],
+    "reasonLine": [
+      "whole spring budget"
+    ]
+  },
+  {
+    "name": "jam jar supplier email reply",
+    "text": "From: Ottilie Brandt\nSent: Tuesday, 21 April 2026 17:48\nTo: Marcus Fennimore\nSubject: Re: Re: jars for the summer run\n\nYes please, do that.\n\nOttilie\n(sent from the allotment, excuse the brevity)\n\n> On Mon, 20 Apr 2026 at 10:15, Marcus Fennimore wrote:\n>\n> Hi Ottilie,\n> Which jars do you want for the summer run? The hexagonal ones are out of stock until July and we start cooking on 11 May.\n> I suggest we go with the plain round 212ml from Dunmore Glass, they can deliver in a week.\n> Labels should still fit, I tried one on.\n>\n> Marcus",
+    "expect": {
+      "question": [
+        "which jars"
+      ],
+      "choice": [
+        "round 212ml"
+      ],
+      "status": "agreed",
+      "reason": [
+        "out of stock"
+      ],
+      "who": [
+        "ottilie"
+      ],
+      "when": [
+        "21 april 2026"
+      ],
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "round 212ml"
+      ],
+      [
+        "yes please, do that"
+      ]
+    ],
+    "reasonLine": [
+      "out of stock until july"
+    ]
+  },
+  {
+    "name": "dog grooming saturday proposal",
+    "text": "Lorna: have you seen the state of the diary for June\nBex: i know. its mental\nLorna: are we going to open Saturdays or what, people keep asking\nBex: Maybe we could try the first Saturday of every month, mornings only? Most of our new enquiries are people who work all week\nLorna: hmm. i'd need to sort childcare. let me talk to Gav tonight and come back to you\nBex: no rush x\nLorna: also the big dryer is making that noise again",
+    "expect": {
+      "question": [
+        "open saturdays"
+      ],
+      "choice": [
+        "first saturday"
+      ],
+      "status": "proposed",
+      "reason": [
+        "work all week"
+      ],
+      "who": [
+        "bex"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "first saturday"
+      ]
+    ],
+    "reasonLine": [
+      "work all week"
+    ]
+  },
+  {
+    "name": "physio clinic paragraph no names",
+    "text": "Quick note so I don't forget what came out of the chat this morning. We went round in circles about the second treatment room, whether to rent it out to the podiatrist or keep it for ourselves. In the end we're keeping the room and putting the rehab equipment in there. The waiting list is already at five weeks and the new physio needs somewhere to work from February. The podiatrist was nice about it. Still need to get a price for the flooring and ask the landlord about the sink.",
+    "expect": {
+      "question": [
+        "second treatment room"
+      ],
+      "choice": [
+        "keeping the room"
+      ],
+      "status": "agreed",
+      "reason": [
+        "waiting list"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "keeping the room"
+      ]
+    ],
+    "reasonLine": [
+      "waiting list",
+      "five weeks"
+    ]
+  },
+  {
+    "name": "candle shop price chat no decision",
+    "text": "jo: soy wax has gone up again. 14% this time\njo: im so sick of this\ndani: ugh. are we gonna have to put the prices up\njo: dunno. we only did it in march, dont wanna annoy the regulars\ndani: yeh but were making like 2 quid on the small ones\njo: i no i no\ndani: could look at other suppliers i spose, or smaller tins\njo: maybe. my heads mush today cant think about it\ndani: lets see what the vat bill looks like first\njo: yeh. did u eat the last brownie\ndani: ...no",
+    "expect": {
+      "question": [
+        "prices up"
+      ],
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": null,
+    "reasonLine": null
+  },
+  {
+    "name": "tile import payment non-native",
+    "text": "Rui Tavares: Good morning all. The factory is asking how we want to pay the next container, all before or in two parts?\nIlse: for me two parts, always\nRui Tavares: If we pay all before they give 4% discount\nIlse: 4% is nice but the last time they have sent the wrong colour and we had nothing in the hand to push them\nKhalid: This is true, we waited 3 months for the credit note\nRui Tavares: Ok so we do like this, 40% now and 60% when the container is arrived and checked. I inform them today.\nKhalid: Perfect\nBartek: I am still not agree with this. We lose the discount and the cash is there on the account doing nothing\nRui Tavares: I hear you Bartek but it stays like this for this container",
+    "expect": {
+      "question": [
+        "how we want to pay"
+      ],
+      "choice": [
+        "40% now",
+        "60%"
+      ],
+      "status": "agreed",
+      "reason": [
+        "wrong colour"
+      ],
+      "who": [
+        "rui"
+      ],
+      "when": null,
+      "disagree": [
+        "lose the discount"
+      ],
+      "before": null
+    },
+    "line": [
+      [
+        "40% now",
+        "60%"
+      ]
+    ],
+    "reasonLine": [
+      "wrong colour"
+    ]
+  },
+  {
+    "name": "food truck group side talk no decision",
+    "text": "3/7/26, 6:02 PM - Marisol: Who left the generator key in the cooler lol\n3/7/26, 6:03 PM - Dwayne: 🙋🏾‍♂️\n3/7/26, 6:03 PM - Marisol: Dwayne I swear\n3/7/26, 6:15 PM - Tía Connie: <Media omitted>\n3/7/26, 6:16 PM - Marisol: omg the line!! that's from today?\n3/7/26, 6:18 PM - Tía Connie: Yes mija, sold out of birria by 1:30\n3/7/26, 6:25 PM - Dwayne: Brewery guy came by again. He's asking if we'd park there Fridays\n3/7/26, 6:27 PM - Marisol: What does he want for it?\n3/7/26, 6:31 PM - Dwayne: Didn't say. He's gonna send something over next week\n3/7/26, 6:32 PM - Marisol: Ok let me know when it comes\n3/7/26, 6:40 PM - Tía Connie: Somebody buy limes please, we have four",
+    "expect": {
+      "question": [
+        "park there fridays"
+      ],
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": null,
+    "reasonLine": null
+  },
+  {
+    "name": "one line invoice terms",
+    "text": "spoke to Femi just now, from january were going to 14 day payment terms for all new clients, cant keep floating everyone for two months",
+    "expect": {
+      "question": null,
+      "choice": [
+        "14 day",
+        "new clients"
+      ],
+      "status": "agreed",
+      "reason": [
+        "floating everyone"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "14 day payment terms"
+      ]
+    ],
+    "reasonLine": [
+      "floating everyone"
+    ]
+  },
+  {
+    "name": "surf school website slack proposal",
+    "text": "Teuila  [2:14 PM]\nwebsite person got back to me. $6,800 for the full rebuild and she can't start till August\n[2:15 PM] which is after winter bookings open, so\n\nGrant M.  [2:22 PM]\nthat's a lot of wetsuits\n\nTeuila  [2:23 PM]\nhaha yes. So what do we do with the site in the meantime?\n\nGrant M.  [2:37 PM]\nWhat if we just add a booking widget to the old site and leave the rebuild for next year. The bit people actually complain about is having to ring us\n\nTeuila  [2:41 PM]\nCould work.. I want to check with Hemi first, he pays the bills. Will ask him when he's back from Raglan\n\nGrant M.  [2:41 PM]\nsweet as",
+    "expect": {
+      "question": [
+        "what do we do with the site"
+      ],
+      "choice": [
+        "booking widget"
+      ],
+      "status": "proposed",
+      "reason": [
+        "having to ring us"
+      ],
+      "who": [
+        "grant"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "booking widget"
+      ]
+    ],
+    "reasonLine": [
+      "complain about",
+      "ring us"
+    ]
+  },
+  {
+    "name": "garden centre hire plain lines",
+    "text": "Nkechi: So that's both interviews done. Who are we giving the job to, Ellis or Marguerite?\nHoward: Ellis has better plant knowledge, no question\nNkechi: He does. Bit quiet though\nHoward: Marguerite was chatting to customers on her way out! Sold a man a fig tree\nNkechi: Ha, I saw that. And she can do Sundays, which is where we're really stuck\nHoward: Shall we offer it to Marguerite then, and keep Ellis in mind for spring?\nNkechi: Yep, done. I'll call her after lunch\nHoward: Good stuff. The compost delivery is blocking the gate by the way",
+    "expect": {
+      "question": [
+        "who are we giving the job"
+      ],
+      "choice": [
+        "marguerite"
+      ],
+      "status": "agreed",
+      "reason": [
+        "sundays"
+      ],
+      "who": [
+        "nkechi"
+      ],
+      "when": null,
+      "disagree": null,
+      "before": null
+    },
+    "line": [
+      [
+        "offer it to marguerite"
+      ],
+      [
+        "yep, done"
+      ]
+    ],
+    "reasonLine": [
+      "can do sundays"
+    ]
+  }
+]

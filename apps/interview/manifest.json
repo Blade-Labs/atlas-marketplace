@@ -3,49 +3,49 @@
   "id": "interview",
   "title": "Interview notes",
   "category": "Customers",
-  "summary": "What did the customer actually say? Keep their quotes and your interpretation in separate sections.",
-  "minutes": 5,
+  "summary": "What did the customer actually say? Keep their words apart from what you make of them.",
+  "minutes": 3,
   "file": "interview.md",
   "keywords": "research insights discovery feedback customer interview transcript verbatim quote",
   "fields": [
     [
-      "Context",
-      "Who did you speak with and when? Use a pseudonym.",
+      "Who and when",
+      "Who said it, and when? Leave out the real name.",
       "Guest A, after a morning tour in May"
     ],
     [
-      "Verbatim quote",
-      "What were their exact words?",
+      "Their words",
+      "What did they say, word for word?",
       "I nearly booked the cruise because I had never paddled."
     ],
     [
-      "Interpretation",
-      "What might this mean?",
+      "What it might mean",
+      "What do you make of it?",
       "Experience requirements may be unclear."
     ],
     [
-      "Follow-up",
-      "What would you ask to check that reading?",
+      "Ask next",
+      "What would you ask to check that?",
       "What made you decide the tour would work for you?"
     ],
     [
-      "Source locator",
-      "Which approved note or timestamp can a reviewer open?",
-      "Anonymised interview A · 02:16"
+      "Where to find it",
+      "Which note or minute can someone look up?",
+      "Interview A, minute 2:16"
     ],
     [
       "Source and date",
-      "Where can someone check this? Use only approved material.",
-      "Fjord Kayak · fictional example"
+      "Where does this come from, and when?",
+      "Fjord Kayak, a fictional example"
     ]
   ],
   "guidance": {
     "opening": "Keep customer quotes separate from your interpretation.",
-    "proof": "Summarize only the things the participant actually said.",
-    "check": "Every quotation matches the original including provenance.",
-    "challenge": "Which detail would you want someone else to check?"
+    "proof": "What did this customer say, word for word? Then say, separately, what we only think it means.",
+    "check": "The quote matches the file exactly and is kept apart from the reading of it.",
+    "challenge": "Would the customer agree with your reading of their words?"
   },
-  "version": "1.0.1",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

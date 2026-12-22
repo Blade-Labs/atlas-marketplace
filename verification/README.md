@@ -1,5 +1,7 @@
 # Local evidence · 21 December 2026
 
+> **Evidence for revision b628c24, not for the current apps.** The apps, their examples and their digests have changed since. Nothing here has been repeated on a later revision. To reproduce it, check out b628c24 and take the examples from there.
+
 The pilot uses synthetic data. All checks below were local unless explicitly marked. No uploaded preview, GitHub approval, hosted run, live Pages deployment or human pilot is claimed.
 
 ## Inputs

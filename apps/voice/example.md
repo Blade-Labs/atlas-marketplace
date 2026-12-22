@@ -1,51 +1,33 @@
 # Brand voice
 
-Fictional example, possibly edited. Replace with evidence before use.
+Fictional example, possibly edited. Do not use it as evidence.
 
-## Reader
-
-A traveller unsure about their first paddle.
-
-Evidence · Owner statement
-
-## Voice
-
-Calm and direct, like a guide at the dock.
-
-Evidence · Owner statement
-
-## Use
+## On our website
 
 New to kayaking? We practise together before we set off.
 
-Evidence · Owner statement
+## In an email
 
-## Avoid
+The wind picks up after lunch, so we moved you to nine. Wear wool, not cotton.
+
+## In a message
+
+Running late? No stress. We wait ten minutes at the dock.
+
+## We never say
 
 Conquer the wild fjords in an epic adventure.
 
-Evidence · Owner statement
-
-## Red lines
+## Banned phrases
 
 Guaranteed sightings, once in a lifetime, extreme adventure.
 
-Evidence · Owner statement
-
 ## Source and date
 
-Fjord Kayak · fictional example
+Fjord Kayak, a fictional example
 
-Evidence · Owner statement
+## How to check a new text
 
-## Try the same line three ways (draft)
+Read it aloud after our own lines. It should sound like the same person.
 
-Plain · New to kayaking? We practise together before we set off.
-Inviting · A quick note for you — New to kayaking? We practise together before we set off.
-Direct · Here’s what matters. New to kayaking? We practise together before we set off.
-
-Compare with your red lines. Keep only a version that preserves meaning.
-
-## Reuse check
-
-Reject any phrase from the red lines.
+Look for these first: guaranteed sightings, once in a lifetime, extreme adventure.
