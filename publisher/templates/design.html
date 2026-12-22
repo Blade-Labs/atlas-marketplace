@@ -1205,7 +1205,9 @@ function typed(part, text) {
 $('answer').oninput = (e) => typed('name', e.target.value)
 $('line').oninput = (e) => typed('line', e.target.value)
 $('reply').oninput = (e) => typed(questions[state.at][0], e.target.value)
-$('answer').onkeydown = (e) => e.key === 'Enter' && $('line').focus()
+$('answer').onkeydown = (e) => {
+  if (e.key === 'Enter') $('line').focus()
+}
 
 function goTo(at) {
   state.at = at
