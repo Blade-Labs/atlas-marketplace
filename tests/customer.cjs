@@ -57,9 +57,12 @@ module.exports = async (page, root, out) => {
 
   // The picture and the line follow each answer.
   await fresh()
+  const place = () => page.getAttribute('#scene', 'data-place')
+  assert.equal(await place(), 'calm')
   assert(!(await text('#edit')).includes('Fjord'))
   await answer('COO at a logistics firm')
   assert.match(await text('#canvas'), /COO at a logistics firm/)
+  assert.equal(await place(), 'office')
   await answer('Their biggest client asked for live delivery times')
   const line = await text('#line')
   assert.match(line, /^I heard your biggest client asked for live delivery times\./)
@@ -99,6 +102,8 @@ module.exports = async (page, root, out) => {
     '- met Karin, owner of a dental clinic\n- the old booking system broke in May\n- "I just want the phone to stop ringing"\n- parking is terrible there',
   )
   await page.click('#cite')
+  assert.match(await text('#restored'), /We placed 3 lines/)
+  assert(await page.locator('#restored').isVisible())
   const notes = await page.evaluate(() => fileText())
   assert.match(notes, /## Their words\n\nI just want the phone to stop ringing\n/)
   assert.match(notes, /## Trigger\n\nthe old booking system broke in May\n\nA guess/)

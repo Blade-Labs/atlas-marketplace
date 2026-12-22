@@ -21,6 +21,7 @@
   --tree:light-dark(#94a76b,#2c4a45);
   --tree-dark:light-dark(#7b9159,#24403d);
   --sun:light-dark(#f3b84b,#f4e6bd);
+  --glow:light-dark(#f3b84b52,#f4e6bd24);
   --road:light-dark(#efbf58,#efc25f);
   --road-edge:light-dark(#8c6212,#efc25f);
   --on-road:#221f19;
@@ -83,7 +84,7 @@ button.mark:hover .words{text-decoration:underline;text-decoration-thickness:1px
 .mark .words{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .mark .lead{display:block;font-size:.95rem;color:var(--land-muted)}
 .mark .detail{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;color:var(--land-muted);font-size:1rem;line-height:1.35}
-.mark.now{box-shadow:0 0 0 6px color-mix(in srgb,var(--sun) 32%,transparent);background:color-mix(in srgb,var(--sun) 32%,transparent)}
+.mark.now{box-shadow:0 0 0 6px var(--glow);background:var(--glow)}
 .mark.ghost .words{font-style:italic;color:var(--land-muted)}
 .reading .words{text-decoration:underline dotted 2px;text-underline-offset:.22em}
 .mark.serif{font-family:Crimson,Georgia,serif;font-weight:550;letter-spacing:-.02em}.path .words,.before .words{font-family:Crimson,Georgia,serif;font-weight:550}
@@ -93,9 +94,9 @@ button.mark:hover .words{text-decoration:underline;text-decoration-thickness:1px
 .taken .status{display:flex;align-items:flex-end;min-height:2.75rem;font-weight:500}
 .choice .words{line-height:1.12;font-size:clamp(1.7rem,2.9vw,2.5rem)}
 .reason{color:var(--on-road);padding:.5rem .3rem;margin-left:-.6rem;width:calc(100% + .6rem);min-height:3.4rem;display:flex;align-items:center}
-.reason .words{-webkit-line-clamp:4;font-size:1.12rem;line-height:1.32;font-weight:450}
+.reason .words{background:var(--road);-webkit-line-clamp:4;font-size:1.12rem;line-height:1.32;font-weight:450}
 .reason.ghost .words{color:var(--on-road)}
-.proposed .reason,.proposed .reason .words{color:var(--ink)}
+.proposed .reason,.proposed .reason .words{color:var(--ink);background:none}
 .path{padding-bottom:.35rem;max-width:27rem}
 .path .words{font-size:1.4rem;-webkit-line-clamp:2}
 .before .words{font-size:1.25rem}
@@ -107,10 +108,11 @@ button.mark:hover .words{text-decoration:underline;text-decoration-thickness:1px
 .wide{--past:.12fr;--fork:1.35fr}
 .wide.has-before{--past:1.05fr;--fork:.85fr}
 #canvas.wide{display:grid;grid-template-columns:minmax(0,var(--past)) minmax(0,var(--fork)) minmax(0,2.25fr) minmax(0,1.6fr);
-  grid-template-areas:'question question question .' '. . path1 .' 'before . taken again' '. . reason .' 'fork fork path2 side' 'fork fork path3 side';
+  grid-template-areas:'question question question .' '. . path1 .' 'before . taken again' '. . reason .' 'fork fork path2 side' 'fork fork path3 side' 'fork fork more side';
   grid-template-rows:auto auto auto minmax(3.6rem,auto);gap:0 1.7rem;padding:1.5rem 1.8rem 1.8rem;align-items:start}
 .wide .question{grid-area:question;margin:0 0 3.7rem}
 .wide .path1{grid-area:path1;margin-bottom:1.7rem}.wide .path2{grid-area:path2;margin-top:1.6rem}.wide .path3{grid-area:path3;margin-top:1.6rem}
+.wide .more{grid-area:more;margin-top:.7rem}.more .words{color:var(--land-muted)}
 .wide .taken{grid-area:taken;align-self:end;margin-bottom:.55rem}
 .wide .reason{grid-area:reason;margin:0;width:100%;padding:.55rem 1.1rem}
 .wide .before{grid-area:before;align-self:end;margin-bottom:.5rem}
@@ -137,6 +139,9 @@ button.mark:hover .words{text-decoration:underline;text-decoration-thickness:1px
 #reply{background:var(--soft);margin:.7rem 0;border-bottom-left-radius:.3rem}
 #reply p+p{margin-top:.55rem}#reply .cite{font-size:.95rem;color:var(--muted)}
 #asks{margin-top:1rem}#asks button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+#left{margin:1.4rem .3rem .6rem}#leftLines{list-style:none;margin:.4rem 0 0;padding:.3rem;max-height:36rem;overflow:auto}
+.line{border-radius:.6rem;border-color:transparent;background:var(--soft);text-align:left;max-width:100%;white-space:pre-wrap}#leftLines li{margin-bottom:.5rem}#leftLines .row{margin:.5rem 0 .9rem}
+#stillLeft{background:var(--soft);border-radius:.9rem;padding:.8rem 1rem;margin-bottom:.8rem}#stillLines{margin:.4rem 0 .7rem;padding-left:1.2rem;max-height:12rem;overflow:auto}
 #review{margin-top:1rem}
 #output{font:.97rem/1.6 ui-monospace,monospace;height:30rem;margin:.8rem 0}
 .approve{display:flex;align-items:center;gap:.7rem;min-height:2.75rem;margin-bottom:.5rem}#approve{width:1.35rem;height:1.35rem;flex:none}
@@ -172,7 +177,7 @@ footer{padding:1.5rem 0 2.5rem}
   <div><h1>What did we agree, <em>and why?</em></h1><p>Paste the messy message. See the road you took.</p></div>
   <div>
     <label for="source">Paste a message, or just say what you decided</label>
-    <textarea id="source" maxlength="20000" placeholder="We went with the freelancer instead of the agency because…"></textarea>
+    <textarea id="source" placeholder="We went with the freelancer instead of the agency because…"></textarea>
     <div class="row"><button class="primary" id="cite">Draw my decision</button><button class="plain" id="example">Try the example</button>
     <label class="file">Open a saved file<input type="file" id="resume" accept=".json,.md"></label>
     <button class="plain" id="recover" hidden>Bring back my answers</button></div>
@@ -183,7 +188,7 @@ footer{padding:1.5rem 0 2.5rem}
   <div class="ask">
     <div><label for="answer" id="question" class="serif"></label><p id="hint" class="quiet"></p></div>
     <div>
-      <textarea id="answer" maxlength="1200" aria-describedby="hint origin"></textarea>
+      <textarea id="answer" maxlength="20000" aria-describedby="hint origin"></textarea>
       <div id="choices" class="row" role="group" aria-labelledby="question" hidden><button id="agreed">Agreed</button><button id="proposed">Still a proposal</button></div>
       <p id="origin" class="quiet"></p>
       <div id="chips" class="row"></div>
@@ -193,12 +198,19 @@ footer{padding:1.5rem 0 2.5rem}
 </section>
 <figure id="picture" aria-label="Your decision as a road"><svg id="land" aria-hidden="true"></svg><div id="canvas"></div></figure>
 <p id="caption" class="quiet"></p>
+<section id="left" aria-labelledby="leftTitle" hidden>
+  <div class="row"><h3 id="leftTitle">Left out of the picture</h3><button class="plain" id="keepAll">Keep all as notes</button></div>
+  <p class="quiet">Your exact lines. Press one to give it a place.</p>
+  <ul id="leftLines"></ul>
+</section>
+<button class="plain" id="seeNotes" hidden></button>
 <div class="row" id="tools" hidden><button class="plain" id="replace">We decided again</button><button class="plain" id="paste">Paste more</button><button class="plain" id="suspend">Pause and download draft</button><button class="plain" id="reset">Start over</button></div>
 <section id="review" hidden>
   <div class="row"><h2 id="filename" tabindex="-1"></h2><button class="plain" id="revise">Back to the picture</button></div>
   <label for="output" class="quiet">This is everything in the file. Change any word.</label>
   <textarea id="output" spellcheck="false"></textarea>
   <button class="plain" id="restoreEdit" hidden>Your answers changed, so this text is new. Bring back my edited text</button>
+  <div id="stillLeft" hidden><p>From your message, but not in this file:</p><ul id="stillLines"></ul><button id="addNotes">Add them as notes</button></div>
   <label class="approve"><input type="checkbox" id="approve"> I have read it and it is right.</label>
   <div class="row"><button class="primary" id="save">Download</button><button id="copy">Copy text</button><button id="transfer" hidden>Keep in My Atlas</button></div>
   <p id="status" role="status"></p>
@@ -254,6 +266,7 @@ const STEPS=[
   {key:'why2',ask:f=>'Why not “'+short(f.path2)+'”?',when:f=>f.path2&&f.choice},
   {key:'path3',ask:'One more?',when:f=>f.path2},
   {key:'why3',ask:f=>'Why not “'+short(f.path3)+'”?',when:f=>f.path3&&f.choice},
+  {key:'more',ask:'Which other options were there?',hint:'One on each line. They stay in the file.',when:f=>f.path3},
   {key:'who',ask:f=>f.choice?f.status==='agreed'?'Who decided?':'Whose proposal is it?':'Who will decide?',hint:'Names or roles.'},
   {key:'when',ask:f=>f.status==='agreed'?'When was it decided?':'When did you talk about it?'},
   {key:'again',ask:'What would make you look at it again?',hint:'A date, a number, or something that happens.'},
@@ -263,10 +276,11 @@ const STEPS=[
   {key:'beforeWhy',ask:'What was the reason back then?',when:f=>f.before},
   {key:'beforeWhen',ask:'When was that decided, and by whom?',when:f=>f.before},
   {key:'source',ask:'Where was it said?',hint:'A chat, a call or a document someone can check.'},
+  {key:'notes',ask:'What else should the file keep?',hint:'One note on each line. Clear a line to drop it.',when:f=>f.notes},
 ]
 const KEYS=[...STEPS.map(s=>s.key),'older']
-const LIMIT=6000
-const NOUNS={question:'the question',choice:'the decision',status:'whether it is agreed',reason:'the reason',path1:'option 1',why1:'why not option 1',path2:'option 2',why2:'why not option 2',path3:'option 3',why3:'why not option 3',who:'who',when:'when',again:'when to look again',disagree:'the disagreement',open:'what is open',before:'the earlier decision',beforeWhy:'the earlier reason',beforeWhen:'the earlier date',source:'the source',older:'older notes'}
+const LIMIT=20000
+const NOUNS={question:'the question',choice:'the decision',status:'whether it is agreed',reason:'the reason',path1:'option 1',why1:'why not option 1',path2:'option 2',why2:'why not option 2',path3:'option 3',why3:'why not option 3',more:'more options',notes:'notes',who:'who',when:'when',again:'when to look again',disagree:'the disagreement',open:'what is open',before:'the earlier decision',beforeWhy:'the earlier reason',beforeWhen:'the earlier date',source:'the source',older:'older notes'}
 const say=(text,from='said')=>({text,from})
 const texts=facts=>Object.fromEntries(Object.entries(facts).map(([key,fact])=>[key,fact.text]))
 const paths=f=>[1,2,3].filter(i=>f['path'+i]).map(i=>({name:f['path'+i],why:f['why'+i]||''}))
@@ -311,13 +325,14 @@ function writeFile(facts,example){
   add('Question',f.question&&guard(f.question))
   add('Decision',f.choice?MARKS[f.status||'']+line(f.choice):'Nothing is chosen yet.')
   add('Why',f.reason&&guard(f.reason))
-  add(f.choice?'Paths not taken':'Paths on the table',paths(f).map(p=>'- '+guard(p.name)+(p.why?WHY_NOT+line(p.why):'')).join('\n'))
+  add(f.choice?'Paths not taken':'Paths on the table',[...paths(f).map(p=>'- '+guard(p.name)+(p.why?WHY_NOT+line(p.why):'')),f.more&&bullets(f.more)].filter(Boolean).join('\n'))
   add('Who and when',(f.who||f.when)&&guard(f.who||'Who is not known')+' · '+line(f.when||'date not known'))
   add('Look again',f.again&&guard(f.again))
   add('Disagreement',f.disagree&&bullets(f.disagree))
   add('Still open',f.open&&bullets(f.open))
   add('Replaces',f.before&&[ '- '+guard(f.before)+(f.beforeWhy?WHY_THEN+line(f.beforeWhy):'')+(f.beforeWhen?DECIDED_THEN+line(f.beforeWhen):''),f.older&&bullets(f.older)].filter(Boolean).join('\n'))
   add('Source and date',[f.source&&guard(f.source),origins(facts)].filter(Boolean).join('\n\n'))
+  add('Notes',f.notes&&bullets(f.notes))
   add('Not known',gaps.map(gap=>'- '+gap).join('\n'))
   return '# '+app.title+'\n\n'+(example?'Fictional example. ':'')+HOW_TO_READ+'\n\n'+sections.join('\n\n')+'\n'
 }
@@ -335,7 +350,9 @@ function readFile(text){
   const mark=Object.entries(MARKS).find(([,words])=>decision.startsWith(words))
   if(mark){f.status=mark[0];f.choice=decision.slice(mark[1].length)}
   else if(decision!=='Nothing is chosen yet.')f.choice=decision
-  items(body['Paths not taken']?'Paths not taken':'Paths on the table').slice(0,3).forEach((item,i)=>{[f['path'+(i+1)],f['why'+(i+1)]]=cut(item,WHY_NOT)})
+  const options=items(body['Paths not taken']?'Paths not taken':'Paths on the table')
+  f.more=options.slice(3).join('\n');f.notes=items('Notes').join('\n')
+  options.slice(0,3).forEach((item,i)=>{[f['path'+(i+1)],f['why'+(i+1)]]=cut(item,WHY_NOT)})
   const [who,when]=cut(first('Who and when'),' · ',true)
   if(who!=='Who is not known')f.who=who
   if(when!=='date not known')f.when=when
@@ -394,9 +411,9 @@ function sentencesOf(message){
     if(!text)continue
     const label=text.match(/^([a-z ]{3,16}):\s*(.+)/i)
     const key=label&&LABELS[label[1].toLowerCase()]
-    if(key){out.push({text:label[2],who,key});continue}
+    if(key){out.push({text:label[2],who,key,raw:text});continue}
     for(const part of text.split(/(?<=[.!?])\s+|\s*,\s*(?:or )?(?=(?:maybe|perhaps)\b)|\s*[,;]\s*(?=(?:and |but )?(?:(?:we|let)['’\w]* (?:should |will )?)?(?:revisit|review|look at (?:it|this|that) again)\b)/i))
-      if(/[\p{L}\p{N}]/u.test(part))out.push({text:part.trim(),who,date:stamp?.[1].match(new RegExp(DATE,'i'))?.[0]||''})
+      if(part.trim())out.push({text:part.trim(),who,date:stamp?.[1].match(new RegExp(DATE,'i'))?.[0]||''})
   }
   return out
 }
@@ -427,21 +444,35 @@ function alike(a,b){
   const shared=[...left].filter(w=>right.has(w)).length
   return shared>0&&shared/Math.min(left.size,right.size)>.5
 }
+const quote=s=>s.raw||(s.who?s.who+': '+s.text:s.text)
+// Every line with something in it that no fact holds. Cue words such as "we decided" count as read.
+const CUES=[HEDGE,FIRM,SOFT,PAST,REVIEW,BECAUSE,INSTEAD,/\b(?:considered|looked at|thought about|talked about|no longer|this replaces|everyone)\b/i]
+const FILLER=/^(?:a|an|the|and|or|but|so|as|at|in|on|of|to|for|by|with|is|are|was|were|be|it|its|this|that|we|we['’](?:ll|re|ve)|i|i['’](?:m|d|ll|ve)|you|they|she|he|will|have|has|had|do|if|then|now|just|hey|hi|hello|ok|okay|yes|what|think)$/i
+function leftOut(message,facts){
+  const tokens=text=>text.toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)*|\p{Extended_Pictographic}/gu)||[]
+  const held=new Set(tokens(Object.values(texts(facts)).join(' ')))
+  return sentencesOf(message).filter(s=>{
+    const rest=CUES.reduce((text,cue)=>text.replace(new RegExp(cue.source,'gi'),' '),s.text)
+    const said=tokens(rest).filter(token=>!FILLER.test(token))
+    // A reply that is only "ok" or a thumbs up still tells the user something.
+    return said.length?said.some(token=>!held.has(token)):!tokens(s.text).some(token=>held.has(token))&&s.text===rest
+  }).map(quote)
+}
 function readMessage(message){
   const all=sentencesOf(message), facts={}, chips={}
   const chat=new Set(all.map(s=>s.who).filter(Boolean))
   const set=(key,text,from)=>{
     const value=bare(text)
-    if(value&&!facts[key])facts[key]=say(capital(value).slice(0,1200),from||(line(message).toLowerCase().includes(value.toLowerCase())?'quoted':'reading'))
+    if(value&&!facts[key])facts[key]=say(capital(value),from||(line(message).toLowerCase().includes(value.toLowerCase())?'quoted':'reading'))
   }
-  const suggest=(key,text)=>{if(bare(text))(chips[key]??=new Set()).add(capital(bare(text)).slice(0,160))}
+  const suggest=(key,text)=>{if(bare(text))(chips[key]??=new Set()).add(capital(bare(text)))}
   const addPath=(name,why='')=>{
     const text=bare(name).replace(/^(?:a |an |the )(?=\w)/i,'')
     const free=[1,2,3].find(i=>!facts['path'+i])
-    if(!text||!free||(facts.choice&&alike(text,facts.choice.text))||paths(texts(facts)).some(p=>alike(p.name,text)))return
+    if(!text||(facts.choice&&alike(text,facts.choice.text))||paths(texts(facts)).some(p=>alike(p.name,text)))return
+    if(!free){facts.more=say([facts.more?.text,capital(text)+(why?WHY_NOT+line(why):'')].filter(Boolean).join('\n'),'quoted');return}
     set('path'+free,text);if(why)set('why'+free,why)
   }
-  const quote=s=>s.who?s.who+': '+s.text:s.text
 
   // Who and when, but only where the words tie a name or a date to the decision itself.
   const readSignature=s=>{
@@ -457,7 +488,7 @@ function readMessage(message){
     else if(s.key==='choice'){const p=splitChoice(s.text);set('choice',p.choice);set('reason',p.reason);if(p.over)addPath(p.over);facts.status??=say(HEDGE.test(s.text)||UNDECIDED.test(s.text)?'proposed':'agreed','reading')}
     else set(s.key,s.text)
   }
-  const free=all.filter(s=>!s.key)
+  const free=all.filter(s=>!s.key&&/[\p{L}\p{N}]/u.test(s.text))
   const kind=s=>{
     const core=s.text.split(BECAUSE)[0], asks=/\?["”)]*$/.test(s.text)
     if(SIGNED.test(core))return 'signature'
@@ -536,7 +567,7 @@ function readMessage(message){
 // 4. The picture ----------------------------------------------------------------
 
 const facts0=Object.fromEntries(Object.entries(EXAMPLE).map(([key,text])=>[key,say(text)]))
-let facts={}, chips={}, example=false, key='question', started=false, past=[], touched=false
+let facts={}, chips={}, left=[], example=false, key='question', started=false, past=[], touched=false
 let sheet={written:'',edited:''}
 const onlyPicture=location.hash==='#sample'
 // Until there is something of the user's own, the picture shows the invented example.
@@ -568,6 +599,7 @@ function drawWords(){
   const lead=f.choice?f.status==='agreed'?'Decided by':'Raised by':'Still to decide'
   list.push(mark(f.who||!f.when?'who':'when','fork',{lead:party?lead:'',text:f.who||(f.when?'Who? Not said':''),ghost:'Who, and when?',detail:[f.when,(f.source||'').replace(/^Fictional example: /,'').replace(', '+f.when,'')].filter(Boolean).join(', ')}))
   paths(f).forEach((path,i)=>list.push(mark(path.why||!f.choice?'path'+(i+1):'why'+(i+1),'path path'+(i+1),{lead:'',text:path.name,detail:path.why||(f.choice?'Why not? Not said':'')})))
+  if(f.more){const count=f.more.split('\n').length;list.push(mark('more','more',{text:count+' more option'+(count>1?'s':'')+' in the file'}))}
   if(!f.path1&&own())list.push(mark('path1','path path1',{ghost:'What else was on the table?'}))
   const taken=el('div','taken')
   if(f.choice)taken.append(Object.assign(mark('status','status',{text:statusWords[f.status||'']})))
@@ -815,13 +847,13 @@ const position=()=>stepsNow().findIndex(step=>step.key===key)
 const has=name=>Boolean(facts[name]?.text)
 
 function remember(){
-  past.push({facts:{...facts},chips,example,key,started,sheet:{...sheet}})
+  past.push({facts:{...facts},chips,left,example,key,started,sheet:{...sheet}})
   if(past.length>60)past.shift()
 }
 function undo(){
   const last=past.pop()
   if(!last)return
-  ;({facts,chips,example,key,started,sheet}=last)
+  ;({facts,chips,left,example,key,started,sheet}=last)
   tell('');show('edit');focusAnswer()
 }
 function tell(message){$('restored').textContent=message}
@@ -838,9 +870,62 @@ function show(view){
 function drawPicture(){
   if(!$('picture').hidden){
     drawWords()
-    $('caption').textContent=!own()?'An invented example: a small kayak company sets a price.':Object.values(facts).some(fact=>fact.from==='reading')?'Press anything in the picture to correct it. Dotted words are our reading of your message.':'Press anything in the picture to correct it.'
+    drawCaption()
   }
+  drawLeft()
   drawChat()
+}
+function drawCaption(){
+  const cutShort=[...$('canvas').querySelectorAll('.words,.detail')].some(node=>node.scrollHeight>node.clientHeight+2)
+  $('caption').textContent=!own()?'An invented example: a small kayak company sets a price.':[
+    'Press anything in the picture to correct it.',
+    Object.values(facts).some(fact=>fact.from==='reading')&&'Dotted words are our reading of your message.',
+    cutShort&&'Long text ends in … here. The file has all of it.',
+  ].filter(Boolean).join(' ')
+}
+
+// Lines from the user that no part of the picture holds. Each one can still be given a place.
+const PLACES={reason:'The reason',path:'Another option',disagree:'Seen differently',open:'Still open',again:'When to look again',notes:'A note in the file'}
+let placing=-1
+function leave(lines){
+  left=[...new Set([...left,...lines])]
+  placing=-1
+}
+function place(index,to){
+  remember()
+  const text=left[index]
+  left=left.filter((_,i)=>i!==index);placing=-1
+  if(to==='path')to=[1,2,3].map(i=>'path'+i).find(name=>!has(name))||'more'
+  const lists=['disagree','open','notes','more']
+  if(to)facts[to]=say(!has(to)?text:lists.includes(to)?facts[to].text+'\n'+text:sentence(facts[to].text)+' '+text,has(to)?facts[to].from:'quoted')
+  show('edit');(left.length?$('leftLines').querySelector('button'):$('next')).focus({preventScroll:true})
+}
+function keepNotes(){
+  remember()
+  facts.notes=say([facts.notes?.text,...left].filter(Boolean).join('\n'),'quoted');left=[]
+}
+function drawLeft(){
+  const editing=!$('edit').hidden, notes=has('notes')?facts.notes.text.split('\n').length:0
+  $('left').hidden=!editing||!left.length
+  $('seeNotes').hidden=!editing||!notes
+  $('seeNotes').textContent=notes+(notes>1?' notes':' note')+' in the file'
+  $('leftLines').replaceChildren(...left.map((text,index)=>{
+    const item=el('li'), row=el('button','line',text)
+    row.setAttribute('aria-expanded',String(index===placing))
+    row.onclick=()=>{placing=index===placing?-1:index;drawLeft();$('leftLines').children[index].querySelector('button').focus({preventScroll:true})}
+    item.append(row)
+    if(index!==placing)return item
+    const choices=el('div','row')
+    for(const [to,name] of [...Object.entries(PLACES),['','Leave it out']]){
+      const button=el('button','',name)
+      button.onclick=()=>place(index,to)
+      choices.append(button)
+    }
+    item.append(choices)
+    return item
+  }))
+  $('stillLeft').hidden=!left.length
+  $('stillLines').replaceChildren(...left.map(text=>el('li','',text)))
 }
 function drawQuestion(){
   const steps=stepsNow(), f=texts(facts)
@@ -869,8 +954,8 @@ function drawChips(){
   const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})
   const list=has(key)||key==='status'?[]:[...(chips[key]||[]),...(key==='when'?[today]:[])]
   $('chips').replaceChildren(...list.map(text=>{
-    const button=el('button','',text===today&&key==='when'?'Today, '+today:text)
-    button.onclick=()=>{remember();facts[key]=say(text);forward()}
+    const button=el('button','',text===today&&key==='when'?'Today, '+today:short(text,120))
+    button.onclick=()=>{remember();facts[key]=say(text);left=left.filter(row=>bare(row)!==bare(text));forward()}
     return button
   }))
 }
@@ -902,6 +987,7 @@ function sortChoice(){
   if(!found.facts.choice)return
   for(const [name,fact] of Object.entries(found.facts))if(name==='choice'||!has(name))facts[name]=say(fact.text,name==='status'?'reading':'said')
   if(found.chips.status)chips={...chips,status:found.chips.status}
+  leave(leftOut(text,facts))
 }
 function openFrom(step){
   if(!own())loadExample()
@@ -909,32 +995,35 @@ function openFrom(step){
   $('edit').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
 }
 function loadExample(){
-  remember();facts={...facts0};chips={};example=true;key='question';sheet={written:'',edited:''}
+  remember();facts={...facts0};chips={};left=[];example=true;key='question';sheet={written:'',edited:''}
 }
 function drawMessage(){
   const message=clean($('source').value)
+  if(message.length>LIMIT){tell('That is a long read. Paste the part about the decision, up to 20,000 characters.');return}
   if(!message){key=stepsNow().find(step=>!has(step.key))?.key||'question';tell('');show('edit');focusAnswer();return}
   remember()
-  if(example){facts={};example=false}
+  if(example){facts={};left=[];example=false}
   const found=readMessage(message), kept=Object.keys(facts).length
   const added=Object.keys(found.facts).filter(name=>!has(name))
   // Words already in the picture stay. A second message only fills what is blank.
   const sameChoice=!has('choice')||!found.facts.choice
   for(const name of added)if(sameChoice||!/^(?:status|reason|who|when)$/.test(name))facts[name]=found.facts[name]
   chips=found.chips
+  leave(leftOut(message,facts))
   if(!sameChoice&&!alike(facts.choice.text,found.facts.choice.text))chips.before=[found.facts.choice.text]
   $('source').value=''
   if(!has('choice')&&!paths(texts(facts)).length)key='choice'
   else if(has('choice')&&blank('status'))key='status'
   else key=stepsNow().find(step=>!has(step.key))?.key||'question'
-  tell(!added.length?'We found no decision in those words. Tell us in your own.':kept?'Added what was blank. Your own answers did not change.':'Here is what your message says. Correct anything in the picture.')
+  const extra=left.length?' Below the picture: '+left.length+(left.length>1?' lines':' line')+' we left out.':''
+  tell((!added.length?'We found no decision in those words. Tell us in your own.':kept?'Added what was blank. Your own answers did not change.':'Here is what your message says. Correct anything in the picture.')+extra)
   show('edit');focusAnswer()
 }
 function decideAgain(){
   remember()
   const f=texts(facts)
-  const older=[f.older,f.before&&f.before+(f.beforeWhy?WHY_THEN+f.beforeWhy:'')+(f.beforeWhen?DECIDED_THEN+f.beforeWhen:''),...paths(f).map(p=>'Also considered then: '+p.name+(p.why?WHY_NOT+p.why:'')),f.disagree&&'Seen differently then: '+line(f.disagree)]
-  const next={question:facts.question,before:facts.choice,beforeWhy:facts.reason,open:facts.open,older:say(older.filter(Boolean).join('\n'))}
+  const older=[f.older,f.before&&f.before+(f.beforeWhy?WHY_THEN+f.beforeWhy:'')+(f.beforeWhen?DECIDED_THEN+f.beforeWhen:''),...paths(f).map(p=>'Also considered then: '+p.name+(p.why?WHY_NOT+p.why:'')),...(f.more||'').split('\n').filter(Boolean).map(name=>'Also considered then: '+name),f.disagree&&'Seen differently then: '+line(f.disagree)]
+  const next={question:facts.question,before:facts.choice,beforeWhy:facts.reason,open:facts.open,notes:facts.notes,older:say(older.filter(Boolean).join('\n'))}
   const signed=[f.who,f.when].filter(Boolean).join(', ')
   if(signed)next.beforeWhen=say(signed)
   facts=Object.fromEntries(Object.entries(next).filter(([,fact])=>fact?.text))
@@ -968,7 +1057,7 @@ async function save(){
   $('status').textContent=(await atlasSave.download(app.file,$('output').value)).message
 }
 async function pause(){
-  const draft=JSON.stringify({version:2,id:app.id,facts,chips,example,key,sheet})
+  const draft=JSON.stringify({version:2,id:app.id,facts,chips,left,example,key,sheet})
   const result=await atlasSave.download(app.id+'.draft.json',draft)
   tell(result.message+(result.ok?' Open it here to go on.':' You will find it under “See my file”.'))
 }
@@ -980,18 +1069,26 @@ function checkDraft(data){
   return {
     facts:Object.fromEntries(Object.entries(data.facts).map(([name,{text,from}])=>[name,{text,from}])),
     chips:Object.fromEntries(Object.entries(isObject(data.chips)?data.chips:{}).filter(([name,list])=>KEYS.includes(name)&&Array.isArray(list)&&list.every(x=>typeof x==='string'&&x.length<=LIMIT))),
+    left:(Array.isArray(data.left)?data.left:[]).filter(x=>typeof x==='string'&&x.length<=LIMIT),
     key:data.key,example:data.example,sheet:{written:text(data.sheet?.written),edited:text(data.sheet?.edited)},
   }
+}
+// Lines somebody added to the file by hand have no place in the picture, so they are shown as left out.
+function openFile(text){
+  const facts=readFile(text), example=/^Fictional example/m.test(text)
+  const known=new Set(writeFile(facts,example).split('\n'))
+  const left=text.replaceAll('\r','').split('\n').filter(row=>row.trim()&&!known.has(row)).map(row=>row.replace(/^(?:#+|-) /,''))
+  return {facts,left,chips:{},key:'question',example,sheet:{written:'',edited:''}}
 }
 async function resume(event){
   const file=event.target.files[0]
   if(!file)return
   try{
-    if(file.size>200000)throw Error('Too large')
+    if(file.size>500000)throw Error('Too large')
     const text=await file.text()
-    const draft=text.trimStart().startsWith('{')?checkDraft(JSON.parse(text)):{facts:readFile(text),chips:{},key:'question',example:/^Fictional example/m.test(text),sheet:{written:'',edited:''}}
+    const draft=text.trimStart().startsWith('{')?checkDraft(JSON.parse(text)):openFile(text)
     if(!Object.keys(draft.facts).length)throw Error('Nothing to read')
-    remember();({facts,chips,key,example,sheet}=draft)
+    remember();({facts,chips,left,key,example,sheet}=draft)
     show('edit');tell('Your decision is back. If something newer replaces it, press “We decided again”.')
   }catch{tell('That file did not come from this app. Nothing here has changed.')}
   finally{event.target.value=''}
@@ -1020,9 +1117,12 @@ function connect(){
   $('next').onclick=()=>{sortChoice();forward()}
   $('skip').onclick=()=>{remember();const next=stepsNow()[position()+1]?.key;delete facts[key];stepsNow().some(step=>step.key===next)?go(next):skipOn()}
   $('replace').onclick=decideAgain
+  $('keepAll').onclick=()=>{keepNotes();show('edit');$('seeNotes').focus({preventScroll:true})}
+  $('addNotes').onclick=()=>{keepNotes();finish()}
+  $('seeNotes').onclick=()=>go('notes')
   $('paste').onclick=()=>{tell('');show('start');$('source').focus()}
   $('suspend').onclick=pause
-  $('reset').onclick=()=>{remember();facts={};chips={};example=false;key='question';sheet={written:'',edited:''};$('source').value=$('answer').value='';tell('');show('start')}
+  $('reset').onclick=()=>{remember();facts={};chips={};left=[];example=false;key='question';sheet={written:'',edited:''};$('source').value=$('answer').value='';tell('');show('start')}
   $('finish').onclick=finish
   $('revise').onclick=()=>{show('edit');focusAnswer()}
   $('output').oninput=textChanged;$('approve').onchange=allowSaving

@@ -11,7 +11,8 @@
  --soft:light-dark(#efe4cb,#333340);--deep:light-dark(#142f2b,#1d3a36);
  --sky:light-dark(#cfe8df,#27304f);--sky-low:light-dark(#fff3cd,#5d5a72);--sun:light-dark(#ffd16f,#f3e3b5);
  --far:light-dark(#9ccbb9,#3a5268);--hill:light-dark(#5a9e8e,#2c5560);--lake:light-dark(#9ad2c2,#3b6c7c);
- --ground:light-dark(#f2dfb4,#39493f);--trail:light-dark(#a8481f,#ffc98a);--ghost:light-dark(#5b5344,#e8dfcc)
+ --ground:light-dark(#f2dfb4,#39493f);--trail:light-dark(#a8481f,#ffc98a);--ghost:light-dark(#5b5344,#e8dfcc);
+ --wall:light-dark(#f7e6c8,#343650);--panel:light-dark(#ecd3a6,#444766);--pane:light-dark(#cfe8df,#25304c);--leaf:light-dark(#5a9e8e,#3d7568);--wood:light-dark(#b98a55,#6b5138)
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -38,12 +39,13 @@ button:disabled{opacity:.5;cursor:default}
 button.plain{background:none;border-color:transparent;color:var(--accent);text-decoration:underline;text-underline-offset:.25em;padding-inline:.4rem}
 textarea,input:not([type=checkbox],[type=file]){width:100%;padding:.75rem .9rem;border:1px solid var(--muted);border-radius:.8rem;background:var(--surface);font-size:1.05rem}
 textarea{display:block;resize:vertical}
+::placeholder{color:var(--muted);opacity:1}
 .row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.row.apart{justify-content:space-between}
 
 .lead{display:grid;gap:1rem;margin:.6rem 0 1.4rem}
 .lead p{max-width:36rem;font-size:1.2rem;color:var(--muted)}
 .lead .row{align-items:flex-start}
-.editing .lead{margin:0 0 1rem}.editing .lead h1,.editing .lead p{display:none}
+.editing .lead{margin:0 0 1rem}.editing .lead h1,.editing .lead p:not(#restored){display:none}
 .paste[open]{flex-basis:100%}.paste>summary{width:fit-content;display:flex;align-items:center;list-style:none}.paste>summary::-webkit-details-marker{display:none}
 .paste>div{display:grid;gap:.8rem;max-width:44rem;padding:1rem 0}
 .paste label{display:grid;gap:.3rem}
@@ -61,10 +63,16 @@ textarea{display:block;resize:vertical}
 #scene{grid-area:scene;position:relative;border-radius:1.4rem;overflow:hidden;background:var(--sky)}
 #art svg{display:block;width:100%;height:auto}
 #scene ul{display:none;list-style:none}
+#scene[data-place=calm]{--ground:light-dark(#eadfc8,#2f3346)}
+#scene[data-place=street]{--ground:light-dark(#e2d8c6,#3b3d4c)}
+#scene[data-place=office]{--ground:light-dark(#d9cdb8,#3c3b4a);--wall:light-dark(#eef0e6,#2f3550)}
+#scene[data-place=home]{--ground:light-dark(#dcb88a,#4d3f38)}
+#scene[data-place=outdoors]{--ground:light-dark(#cfd89b,#3a4b3b)}
 .origin{position:absolute;top:.8rem;left:1rem;background:var(--surface);border-radius:1rem;padding:.15rem .75rem;font-size:.92rem}
 .someone{cursor:pointer}
 .arrive{animation:arrive .55s cubic-bezier(.2,1.3,.4,1) both;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes arrive{from{opacity:0;transform:translateY(14px) scale(.9)}}
+.turn{animation:turn .9s ease both}@keyframes turn{from{opacity:0}}
 .drift{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(-24px)}}
 
 #canvas{grid-area:canvas}
@@ -104,6 +112,10 @@ textarea{display:block;resize:vertical}
 #proof{display:grid;gap:.7rem;justify-items:start;margin-top:.8rem;padding-top:1.3rem;border-top:1px solid var(--line)}
 #task{padding:.9rem 1.1rem;background:var(--soft);border-radius:.9rem;white-space:pre-wrap;font-size:.98rem}
 
+@media(min-width:75rem){
+ body:not(.editing) .lead{grid-template-columns:auto 1fr;column-gap:3rem;align-items:center}
+ .lead h1{grid-row:1/3}#restored{grid-column:1/-1}
+}
 @media(max-width:60rem){
  .editing .work{grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "ask" "canvas" "opening";grid-template-rows:none}
  #ask{position:static;margin:1rem 0 .4rem}
@@ -424,12 +436,19 @@ function likelySupport(){
 }
 
 /* ---------- The drawing ---------- */
-const PROPS=[
- ['paddle',/kayak|paddl|canoe|rowing/i],['cake',/cake|birthday|wedding|bride|party/i],['apron',/baker|caf[eé]|restaurant|chef|cook|kitchen|barista/i],
- ['helmet',/builder|construct|plumb|electric|site manager|carpent/i],['scope',/doctor|nurse|clinic|patient|dentist|\bvet\b/i],
- ['pack',/travel|tourist|hik|student|backpack/i],['laptop',/software|develop|engineer|operations|\b(?:coo|cto|cfo|ceo|it)\b|data|analyst|financ|account|agency|consult|manager|founder|head of/i],
+// What a user mentions decides what a figure holds and where the scene is set.
+const WORLDS=[
+ ['paddle','fjord',/kayak|paddl|canoe|rowing/i],['cake','street',/cake|birthday|wedding|bride|\bparty\b/i],['apron','street',/baker|caf[eé]|restaurant|chef|\bcook\b|kitchen|barista/i],
+ ['helmet','home',/builder|construct|plumb|electric|site manager|carpent/i],['scope','office',/doctor|nurse|clinic|patient|dentist|\bvet\b/i],
+ ['pack','outdoors',/travel|tourist|\bhik|student|backpack/i],
+ ['laptop','office',/software|develop|engineer|operations|\b(?:coo|cto|cfo|ceo)\b|\bit (?:lead|team|manager|department)\b|\bdata\b|analyst|financ|account|agency|consult|manager|managing|founder|head of|\blaw(?:yer)?\b|\bfirm\b/i],
+ ['','street',/\b(?:shop|store|market|stall|salon|bread|flowers?)\b/i],['','office',/\b(?:office|company|audit|tender|team)\b/i],
+ ['','outdoors',/\b(?:garden|farm|camp|trail|dog|outdoors?)\b|cycl/i],['','home',/\b(?:home|house|flat|kids?|child(?:ren)?|mum|mom|dad|mother|father|parents?|family|sofa)\b/i],
 ]
-const propFor=text=>PROPS.find(([,words])=>words.test(text))?.[0]
+const propFor=text=>WORLDS.find(([prop,,words])=>prop&&words.test(text))?.[0]
+const placeFor=text=>WORLDS.find(([,,words])=>words.test(text))?.[1]
+// The buyer sets the scene. The other answers do when the buyer says nothing about it.
+const place=()=>[BUYER,TRIGGER,CRITERIA,USER].filter(known).map(i=>placeFor(draft.values[i])).find(Boolean)||'calm'
 const LOOKS={
  example:{buyer:{skin:'#e8b48c',hair:'#7a3b1d',cut:'bob',top:'#d44f25',legs:'#1f3d4a'},user:{skin:'#a96f4b',hair:'#e0a53a',cut:'beanie',top:'#f0b93f',legs:'#43536b'},blocker:{skin:'#f0c9a8',hair:'#56504a',cut:'short',top:'#2b4a6b',legs:'#3a332c',glasses:true}},
  own:{buyer:{skin:'#b97a52',hair:'#241a17',cut:'bun',top:'#2f7d6b',legs:'#2b2f45'},user:{skin:'#f0c4a0',hair:'#b5562b',cut:'short',top:'#e58a3c',legs:'#31485a'},blocker:{skin:'#8a5a3c',hair:'#d9d4cb',cut:'curls',top:'#6b3f5c',legs:'#2f2a33',glasses:true}},
@@ -475,16 +494,32 @@ const CALENDAR=fill('M-46-112H46V-28H-46Z','#fffaf0')+fill('M-46-112H46V-88H-46Z
  stroke('M56-122L68-136M62-104H80M42-130L46-148','var(--trail)',5)+stroke('M-30-26L-38 0M30-26L38 0','#7a4a22',7)
 const CALENDAR_GHOST=stroke('M-46-112H46V-28H-46ZM-46-88H46M-30-26L-38 0M30-26L38 0','var(--ghost)',2.5,'stroke-dasharray="7 8"')
 const KAYAK=`<g class="drift">${fill('M560 208Q605 224 650 208Q640 220 605 220Q570 220 560 208Z','#d44f25')+stroke('M605 208V194M588 190L624 204','#7a2c12',4)+dot(605,190,5,'#fff3cd')}</g>`
-const LAND=`<defs><linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--sky)"/><stop offset=".7" style="stop-color:var(--sky-low)"/></linearGradient></defs>`+
- fill('M0 0H960V360H0Z','url(#sky)')+dot(768,104,30,'var(--sun)')+
- fill('M0 190L90 128 150 150 250 74 330 132 390 108 480 164 580 96 660 150 760 118 860 170 960 120V260H0Z','var(--far)')+
- fill('M0 204Q120 160 240 192T470 188 700 180 960 176V260H0Z','var(--hill)')+fill('M0 206Q300 196 960 200V260H0Z','var(--lake)')+
- stroke('M120 218H190M330 226H420M700 216H790M500 234H540','#ffffff66',2)+
- fill('M0 244Q220 224 480 240T960 226V360H0Z','var(--ground)')
+const box=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`
+const row=(xs,draw)=>xs.map(draw).join('')
+const SKY_FILL='<defs><linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--sky)"/><stop offset=".7" style="stop-color:var(--sky-low)"/></linearGradient></defs>'
+const SKY=box(0,0,960,360,'url(#sky)')+dot(768,104,30,'var(--sun)')
+const MOUNTAINS=fill('M0 190L90 128 150 150 250 74 330 132 390 108 480 164 580 96 660 150 760 118 860 170 960 120V260H0Z','var(--far)')+fill('M0 204Q120 160 240 192T470 188 700 180 960 176V260H0Z','var(--hill)')
+const EARTH=fill('M0 244Q220 224 480 240T960 226V360H0Z','var(--ground)')
+const FLOOR=box(0,246,960,114,'var(--ground)')
+const plant=x=>[-16,0,16].map(lean=>fill(`M${x} 214Q${x+lean*2-9} 186 ${x+lean*1.6} ${150+Math.abs(lean)}Q${x+lean*2+9} 188 ${x} 214Z`,'var(--leaf)')).join('')+fill(`M${x-15} 212H${x+15}L${x+10} 250H${x-10}Z`,'#c8643c')
+const tree=x=>box(x-4,196,8,50,'var(--wood)')+dot(x,168,29,'var(--leaf)')+dot(x-17,186,20,'var(--leaf)')+dot(x+18,184,22,'var(--leaf)')
+const PLACES={
+ calm:SKY+fill('M0 214Q200 158 430 206T960 178V260H0Z','var(--panel)')+EARTH,
+ fjord:SKY+MOUNTAINS+fill('M0 206Q300 196 960 200V260H0Z','var(--lake)')+stroke('M120 218H190M330 226H420M700 216H790M500 234H540','#ffffff66',2)+EARTH+KAYAK,
+ outdoors:SKY+MOUNTAINS+EARTH+row([28,192,384,590,768,935],tree),
+ street:SKY+box(0,112,150,140,'var(--far)')+box(150,84,130,168,'var(--panel)')+box(280,104,400,148,'var(--wall)')+box(680,122,130,130,'var(--far)')+box(810,96,150,156,'var(--panel)')+
+  row([22,92,172,226,702,758,832,896],x=>box(x,136,26,34,'var(--pane)')+box(x,190,26,34,'var(--pane)'))+
+  box(300,176,150,70,'var(--pane)')+box(510,176,150,70,'var(--pane)')+box(458,172,44,76,'var(--wood)')+
+  row([0,1,2,3,4,5,6,7,8,9],i=>fill(`M${290+i*38} 146h38v24q-19 16-38 0Z`,i%2?'#fffaf0':'#d4694a'))+FLOOR+stroke('M0 262H960','#00000018',3),
+ office:box(0,0,960,360,'var(--wall)')+row([142,334,526,718],x=>box(x,84,100,118,'var(--pane)')+fill(`M${x} 202V166h22v-22h26v34h20v-48h20v72Z`,'var(--far)')+stroke(`M${x+50} 84V202M${x} 84H${x+100}V202H${x}Z`,'var(--panel)',4))+FLOOR+
+  row([192,768],plant)+box(342,216,84,7,'var(--wood)')+stroke('M352 223V252M416 223V252','var(--wood)',5)+box(366,190,36,23,'#2b4a6b'),
+ home:box(0,0,960,360,'var(--wall)')+box(150,92,84,104,'var(--pane)')+stroke('M192 92V196M150 144H234M150 92H234V196H150Z','#fffaf0',5)+fill('M134 84H164Q160 150 142 206H134ZM250 84H220Q224 150 242 206H250Z','#d98a6a')+
+  box(352,112,58,46,'#fffaf0')+fill('M358 152L374 128 386 142 394 134 404 152Z','var(--hill)')+stroke('M576 50V104','var(--wood)',3)+fill('M550 130Q554 102 576 102T602 130Z','#e0a53a')+
+  box(724,132,92,6,'var(--wood)')+row([732,744,758,772],(x,i)=>box(x,106+i%2*6,10,26-i%2*6,['#d4694a','#2f7d6b','#e0a53a','#2b4a6b'][i]))+FLOOR+stroke('M0 278H960M0 314H960','#0000000f',3)+plant(768),
+}
 
 let drawn=''
 function scene(){
- const all=values=>values.join(' ')
  const looks=LOOKS[draft.example?'example':'own']
  const cast=[
   {at:TRIGGER,x:96,art:known(TRIGGER)?CALENDAR:CALENDAR_GHOST},
@@ -493,12 +528,14 @@ function scene(){
   {at:BLOCKER,x:672,art:nobody()?'':known(BLOCKER)?figure(looks.blocker,{pose:'crossed',stern:true}):GHOST},
   {at:POOR,x:864,y:290,size:.78,art:known(POOR)?LEAVER:GHOST},
  ]
- const key=JSON.stringify([draft.example,cast.map(c=>c.art)])
+ const now=place()
+ const key=JSON.stringify([now,cast.map(c=>c.art)])
  if(key===drawn)return
- const before=drawn?JSON.parse(drawn)[1]:cast.map(c=>c.art)
+ const [last,before]=JSON.parse(drawn||key)
  drawn=key
  const link=(d,...ends)=>ends.every(known)?stroke(d,'var(--trail)',4,'stroke-dasharray="1 11"'):''
- $('art').innerHTML=`<svg viewBox="0 50 960 300" aria-hidden="true">${LAND}${draft.example?KAYAK:''}`+
+ $('scene').dataset.place=now
+ $('art').innerHTML=`<svg viewBox="0 50 960 300" aria-hidden="true">${SKY_FILL}`+(last===now?PLACES[now]:PLACES[last]+`<g class="turn">${PLACES[now]}</g>`)+
   link('M150 330Q200 342 250 332',TRIGGER,BUYER)+link('M326 332Q384 346 442 332',BUYER,USER)+(nobody()?'':link('M300 338Q470 352 640 336',BUYER,BLOCKER))+
   cast.map(({at,x,y=326,size=1,art},i)=>`<g class="someone" data-at="${at}" transform="translate(${x} ${y}) scale(${size})">${art&&'<ellipse rx="42" ry="7" fill="#00000022"/>'}<rect x="-60" y="-230" width="120" height="236" fill="transparent"/><g${art===before[i]?'':' class="arrive"'}>${art}</g></g>`).join('')+'</svg>'
 }
@@ -551,8 +588,8 @@ function render(){
  $('canvas').replaceChildren(
   el('div','people',part(TRIGGER,'What happened','What made them look?'),part(BUYER,'Pays','Who pays?'),part(USER,'Uses it','Who uses it?'),part(BLOCKER,'Can say no','Who could say no?'),part(POOR,'Not for','Who is it not for?')),
   choices())
- if(known(SOURCE)||draft.at===SOURCE)$('canvas').append(el('div','source',part(SOURCE,'','Where does this come from?')))
- $('when').textContent=known(TRIGGER)?shorten(draft.values[TRIGGER]):'You do not know yet'
+ if(known(SOURCE)&&!draft.example||draft.at===SOURCE)$('canvas').append(el('div','source',part(SOURCE,'','Where does this come from?')))
+ $('when').textContent=known(TRIGGER)?capital(shorten(draft.values[TRIGGER])):'You do not know yet'
  showLine('line',triggerText())
  const other=clean(draft.other)
  $('otherLine').hidden=$('swap').hidden=!other
@@ -567,13 +604,14 @@ function render(){
 
 /* ---------- Asking ---------- */
 const QUICK={[USER]:['The same one who pays'],[BLOCKER]:['Nobody, they decide alone']}
+const LIKE=['A parent ordering for a school party','Their usual supplier closed.','Quick delivery, a fair price and a friendly reply','I was tired of chasing people.','The children at the party','Their partner, who thinks it costs too much','Anyone who needs it the same day','A call with Sara, 12 March']
 const IDEAS=['A friend told them about us.','The old way stopped working.','A deadline moved closer.']
 function step(i){
  draft.at=i;typing=false
  $('count').textContent=(i+1)+' of '+fields.length
  $('question').textContent=fields[i][1]
  $('answer').value=draft.values[i]
- $('answer').placeholder='Like: '+fields[i][2]
+ $('answer').placeholder='Like: '+LIKE[i]
  $('back').disabled=!i
  $('next').textContent=i===fields.length-1?'See the file':'Next'
  $('finish').hidden=i===fields.length-1
