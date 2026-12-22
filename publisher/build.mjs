@@ -77,7 +77,7 @@ const assets = [
 ]
 // The publisher imports these files. Browsers get them as ordinary scripts, so that the
 // front page also opens straight from a folder.
-const sharedScripts = ['markup.js', 'art.js', 'prompts.js']
+const sharedScripts = ['markup.js', 'art.js', 'prompts.js', 'names.js']
 const asScript = (path) =>
   Buffer.from(readFileSync('web/' + path, 'utf8').replace(/^export /gm, ''))
 const scriptData = (obj) =>

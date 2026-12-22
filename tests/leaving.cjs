@@ -8,7 +8,7 @@ module.exports = async (page, root) => {
   const front = root + '/index.html'
   const start = root + '/apps/' + app.id + '/start/index.html'
   const opened = page.locator('.output')
-  // Back leads to My Atlas. The other ways close the dialog.
+  // Back leads to My files. The other ways close the dialog.
   const closed = async (name) => {
     assert(!(await opened.isVisible()), name)
     if (name === 'the Back button') await page.locator('#modal .close').click()
@@ -16,7 +16,7 @@ module.exports = async (page, root) => {
   }
   const inFrame = async (tab = page) =>
     (await tab.locator('iframe').elementHandle()).contentFrame()
-  // My Atlas opens over the page an app runs on.
+  // My files opens over the page an app runs on.
   const openFile = async () => {
     await page.locator('#folder').click()
     await page.locator('[data-edit]').click()
@@ -72,7 +72,7 @@ module.exports = async (page, root) => {
     parent.postMessage({ kind: 'atlas-review', id, text }, location.origin)
   }, app.id)
   await page
-    .getByText('This text is too long for My Atlas. Download it instead.')
+    .getByText('This text is too long for My files. Download it instead.')
     .waitFor()
   await page.keyboard.press('Escape')
 

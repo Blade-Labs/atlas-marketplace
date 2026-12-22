@@ -23,4 +23,5 @@ for (const button of document.querySelectorAll('[data-copy]')) {
     )
 }
 const { app: pageApp } = document.documentElement.dataset
-if (folder[pageApp]) document.querySelector('#kept').hidden = false
+if (Object.keys(folder).some((key) => appOf(key) === pageApp))
+  document.querySelector('#kept').hidden = false
