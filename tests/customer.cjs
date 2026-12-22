@@ -1,31 +1,36 @@
 const assert = require('node:assert/strict')
 
-// Founders write triggers in many shapes. Each must come out as something you could send.
-const triggers = [
+// The opening may say only what is surely true of the reader. The rest gets a plain question.
+const said = [
   ['They booked a weekend in Bergen.', 'I heard you booked a weekend in Bergen.'],
   ["Her daughter's birthday was coming up", "I heard your daughter's birthday was coming up."],
-  ['She is fed up with her bank and wants to switch', 'I heard you are fed up with your bank and want to switch.'],
-  ['Stripe raised their prices', 'I heard Stripe raised their prices.'],
-  ['We sent them an offer', 'We sent you an offer.'],
-  ['Wedding in June', 'Was it the wedding in June that got you looking?'],
-  ['A failed audit', 'Was it a failed audit that got you looking?'],
-  ['Need a cake for Saturday', 'I heard you need a cake for Saturday.'],
-  ['Two agents quit', 'I heard two agents quit.'],
-  ['last month', 'Did it start last month?'],
-  ['maybe they saw our Instagram?', 'I heard you saw our Instagram.'],
-  // A misspelt "their" is said right. A real "there" stays.
+  ['When their boiler broke', 'I heard your boiler broke.'],
+  // A misspelt "their" is said right.
   ['there old caterer raised the price by 20%', 'I heard your old caterer raised the price by 20%.'],
-  ['lost there driver last week', 'I heard you lost your driver last week.'],
-  ['There was a leak in the kitchen', 'I heard there was a leak in the kitchen.'],
-  ['the café there closed', 'I heard the café there closed.'],
-  ['my boiler broke', 'I heard your boiler broke.'],
-  // Broken grammar is not repeated to a customer.
-  ['When the winter come and my boiler make noise', 'What got you looking?'],
-  ['not sure', 'What got you looking?'],
-  ['🎂🎂🎂', 'What got you looking?'],
-  ['<img src=x onerror=alert(1)>', 'What got you looking?'],
-  ['word '.repeat(600), 'What got you looking?'],
 ]
+const asked = [
+  'a customer complained about late delivery',
+  'The customer complained about late delivery',
+  'They complained about late delivery',
+  'Stripe raised their prices',
+  'the neighbour told them about us',
+  'Their old caterer told them they were too small',
+  'When the winter come and my boiler make noise',
+  'their boiler dont work since it broke',
+  'There was a leak in the kitchen',
+  'there always was a problem',
+  'my boiler broke',
+  'maybe their boiler broke',
+  'their boiler broke, i think',
+  'their boiler broke?',
+  'They hired a lawyer after they lost',
+  'A failed audit',
+  'not sure',
+  '🎂🎂🎂',
+  '<img src=x onerror=alert(1)>',
+  'word '.repeat(600),
+]
+const triggers = [...said, ...asked.map((text) => [text, 'What got you looking?'])]
 const asks = 'What matters most to you when you choose?'
 const reasons = [
   ['Price and speed', 'My guess is you care about price and speed. Am I close?'],
@@ -53,14 +58,14 @@ module.exports = async (page, root, out) => {
   assert.match(await text('#canvas'), /“I nearly booked the cruise/)
   for (const [trigger, expected] of triggers) {
     const { hook } = await page.evaluate(
-      (trigger) => opening({ trigger, reasons: 'price', buyer: '' }),
+      (trigger) => opening({ trigger, reasons: 'price' }),
       trigger,
     )
     assert.equal(hook, expected)
   }
   for (const [reason, expected] of reasons) {
     const { rest } = await page.evaluate(
-      (reasons) => opening({ trigger: 'They moved house', reasons, buyer: '' }),
+      (reasons) => opening({ trigger: 'They moved house', reasons }),
       reason,
     )
     assert.equal(rest, expected)
@@ -91,11 +96,11 @@ module.exports = async (page, root, out) => {
   assert.equal(await page.locator('#trust option:checked').innerText(), 'Choose one')
 
   // Another moment sits beside the first and can take its place.
-  await page.fill('#other', 'They lost a driver')
-  assert.match(await text('#otherLine'), /^I heard you lost a driver\./)
+  await page.fill('#other', 'Their driver quit')
+  assert.match(await text('#otherLine'), /^I heard your driver quit\./)
   assert.equal(await text('#line').then((s) => s.split('.')[0]), line.split('.')[0])
   await page.click('#swap')
-  assert.match(await text('#line'), /^I heard you lost a driver\./)
+  assert.match(await text('#line'), /^I heard your driver quit\./)
   await page.click('#more summary')
   await page.click('#undo')
   assert.match(await text('#line'), /^I heard your biggest client/)

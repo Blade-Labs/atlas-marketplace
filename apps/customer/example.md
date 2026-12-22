@@ -44,9 +44,9 @@ I heard you booked a weekend in Bergen. My guess is you care about small groups,
 
 ## Another trigger to try
 
-An old friend invited them to a cabin by the fjord.
+Their fjord cruise was cancelled.
 
-I heard an old friend invited you to a cabin by the fjord. My guess is you care about small groups, calm water and a guide who teaches beginners. Am I close?
+I heard your fjord cruise was cancelled. My guess is you care about small groups, calm water and a guide who teaches beginners. Am I close?
 
 ## Ask a real customer next
 

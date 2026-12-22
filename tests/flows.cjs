@@ -248,6 +248,7 @@ module.exports = async (p, root, out) => {
   await p.fill('#answer', 'Revised')
   assert.equal(await p.inputValue('#trust'), 'Interpretation')
   const file = p.waitForEvent('download')
+  await click('#more summary')
   await click('#suspend')
   await (await file).saveAs(out + '/draft.json')
   await click('#reset')

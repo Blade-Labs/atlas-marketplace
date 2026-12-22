@@ -235,45 +235,10 @@ function sayable(raw){
 const PAST='got|lost|found|saw|heard|ran|grew|bought|went|began|broke|left|won|took|made|met|came|fell|rose|told|said|gave|felt|kept|sent|spent|became|chose|sold|paid|shut|quit|had|was|were'
 const NOW='is|are|has|needs|wants|keeps|gets|asks|says|can|cannot|could|will|would|must|should'
 const NOT_VERBS=/^(?:need|speed|seed|bed|weed|feed|shed|red|hundred|breed)$/i
-const OWNED='boss|supplier|landlord|daughter|son|wife|husband|mother|father|mum|mom|dad|manager|accountant|auditor|baby|kids|boiler|website|server|lease|budget|team|company|business|friend|neighbour|neighbor'
 const BARE='january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|christmas|easter|ramadan|eid|diwali|winter|spring|summer|autumn|covid|black friday|word of mouth|instagram|facebook|linkedin|google|tiktok|youtube'
-const NOUNS_ING='wedding|building|morning|evening|meeting|training|king|ring|spring|thing|ceiling|funding|opening|marketing|pricing|hearing|filing'
 const isPast=word=>new RegExp('^(?:'+PAST+')$','i').test(word)||/^\w{2,}ed$/i.test(word)&&!NOT_VERBS.test(word)
 const isVerb=word=>isPast(word)||new RegExp('^(?:'+NOW+')$','i').test(word)
 
-function agree(verb){
- const known={is:'are',was:'were',has:'have',does:'do',goes:'go',"isn't":"aren't","wasn't":"weren't","hasn't":"haven't","doesn't":"don't"}[verb.replace('’',"'").toLowerCase()]
- if(known)return known
- if(/(?:ss|sh|ch|x|zz)es$/.test(verb))return verb.slice(0,-2)
- if(/\w{2}ies$/.test(verb))return verb.slice(0,-3)+'y'
- return /[^su]s$/.test(verb)?verb.slice(0,-1):verb
-}
-// A user may write as the customer ("my boiler broke") or about one ("we sent them an offer").
-// "I" and "we" mean the customer only when the sentence names nobody else.
-const SOMEONE_ELSE=/\b(?:they|them|their|she|he|her|him|his|customers?|clients?|buyers?|guests?)\b/i
-function asCustomer(text){
- if(SOMEONE_ELSE.test(text))return text
- return text
-  .replace(/\b(?:i['’]?m|i am|we['’]re)\b/gi,'you are').replace(/\b(?:i|we)['’]ve\b/gi,'you have').replace(/\bi was\b/gi,'you were')
-  .replace(/\b(?:i|we|me|us)\b/gi,'you').replace(/\b(?:my|our)\b/gi,'your').replace(/\b(?:mine|ours)\b/gi,'yours').replace(/\b(?:myself|ourselves)\b/gi,'yourself')
-}
-function toYou(text,buyer){
- const name=sayable(buyer).replace(/^(?:an?|the|our|my)\s+/i,'').split(/,|\s(?:who|at|with|in|from|for|and|of|on|running|travelling|traveling)\s|\(/)[0].trim()
- const names=['customer','client','buyer','guest',name].filter(Boolean).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')
- const one=text.replace(new RegExp('^(?:(?:an?|the|our|my|this)\\s+)?(?:'+names+")(['’]s)?(?=\\s)",'i'),(_,owns)=>owns?'their':'she')
- const together=/^(?:she|he)\b/i.test(one)?one.replace(/\b(and|but) (is|was|has|does|wants|needs)\b/gi,(_,link,verb)=>link+' '+agree(verb)):one
- return together
-  .replace(/\b(?:she|he)['’]s (?=\w+ed\b|got\b|had\b|been\b|lost\b|found\b)/gi,"you've ")
-  .replace(/\b(?:she|he)['’]s\b/gi,"you're")
-  .replace(/\b(?:she|he)((?: \w+ly| just| also| never| always| still)?) ([\w'’]+)/gi,(_,adverb,verb)=>'you'+adverb+' '+agree(verb))
-  .replace(/\b(?:they|she|he)\b/gi,'you')
-  .replace(/\b(?:themselves|themself|himself|herself)\b/gi,'yourself')
-  .replace(/\bher(?=$|[.,;]| (?:about|that|to|an?|the|in|on|at|for|and|with|it|if|by|from)\b)/gi,'you')
-  .replace(/\b(?:them|him)\b/gi,'you')
-  .replace(/\btheirs\b/gi,'yours')
-  // "Stripe raised their prices" is about the seller, so those stay.
-  .replace(/\b(?:their|his|her)\b(?! (?:prices?|pricing|rates|fees|terms)\b)/gi,'your')
-}
 function isClause(text){
  if(pick("you|we|i|it|there|someone|somebody|everyone|everybody|nobody|everything|something|nothing|they|he|she",text))return true
  const words=text.split(' ')
@@ -292,31 +257,21 @@ function lowerFirst(text){
  const [first]=text.split(' ')
  return /^(?:I|I['’]\w+)$/.test(first)||/\p{Lu}/u.test(first.slice(1))||pick(BARE,text)?text:text.charAt(0).toLowerCase()+text.slice(1)
 }
-function withArticle(text){
- if(pick(OWNED,text))return 'your '+lowerFirst(text)
- const ready=pick("an?|the|your|our|my|some|no|this|that|these|those|every|more|too|one|two|three|four|five|\\d+",text)||pick(BARE,text)||!text.includes(' ')||/^\w{2,}ing\b/i.test(text)&&!pick(NOUNS_ING,text)
- return (ready?'':'the ')+lowerFirst(text)
-}
-// "There old caterer" and "lost there driver" mean "their". Only the spoken line changes, never the file.
-const NOT_OWNED="is|are|was|were|has|have|had|will|would|can|could|may|might|must|should|isn['’]?t|aren['’]?t|wasn['’]?t|weren['’]?t|seems?|used|in|on|at|to|and|or|but|for|by|with|every|each|all|last|this|today|yesterday|now|again|too|first|when|because|before|after|since|until|twice|once"
-const THERE=new RegExp("(^|\\b(?:with|of|for|about|lost|left|raised|changed|sold|moved|fired|closed|doubled|broke) )(?:there|thier|ther) (?!(?:"+NOT_OWNED+")\\b)(?=\\p{L})",'giu')
-const spelled=text=>text.replace(THERE,(_,before)=>before+(before?'their ':'Their '))
-// Broken grammar sounds wrong in someone else's mouth, so the opening asks instead of repeating it.
-const BROKEN=/\b(?:dont|doesnt|didnt|cant|wont|isnt|wasnt|im|ur|u|r|told (?:me|us))\b|\b(?:the|an?|my|he|she|it) (?:\p{L}+ )?(?:come|make|go|want|need|have|do|say|tell|ask|break|stop|get|give|take|start|close|raise|pay|cost|find|know|think|lose|leave|send|keep|buy|sell)\b/iu
-function aboutTrigger(raw,buyer){
- if(UNSURE.test(clean(raw)))return ''
- let text=spelled(sayable(raw).replace(/^(?:well|so|because of|because|since|when|after|once)[\s,]+/i,''))
- if(!text||BROKEN.test(text))return ''
- text=toYou(asCustomer(text),buyer)
- if(startsWithVerb(text))text='you '+text.charAt(0).toLowerCase()+text.slice(1).replace(/^as\b/,w=>/^was\b/i.test(text)?'ere':w)
- if(isClause(text)){
-  if(pick('we|our|i|my',text))return capital(text)+'.'
-  if(pick(OWNED,text))text='your '+lowerFirst(text)
-  const small=pick('an?|the|your|you|some|someone|somebody|everyone|everybody|nobody|it|there|this|that|last|one|two|three|four|five|every|everything|something|nothing|in|on|at|during|before',text)
-  return 'I heard '+(small?lowerFirst(text):text)+'.'
- }
- if(pick('before|during|in|on|at|around|last|by|just|right',text))return 'Did it start '+lowerFirst(text)+'?'
- return 'Was it '+withArticle(text)+' that got you looking?'
+// The opening may say only what is surely true of the reader. Two shapes are: something of theirs
+// ("Their old caterer raised the price") and something they arranged ("They booked a weekend").
+// "There" is a common slip for "their". Anything else, or anyone else in the sentence, gets a question.
+const ANYONE_ELSE=/\b(?:they|them|their|there|he|him|his|she|her|i|me|my|we|us|our|you|your|it|dont|doesnt|didnt|cant|wont|isnt|wasnt|ur|u)\b/i
+const NOT_THEIRS="an?|the|no|many|some|few|lots|every|each|all|two|three|always|never|just|also|already|still|once|then|used|\\w+ly"
+function aboutTrigger(raw){
+ if(soundsUnsure(clean(raw))||/\?/.test(raw))return ''
+ const text=sayable(raw).replace(/^(?:when|after|because|since) /i,'')
+ const arranged=text.match(/^they ((?:booked|planned|hired|bought|opened) (?:an?|the) .+|moved (?:house|(?:to|into) .+))$/i)
+ if(arranged)return ANYONE_ELSE.test(arranged[1])?'':'I heard you '+arranged[1]+'.'
+ const theirs=text.match(/^(?:their|there|thier|her|his) (.+)$/i)?.[1]
+ if(!theirs||ANYONE_ELSE.test(theirs)||pick(NOT_THEIRS,theirs))return ''
+ // The thing comes first, in one to three words, and then what happened to it.
+ const verb=theirs.split(' ').findIndex(isVerb)
+ return verb>0&&verb<4?'I heard your '+theirs+'.':''
 }
 
 // "Price" and "a guide who teaches beginners" can follow "you care about". "Its cheap" and "works offline" cannot.
@@ -343,16 +298,14 @@ function aboutCriteria(raw){
  const items=criteria(raw).map(sayable).filter(Boolean).slice(0,3).map(lowerFirst)
  return items.length&&items.every(isThing)?'My guess is you care about '+join(items)+'.':''
 }
-function opening({trigger,reasons,buyer}){
- const hook=aboutTrigger(trigger,buyer), matters=aboutCriteria(reasons)
+function opening({trigger,reasons}){
+ const hook=aboutTrigger(trigger), matters=aboutCriteria(reasons)
  if(!hook)return matters?{hook:'What got you looking?',rest:matters}:{hook:'What got you looking,',rest:'and what matters most to you?'}
- // One question is enough.
- if(hook.endsWith('?'))return {hook,rest:matters}
  return {hook,rest:matters?matters+' Am I close?':'What matters most to you when you choose?'}
 }
 
 /* ---------- The draft ---------- */
-const EXAMPLE_OTHER='An old friend invited them to a cabin by the fjord.'
+const EXAMPLE_OTHER='Their fjord cruise was cancelled.'
 const blank=()=>({version:3,id:app.id,at:0,example:false,hoped:false,values:fields.map(()=>''),notes:fields.map(()=>''),locators:fields.map(()=>''),support:-1,other:'',leftovers:[],edited:'',generated:''})
 function exampleDraft(){
  const notes=fields.map((_,i)=>i===BLOCKER?GUESS:'')
@@ -393,7 +346,7 @@ function nextQuestion(){
  if(guess)return {why:'You are guessing '+guess[1]+'. Ask a real customer:',ask:guess[2]}
  return {why:'You know a lot already. Ask a real customer:',ask:'What nearly stopped you from buying?'}
 }
-const openingFor=trigger=>opening({trigger,reasons:known(CRITERIA)?draft.values[CRITERIA]:'',buyer:draft.values[BUYER]})
+const openingFor=trigger=>opening({trigger,reasons:known(CRITERIA)?draft.values[CRITERIA]:''})
 const spoken=trigger=>{const {hook,rest}=openingFor(trigger);return (hook+' '+rest).trim()}
 const triggerText=()=>known(TRIGGER)?draft.values[TRIGGER]:''
 const supported=()=>known(QUOTE)?criteria(draft.values[CRITERIA])[draft.support]:undefined
