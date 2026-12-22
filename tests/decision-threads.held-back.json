@@ -1,0 +1,167 @@
+[
+  {
+    "name": "dog groomers, second van",
+    "text": "[09/03/2026, 18:41:07] Aoife: lads are we getting the second van or hiring someone for the shop\n[09/03/2026, 18:43:50] Declan: Did anyone feed the parrot btw\n[09/03/2026, 18:44:12] Aoife: yes he bit me\n[09/03/2026, 18:47:33] Declan: Van for me. We turned away 11 call outs in February\n[09/03/2026, 18:49:02] Niamh: no way, the insurance on the first one nearly killed us\n[09/03/2026, 18:52:40] Declan: I got a quote, 1,480 for the year for both if we stay with the same broker\n[09/03/2026, 18:53:15] Niamh: both??\n[09/03/2026, 18:53:29] Declan: both\n[09/03/2026, 18:58:01] Niamh: ok fair enough, I'm in then\n[09/03/2026, 19:01:44] Aoife: Grand so, second van it is. Declan will you ring the garage in the morning\n[09/03/2026, 19:02:10] Declan: 👍",
+    "expect": {
+      "question": [
+        "second van",
+        "hiring"
+      ],
+      "choice": [
+        "second van"
+      ],
+      "status": "agreed",
+      "reason": [
+        "turned away 11"
+      ],
+      "who": [
+        "aoife"
+      ],
+      "when": [
+        "09/03/2026"
+      ],
+      "disagree": null
+    }
+  },
+  {
+    "name": "pottery studio, etsy",
+    "text": "Tomasz  9:14 AM\nmorning. so what are we doing about Etsy, keep it or close the shop there?\nRenée  9:16 AM\nfees were 19% of what we took there last month once you count the ads\nOfelia  9:21 AM\nI still get my regulars through there though. the mug people\nTomasz  9:22 AM\nalso kiln 2 is at 600, dont open it\nRenée  9:25 AM\nthey can buy on our own site\n:+1: 1\nTomasz  9:40 AM\nRight, we close Etsy at the end of the month. I'll put a note on the listings\nOfelia  9:44 AM\nok, your call, but I still think it's a mistake. we will lose the mug people",
+    "expect": {
+      "question": [
+        "etsy",
+        "keep it or close"
+      ],
+      "choice": [
+        "close etsy"
+      ],
+      "status": "agreed",
+      "reason": [
+        "19%"
+      ],
+      "who": [
+        "tomasz"
+      ],
+      "when": null,
+      "disagree": [
+        "lose the mug people"
+      ]
+    }
+  },
+  {
+    "name": "plumbers, call-out fee",
+    "text": "[2:14 PM] Thandeka Mokoena\nGuys the small jobs are killing us. Drove to Benoni and back this morning for a washer\n[2:16 PM] Pieter Nel\nhaha the famous washer\n[2:20 PM] Thandeka Mokoena\nWhat if we charge a R350 call-out fee and take it off the bill when they go ahead with the job? Then at least the diesel is covered\n[2:31 PM] Pieter Nel\nHmm. Let me look at what the others charge first\n[2:33 PM] Lerato\nGeyser for Mrs Adams arrived, it's by the back door\n[2:40 PM] Thandeka Mokoena\nThanks Lerato. Ok Pieter no rush, shout when you've looked",
+    "expect": {
+      "question": null,
+      "choice": [
+        "r350",
+        "call-out fee"
+      ],
+      "status": "proposed",
+      "reason": [
+        "diesel is covered"
+      ],
+      "who": [
+        "thandeka"
+      ],
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "greeting cards, printer",
+    "text": "From: Bence Halmi\nSent: Friday, 6 November 2026 09:31\nTo: Marta Oyelaran\nSubject: Re: printer for the spring cards\n\nHi Marta,\n\nSorry for the slow answer, the little one was ill. Yes, let's go with the printer in Leeds. They will do a run of 300 and Gdansk won't start under 2,000.\nCan you send them the bleed files?\n\nBence\n\n> On Thu, 5 Nov 2026 at 16:08, Marta Oyelaran wrote:\n> Hi Bence, should we stay with Gdansk for the spring cards or try the printer in Leeds?\n> Samples from both are on your desk. Leeds is a bit yellower but I don't mind it.",
+    "expect": {
+      "question": [
+        "gdansk",
+        "leeds"
+      ],
+      "choice": [
+        "leeds"
+      ],
+      "status": "agreed",
+      "reason": [
+        "300"
+      ],
+      "who": [
+        "bence"
+      ],
+      "when": [
+        "6 november 2026"
+      ],
+      "disagree": null
+    }
+  },
+  {
+    "name": "candle makers, christmas market",
+    "text": "do we do the xmas market this yr or not\nstall is 640 for the wkend, same as last yr\ni had flu last yr dont remember any of it lol\nwe cant do both that and the online orders with just us 2\nyeah true\nok lets skip the market then and just do online\nagreed. thank god\ncan u get more brown tape when ur out",
+    "expect": {
+      "question": [
+        "xmas market"
+      ],
+      "choice": [
+        "skip the market"
+      ],
+      "status": "agreed",
+      "reason": [
+        "cant do both"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "one line, accounting tool",
+    "text": "Quick one for everybody, we're going with Xero from 1 July because the bookkeeper already knows it, so please nobody renew the QuickBooks thing",
+    "expect": {
+      "question": null,
+      "choice": [
+        "xero"
+      ],
+      "status": "agreed",
+      "reason": [
+        "bookkeeper already knows it"
+      ],
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "caterers, school lunches",
+    "text": "12/08/2026, 08:15 - Kofi: Good morning. The school called again about the lunches\n12/08/2026, 08:15 - Kofi: Should we take the school contract?\n12/08/2026, 08:22 - Abena: Morning. How many plates is it\n12/08/2026, 08:24 - Kofi: 300, maybe 350 in second term\n12/08/2026, 08:31 - Abena: Ei. And they pay monthly or per week?\n12/08/2026, 08:33 - Kofi: She did not say\n12/08/2026, 08:40 - Yaw: <Media omitted>\n12/08/2026, 08:41 - Yaw: is this our cooler box or the church's\n12/08/2026, 08:47 - Abena: Church. Kofi ask her about the payment and I will check the gas price\n12/08/2026, 08:50 - Kofi: Ok I will call her after 2, we talk in the evening",
+    "expect": {
+      "question": [
+        "school contract"
+      ],
+      "choice": null,
+      "status": null,
+      "reason": null,
+      "who": null,
+      "when": null,
+      "disagree": null
+    }
+  },
+  {
+    "name": "bike workshop, service price",
+    "text": "Luca: hello, I have make the numbers yesterday night\nLuca: I propose we rise the basic service from 45 to 55 euro, because the parts are cost much more since the spring\nIlse: 55 is a lot. The students will go to the other shop, I am not convinced\nLuca: the other shop is close on Saturday\nIlse: yes but still, they will go\nLuca: ok think about it please, we speak Monday\nIlse: ok. And who has take the 15 key again??",
+    "expect": {
+      "question": null,
+      "choice": [
+        "55"
+      ],
+      "status": "proposed",
+      "reason": [
+        "parts",
+        "much more"
+      ],
+      "who": [
+        "luca"
+      ],
+      "when": null,
+      "disagree": [
+        "students will go to the other shop"
+      ]
+    }
+  }
+]
