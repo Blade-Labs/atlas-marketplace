@@ -84,12 +84,12 @@ async function copy(t) {
 
 // Keeps a text in this browser. `key` and `opened` are the saved file the user was working on,
 // which may change without a question. Any other file of the same app makes it ask.
-// `kept` runs with the key and the text once they are saved, and `back` when the user saves
-// nothing.
+// `kept` runs with the key, the text and the text it replaced, if any, once they are saved, and
+// `back` when the user saves nothing.
 function keep(a, text, { key, opened, kept, back }) {
   const stored = currentFiles()
   if (!stored) return false
-  const own = Object.keys(stored).filter((k) => k === a.id || appOf(k) === a.id)
+  const own = ownKeys(a, stored)
   const target =
     key && stored[key] === opened
       ? key
@@ -102,8 +102,30 @@ function keep(a, text, { key, opened, kept, back }) {
   }
   const body = withName(a, target, text)
   if (saveFile(target, body, stored[target], a.id) !== 'saved') return false
-  kept(target, body)
+  kept(target, body, stored[target])
   return true
+}
+const ownKeys = (a, stored) =>
+  Object.keys(stored).filter((key) => key === a.id || appOf(key) === a.id)
+// Whether a new file of this app can have this word in its name.
+function isFree(a, stored, name) {
+  const { key, path } = savedAs(a, a.id + '-' + name)
+  return !(key in stored) && !apps.some((x) => x.id === key || x.path === path)
+}
+const nameBeside = (a, stored, text) =>
+  suggestName(
+    a,
+    text,
+    ownKeys(a, stored).map((key) => stored[key]),
+    (name) => isFree(a, stored, name),
+  )
+// Saves a text as one more file, under the suggested name. Returns its key, if it was saved.
+function keepBeside(a, text) {
+  const stored = currentFiles()
+  if (!stored) return
+  const key = a.id + '-' + nameBeside(a, stored, text)
+  const body = withName(a, key, text)
+  if (saveFile(key, body, undefined, a.id) === 'saved') return key
 }
 const cannotKeep =
   'This browser cannot keep files. Download your text before you close.'
@@ -112,18 +134,7 @@ function chooseFile(a, stored, own, text, { kept, back }) {
   const likeness = (k) => shared(a, stored[k], text)
   const key = own.reduce((x, y) => (likeness(y) > likeness(x) ? y : x))
   const saved = savedAs(a, key)
-  const isFree = (name) => {
-    const { key, path } = savedAs(a, a.id + '-' + name)
-    return (
-      !(key in stored) && !apps.some((x) => x.id === key || x.path === path)
-    )
-  }
-  const name = suggestName(
-    a,
-    text,
-    own.map((k) => stored[k]),
-    isFree,
-  )
+  const name = nameBeside(a, stored, text)
   const skill = a.entry === 'design'
   const [start, end] = skill
     ? ['brand-design-', '']
@@ -160,7 +171,7 @@ function chooseFile(a, stored, own, text, { kept, back }) {
   $('.keep-both').onsubmit = (e) => {
     e.preventDefault()
     const chosen = slug($('#newName').value)
-    if (chosen && isFree(chosen)) save(a.id + '-' + chosen)
+    if (chosen && isFree(a, stored, chosen)) save(a.id + '-' + chosen)
     else {
       $('#nameProblem').textContent = chosen
         ? start + chosen + end + ' is taken. Choose another name.'

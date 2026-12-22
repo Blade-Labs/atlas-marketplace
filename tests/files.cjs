@@ -30,11 +30,9 @@ module.exports = async (page, root, out) => {
     await page.keyboard.press('ControlOrMeta+a')
     await page.keyboard.type(text)
   }
-  const said = (file) =>
-    page
-      .locator('#said')
-      .getByText(file + ' is in My files')
-      .waitFor()
+  const says = (words) => page.locator('#said').getByText(words).waitFor()
+  const said = (file) => says(file + ' is in My files')
+  const updated = (file) => says(file + ' is updated in My files.')
   // The message of the save before goes away first, so that it cannot pass for the new one.
   const save = async () => {
     if (await page.locator('#said .close').count())
@@ -110,7 +108,7 @@ module.exports = async (page, root, out) => {
   await frame.locator('#editText').click()
   await addToEnd(frame.locator('#output'), 'He starts in May')
   await save()
-  await said('decision-hiring-marco.md')
+  await updated('decision-hiring-marco.md')
   assert(!(await modal.isVisible()))
   const two = await stored()
   assert.deepEqual(Object.keys(two), ['decision', 'decision-hiring-marco'])
@@ -158,7 +156,7 @@ module.exports = async (page, root, out) => {
   await save()
   await page.getByText('You already have decision.md').waitFor()
   await page.locator('#replace').click()
-  await said('decision.md')
+  await updated('decision.md')
   const replaced = await stored()
   assert.match(replaced.decision, /Mollie/)
   assert.equal(replaced['decision-hiring-marco'], second)
@@ -171,6 +169,49 @@ module.exports = async (page, root, out) => {
   await page.getByText('You already have decision.md').waitFor()
   await page.locator('#keepStored').click()
   assert.deepEqual(await stored(), replaced)
+
+  // Put over the finished text without starting over, it passes for an edit and replaces the file.
+  // The replaced texts can be brought back, the newest first, also after a second save.
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  const keepEarlier = page.locator('#keepEarlier')
+  await decide(payments)
+  await save()
+  await said('decision.md')
+  assert.equal(await keepEarlier.count(), 0)
+  await frame.locator('#editText').click()
+  await type(frame.locator('#output'), first.replace('card', 'shop'))
+  await frame.locator('#transfer').click()
+  await updated('decision.md')
+  const shop = (await stored()).decision
+  assert.match(shop, /shop payments/)
+  assert.deepEqual(Object.keys(await stored()), ['decision'])
+  await addToEnd(frame.locator('#output'), 'Asked twice')
+  await frame.locator('#transfer').click()
+  await page.waitForFunction(() =>
+    localStorage.atlasFiles.includes('Asked twice'),
+  )
+  const latest = (await stored()).decision
+  assert.equal(
+    await keepEarlier.innerText(),
+    'Keep the earlier decision.md too',
+  )
+  await keepEarlier.click()
+  await says('The earlier one is in My files too, as decision-')
+  assert.deepEqual(Object.values(await stored()), [latest, shop])
+  await keepEarlier.click()
+  await page.waitForFunction(() => !document.querySelector('#keepEarlier'))
+  assert.deepEqual(Object.values(await stored()), [latest, shop, first])
+  assert.equal(await page.innerText('#folder'), 'My files (3)')
+  // The app still updates the file it was working on, and closing the message ends the offer.
+  await addToEnd(frame.locator('#output'), ' and again')
+  await frame.locator('#transfer').click()
+  await updated('decision.md')
+  await page.locator('#said .close').click()
+  await frame.locator('#transfer').click()
+  await said('decision.md')
+  assert.equal(await keepEarlier.count(), 0)
+  assert.equal(Object.keys(await stored()).length, 3)
 
   // Two skills need two folders, and each is switched on by itself.
   await page.goto(root + '/apps/design/start/index.html')

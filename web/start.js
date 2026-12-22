@@ -40,15 +40,47 @@ window.addEventListener('message', (e) => {
   if (!keep(app, text, { key, opened, kept, back }))
     dialog('Not saved', `<p>${cannotKeep}</p>`)
 })
-function kept(key, text) {
+// The texts that were replaced since the message was last closed, the newest at the end.
+let replaced = []
+function kept(key, text, before) {
   last = { key, text }
+  const isUpdate = before !== undefined && before !== text
+  if (isUpdate) replaced.push({ key, text: before })
   if (modal.open) modal.close()
-  counts()
   frame.contentWindow.postMessage({ kind: 'atlas-kept' }, location.origin)
+  const { file } = savedAs(app, key)
+  tell(
+    isUpdate
+      ? file + ' is updated in My files.'
+      : file + ' is in My files, in this browser only.',
+  )
+}
+// The message stays until the user closes it. While it holds a replaced text, that text can
+// still be brought back as a file of its own.
+function tell(message) {
+  counts()
   const note = $('#said')
-  note.innerHTML = `<span>${esc(savedAs(app, key).file)} is in My files, in this browser only.</span><button id="openFolder">Open My files</button><button class="close" aria-label="Close this message">${icon('x')}</button>`
+  const earlier = replaced.at(-1)
+  note.innerHTML = `<span>${esc(message)}</span>${earlier ? `<button id="keepEarlier">Keep the earlier ${esc(savedAs(app, earlier.key).file)} too</button>` : ''}<button id="openFolder">Open My files</button><button class="close" aria-label="Close this message">${icon('x')}</button>`
   $('#openFolder').onclick = showFolder
-  $('#said .close').onclick = () => (note.innerHTML = '')
+  $('#said .close').onclick = () => {
+    replaced = []
+    note.innerHTML = ''
+  }
+  if (earlier) $('#keepEarlier').onclick = () => bringBack(earlier)
+}
+function bringBack({ key, text }) {
+  const copy = keepBeside(app, text)
+  if (copy) {
+    replaced.pop()
+    const { file, path } = savedAs(app, copy)
+    const name = app.entry === 'design' ? path : file
+    tell('The earlier one is in My files too, as ' + name + '.')
+  } else {
+    download(savedAs(app, key).file, text)
+    tell('This browser could not keep the earlier one, so it was downloaded.')
+  }
+  $('#openFolder').focus()
 }
 $('#folder').onclick = (e) => {
   e.preventDefault()
