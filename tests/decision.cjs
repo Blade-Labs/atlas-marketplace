@@ -1,0 +1,170 @@
+// The Decision record app: reading messy words honestly, the picture, drafts and later decisions.
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const { tmpdir } = require('node:os')
+const { join } = require('node:path')
+
+const chat = `Ana: Should we launch in June or wait for September?
+Tom: maybe we do a small beta first
+Tom: I still think June is too early, the docs are not ready
+Lea: ok let's go with June, because the partners are waiting
+Tom: Who tells the partners?`
+
+module.exports = async function testDecision(p, url) {
+  const click = (selector) => p.locator(selector).click()
+  const canvas = () => p.innerText('#canvas')
+  const fits = async () =>
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    )
+  const paste = async (text) => {
+    await p.goto(url)
+    await p.fill('#source', text)
+    await click('#cite')
+    await fits()
+  }
+  const file = async () => {
+    await click('#finish')
+    await fits()
+    return p.inputValue('#output')
+  }
+  const saved = async (button) => {
+    const [download] = await Promise.all([
+      p.waitForEvent('download'),
+      click(button),
+    ])
+    const path = join(
+      fs.mkdtempSync(join(tmpdir(), 'atlas-decision-')),
+      download.suggestedFilename(),
+    )
+    await download.saveAs(path)
+    return path
+  }
+
+  // A pricing change, stated as decided. Names and dates nobody gave stay missing.
+  await paste(
+    'We decided to raise the price from 29 to 39 euros because support costs doubled. We looked at a free plan but it brings too many questions. We will revisit if signups drop by a third.',
+  )
+  await click('#agreed')
+  let text = await file()
+  assert.match(text, /Agreed: Raise the price from 29 to 39 euros\n/)
+  assert.match(text, /## Why\n\nSupport costs doubled\n/)
+  assert.match(text, /- Free plan · Why not: It brings too many questions/)
+  assert.match(text, /## Look again\n\nIf signups drop by a third/)
+  assert.match(text, /## Not known[^]*- Who decided\n- The date/)
+  assert(!text.includes('## Who and when'))
+  assert.match(await p.innerText('#reply'), /does not say who decided, or when/)
+
+  // "Might" is asked about and stays a proposal.
+  await paste('hey, we might raise the price to 39 because costs doubled')
+  assert.match(await p.innerText('#hint'), /“might”/)
+  assert(await p.locator('#canvas.proposed').count())
+  text = await file()
+  assert.match(text, /Proposed, not agreed: Raise the price to 39/)
+  assert.match(await p.innerText('#reply'), /not confirmed as agreed/)
+
+  // Typing a hedge into the answer has the same effect.
+  await p.goto(url)
+  await click('#cite')
+  await click('#next')
+  await p.fill('#answer', 'Maybe hire a freelancer')
+  await click('#next')
+  assert.match(await p.innerText('#question'), /agreed, or still a proposal/)
+  assert.match(await file(), /Proposed, not agreed: Hire a freelancer/)
+
+  // A freelancer instead of an agency.
+  await paste(
+    'We went with the freelancer instead of the agency because she can start on Monday.',
+  )
+  assert.match(await canvas(), /The freelancer[^]*She can start on Monday/)
+  assert.match(await file(), /- Agency\n/)
+
+  // A messy chat keeps its disagreement and its open question.
+  await paste(chat)
+  assert.match(await canvas(), /Agreed, or still a proposal\?/)
+  text = await file()
+  assert.match(text, /Not confirmed as agreed: June/)
+  assert.match(text, /## Disagreement\n\n- Tom: I still think June is too early/)
+  assert.match(text, /## Still open\n\n- Tom: Who tells the partners\?/)
+  await click('#revise')
+  await click('#canvas .again')
+  await p.fill('#answer', 'When the docs are ready')
+  assert.match(await canvas(), /When the docs are ready/)
+  await click('#undo')
+  assert(!(await canvas()).includes('When the docs are ready'))
+
+  // Pause, then resume the draft with nothing lost.
+  const before = await canvas()
+  const draft = await saved('#suspend')
+  await p.goto(url)
+  await p.setInputFiles('#resume', draft)
+  await p.locator('#edit').waitFor()
+  assert.deepEqual(before.split(/\s+/), (await canvas()).split(/\s+/))
+  fs.writeFileSync(draft, '{"version":2,"id":"decision","facts":{"who":7}}')
+  await click('#paste')
+  await p.setInputFiles('#resume', draft)
+  await p.waitForFunction(() =>
+    document.querySelector('#restored').textContent.includes('Nothing here'),
+  )
+  assert.match(await canvas(), /Wait for September/)
+
+  // A saved file opens again, and a newer decision keeps the old one on the road.
+  await click('#recover')
+  await click('#canvas .status')
+  await click('#agreed')
+  await click('#finish')
+  await click('#approve')
+  const kept = await saved('#save')
+  await p.goto(url)
+  await p.setInputFiles('#resume', kept)
+  await click('#replace')
+  await p.fill('#answer', 'Launch in September')
+  await click('#next')
+  await click('#agreed')
+  assert.match(await canvas(), /Earlier decision[^]*June[^]*Launch in September/)
+  text = await file()
+  assert.match(text, /Agreed: Launch in September/)
+  assert.match(text, /## Replaces\n\n- June · Reason then: The partners are/)
+  assert.match(text, /- Also considered then: Wait for September/)
+
+  // An edited file survives a look at the picture and is offered back after a change.
+  await p.fill('#output', text + 'My own note')
+  await click('#revise')
+  await click('#finish')
+  assert((await p.inputValue('#output')).endsWith('My own note'))
+  await click('#revise')
+  await click('#canvas .question')
+  await p.fill('#answer', 'When do we launch?')
+  await click('#finish')
+  assert(!(await p.inputValue('#output')).includes('My own note'))
+  await click('#restoreEdit')
+  assert((await p.inputValue('#output')).endsWith('My own note'))
+
+  // Last month's decision and its replacement in one message.
+  await paste(
+    'Last month we agreed to do all support by phone because customers asked for it. We now decided to switch to email first, since calls ate two days a week.',
+  )
+  assert.match(await canvas(), /Do all support by phone[^]*Switch to email first/)
+
+  // Hostile, huge and wordless input.
+  await paste(
+    'We decided to <img src=x onerror=alert(1)> because </textarea><script>alert(1)</script>',
+  )
+  assert.equal(await p.locator('#canvas :is(img, script, svg)').count(), 0)
+  assert.match(await canvas(), /<img src=x onerror=alert\(1\)>/)
+  await paste('We decided to ' + 'x'.repeat(900) + ' because ' + 'why '.repeat(900))
+  assert((await p.locator('#picture').boundingBox()).height < 1500)
+  await paste('🎉🎉🔥')
+  assert.match(await p.innerText('#restored'), /no decision/)
+  assert(await p.locator('#finish').isDisabled())
+  await click('#reset')
+  await p.locator('#start').waitFor()
+
+  // The listing shows the picture alone.
+  await p.goto(url + '#sample')
+  await p.reload()
+  assert.match(await p.innerText('#inlineSample'), /590 kr, with breakfast/)
+  assert.equal(await p.getByRole('button').count(), 0)
+}
