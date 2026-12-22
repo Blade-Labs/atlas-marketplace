@@ -148,6 +148,73 @@ module.exports = async function testDecision(p, url) {
   )
   assert.match(await canvas(), /Do all support by phone[^]*Switch to email first/)
 
+  // Nothing the user pasted disappears without a word.
+  await paste(
+    'We decided on Berlin. Eva knows a good landlord there. Parking costs 200 a month.\nTom: ok',
+  )
+  assert.deepEqual(await p.locator('#leftLines .line').allInnerTexts(), [
+    'Eva knows a good landlord there.',
+    'Parking costs 200 a month.',
+    'Tom: ok',
+  ])
+  await p.locator('#leftLines .line').nth(1).click()
+  await p.getByRole('button', { name: 'Still open', exact: true }).click()
+  assert.match(await canvas(), /Still open\s+Parking costs 200 a month/)
+  text = await file()
+  assert(!text.includes('landlord'))
+  assert.match(
+    await p.innerText('#stillLeft'),
+    /not in this file[^]*Eva knows a good landlord there\.[^]*Tom: ok/,
+  )
+  await click('#addNotes')
+  assert.match(
+    await p.inputValue('#output'),
+    /## Notes\n\n- Eva knows a good landlord there\.\n- Tom: ok\n/,
+  )
+  assert(!(await p.locator('#stillLeft').isVisible()))
+  await click('#revise')
+  assert.match(await p.innerText('#seeNotes'), /2 notes in the file/)
+
+  // More options than the picture can hold, and text it has to cut.
+  await paste(
+    'Decision: Berlin\nOptions: Prague, Vienna, remote, Lisbon, Rome\nReason: ' +
+      'the lease is cheaper and '.repeat(40),
+  )
+  assert.match(await canvas(), /2 more options in the file/)
+  assert.match(await p.innerText('#caption'), /The file has all of it/)
+  text = await file()
+  assert.match(text, /- Remote\n- Lisbon\n- Rome\n/)
+  assert(text.includes('the lease is cheaper and '.repeat(38).trim()))
+
+  // A line added to the file by hand is not lost when the file is opened again.
+  const extra = join(fs.mkdtempSync(join(tmpdir(), 'atlas-decision-')), 'a.md')
+  fs.writeFileSync(extra, text + '\n## My own part\n\nAsk the bank first\n')
+  await p.goto(url)
+  await p.setInputFiles('#resume', extra)
+  await p.locator('#left').waitFor()
+  assert.deepEqual(await p.locator('#leftLines .line').allInnerTexts(), [
+    'My own part',
+    'Ask the bank first',
+  ])
+
+  // The arrow back to the earlier decision stays inside the picture on small phones.
+  const viewport = p.viewportSize()
+  for (const width of [390, 320]) {
+    await p.setViewportSize({ width, height: 844 })
+    await p.goto(url)
+    await p.evaluate(() => document.fonts.ready)
+    const edges = await p.evaluate(() => {
+      const picture = document.querySelector('#picture').getBoundingClientRect()
+      return ['.back', '.tip'].map(
+        (part) =>
+          document.querySelector('#land ' + part).getBoundingClientRect().left -
+          picture.left,
+      )
+    })
+    assert(edges.every((left) => left >= 2), 'Arrow clipped ' + edges)
+  }
+  await p.setViewportSize(viewport)
+
   // Hostile, huge and wordless input.
   await paste(
     'We decided to <img src=x onerror=alert(1)> because </textarea><script>alert(1)</script>',
