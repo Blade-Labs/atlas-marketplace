@@ -53,10 +53,11 @@ function dialog(title, html) {
     '</button></div><div class="content">' +
     html +
     '<div role="status" class="feedback"></div></div>'
-  $('.close').onclick = closeDialog
+  const close = modal.querySelector('.close')
+  close.onclick = closeDialog
   if (!modal.open) modal.showModal()
   modal.scrollTop = 0
-  $('.close').focus({ preventScroll: true })
+  close.focus({ preventScroll: true })
 }
 function status(t) {
   if ($('.feedback')) $('.feedback').textContent = t

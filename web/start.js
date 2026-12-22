@@ -4,6 +4,16 @@ const { app: appId } = document.documentElement.dataset
 const frame = $('iframe')
 const app = byId(appId)
 const longest = 300000
+// The file that was saved last from this page.
+let last
+// Starting over in the app starts another file, however much its words are like the last one.
+function watchForNewStart() {
+  frame.contentDocument.addEventListener('click', (e) => {
+    if (e.target.closest?.('#reset, #example')) last = undefined
+  })
+}
+watchForNewStart()
+frame.addEventListener('load', watchForNewStart)
 
 window.addEventListener('message', (e) => {
   if (e.source !== frame.contentWindow || e.origin !== location.origin) return
@@ -24,14 +34,12 @@ window.addEventListener('message', (e) => {
   }
   const back = () => modal.close()
   // An edit of the file saved a moment ago goes to the same place. The user may also have
-  // started a new one in the app, which is a file of its own.
+  // pasted something else over it, which is a file of its own.
   const same = last && isEditOf(app, last.text, text)
   const { key, text: opened } = same ? last : {}
   if (!keep(app, text, { key, opened, kept, back }))
     dialog('Not saved', `<p>${cannotKeep}</p>`)
 })
-// The file that was saved last from this page.
-let last
 function kept(key, text) {
   last = { key, text }
   if (modal.open) modal.close()
