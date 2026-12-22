@@ -40,13 +40,13 @@ Fjord Kayak, a fictional example
 
 ## Opening to test
 
-I heard you booked a weekend in Bergen. My guess is that you care about small groups, calm water and a guide who teaches beginners. Is that right, or does something else matter more?
+I heard you booked a weekend in Bergen. My guess is you care about small groups, calm water and a guide who teaches beginners. Am I close?
 
 ## Another trigger to try
 
-An old friend invited them to a cabin by the fjord.
+Their fjord cruise was cancelled.
 
-I heard an old friend invited you to a cabin by the fjord. My guess is that you care about small groups, calm water and a guide who teaches beginners. Is that right, or does something else matter more?
+I heard your fjord cruise was cancelled. My guess is you care about small groups, calm water and a guide who teaches beginners. Am I close?
 
 ## Ask a real customer next
 

@@ -55,7 +55,7 @@
     "check": "A good answer names each role as the file does, adds no new facts and repeats what is still a guess or not known yet.",
     "challenge": "Which part of this profile is only your guess, and which customer could you ask about it?"
   },
-  "version": "1.2.0",
+  "version": "1.3.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
