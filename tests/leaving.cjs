@@ -9,8 +9,8 @@ module.exports = async (page, root) => {
   const start = root + '/apps/' + app.id + '/start/index.html'
   const review = page.locator('.output')
   const isOpen = () => page.locator('#modal').evaluate((modal) => modal.open)
-  const inFrame = async () =>
-    (await page.locator('iframe').elementHandle()).contentFrame()
+  const inFrame = async (tab = page) =>
+    (await tab.locator('iframe').elementHandle()).contentFrame()
   // What the app does when the user hands over a finished text.
   const handOver = async (text) => {
     const frame = await inFrame()
@@ -86,17 +86,19 @@ async function leavingStartPage(page, front, start, inFrame) {
     'browser Back': () => void setTimeout(() => history.back()),
   }
   for (const [name, leave] of Object.entries(ways)) {
-    await page.goto(front)
-    await page.goto(start)
-    const frame = await inFrame()
+    const tab = await page.context().newPage()
+    await tab.goto(front)
+    await tab.goto(start)
+    const frame = await inFrame(tab)
     await frame.locator('h1').first().click()
     await frame.evaluate('atlasUnsaved.warnWhile(() => true)')
-    const asked = page.waitForEvent('dialog')
-    await page.evaluate(leave)
+    const asked = tab.waitForEvent('dialog')
+    await tab.evaluate(leave)
     const dialog = await asked
     assert.equal(dialog.type(), 'beforeunload', name)
-    await dialog.accept()
-    await page.waitForLoadState()
+    await dialog.dismiss()
+    assert.equal(tab.url(), start, name)
+    await tab.close()
     console.log(name, 'asks first')
   }
 }

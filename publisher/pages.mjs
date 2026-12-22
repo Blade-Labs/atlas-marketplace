@@ -13,9 +13,10 @@ export const generalPicture = 'share/general.png'
 const siteName = 'Atlas Marketplace'
 const invitation = 'Stop explaining your business to your AI'
 const licences = {
-  'LicenseRef-PrivatePilot': 'Private pilot. Ask before you reuse it.',
-  MIT: 'MIT licence.',
-  'CC-BY-4.0': 'CC BY 4.0 licence.',
+  'LicenseRef-PrivatePilot':
+    'It is in a private pilot, so ask its maker first.',
+  MIT: 'It has the MIT licence.',
+  'CC-BY-4.0': 'It has the CC BY 4.0 licence.',
 }
 const appAddress = (site, app) => site.address + '/apps/' + app.id + '/'
 const glyph = (name) => trusted(icon(name))
@@ -66,7 +67,7 @@ function siteHeader(root, front) {
       ></a>
       <nav aria-label="Site">
         <a href="${front}#explore">Apps</a>
-        <a href="${front}#artifacts">Offline copies</a>
+        <a href="${front}#artifacts">Take an app with you</a>
         <a href="${front}#guide">When Atlas helps</a>
       </nav>
       <div class="actions">
@@ -86,8 +87,7 @@ function siteFooter(root, front) {
       ><img src="${root}assets/seal.svg" alt="" />Blade Labs · Atlas Marketplace
       · Powered by ZeroH</span
     >
-    <a href="${front}#guide">When Atlas helps</a
-    ><a href="${front}#maker">Makers</a>
+    <a href="${front}#guide">When Atlas helps</a>
   </footer>`
 }
 const page = (attributes, headPart, body) => `<!doctype html>
@@ -212,7 +212,7 @@ export function appPage(site, app, apps, example, pictures) {
             <div class="sheet-body">${fileGlance(example)}</div>
           </div>
           <div class="next-chat">
-            <h2>One file. Every new chat.</h2>
+            <h2>Your next chat starts with this file.</h2>
             <div class="composer">
               <span class="attached">${glyph('file')}${app.file}</span>
               <p>${words.ask}</p>
@@ -283,12 +283,7 @@ export function appPage(site, app, apps, example, pictures) {
           </details>
           <details id="about">
             <summary>About this app</summary>
-            <p>
-              Made by
-              <a href="${front}#maker/${encodeURIComponent(app.maker)}"
-                >${app.maker}</a
-              >. Version ${app.version}. ${licences[app.license]}
-            </p>
+            <p>Made by ${app.maker}. Version ${app.version}.</p>
             <p>
               It works only with what you type or paste. Leave out passwords and
               secrets.
@@ -298,6 +293,9 @@ export function appPage(site, app, apps, example, pictures) {
                 >Download to use offline</a
               >
               <button data-copy="link" hidden>${glyph('link')}Copy link</button>
+            </p>
+            <p class="small">
+              Want to copy or change the app itself? ${licences[app.license]}
             </p>
           </details>
           <p id="said" role="status"></p>
@@ -340,7 +338,7 @@ export function startPage(site, app, picture) {
         ></iframe>
       </main>
       <dialog id="modal" aria-labelledby="modalTitle"></dialog>
-      ${scripts(root, ['markup', 'prompts', 'catalog', 'files', 'shelf', 'start'])}
+      ${scripts(root, ['markup', 'art', 'prompts', 'catalog', 'files', 'shelf', 'start'])}
     </body>`,
   )
 }

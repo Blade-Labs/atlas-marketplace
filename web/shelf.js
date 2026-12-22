@@ -23,7 +23,10 @@ modal.addEventListener('keydown', (e) => {
 modal.addEventListener('cancel', (e) => {
   if (e.target === modal && !mayLeave()) e.preventDefault()
 })
-modal.addEventListener('close', () => (hasEdits = () => false))
+// This event comes late: by then the next review may be open, and that one keeps its warning.
+modal.addEventListener('close', () => {
+  if (!modal.open) hasEdits = () => false
+})
 window.addEventListener('beforeunload', (e) => {
   if (hasEdits()) e.preventDefault()
 })
@@ -188,7 +191,7 @@ function nextSteps(a) {
   bindPrompts()
 }
 
-function memoryStarter() {
+function firstFile() {
   const link = (id, label, kind) =>
     byId(id)
       ? '<a class="btn ' +
@@ -202,10 +205,7 @@ function memoryStarter() {
   return `<section class="note"><h3>Start with one file</h3>
     <p>Write down the one thing you keep repeating to your AI.</p>
     <p class="tabs">${link('company', 'Explain my company', 'primary')}
-    ${link('decision', 'Record a decision', '')}</p></section>
-    <details><summary>Use a folder you already have in Drive or OneDrive</summary>
-    <p>This site cannot see your drive. If your chat is connected to it, paste this text there.</p>
-    <pre>${esc(memoryFolder)}</pre><button id="setupMemory" data-copy="before">Copy text</button></details>`
+    ${link('decision', 'Record a decision', '')}</p></section>`
 }
 // A file can outlive its app. It stays here and can still be downloaded.
 const unlisted = (id) => ({
@@ -214,9 +214,38 @@ const unlisted = (id) => ({
   path: 'unlisted/' + id + '.md',
   file: id + '.md',
 })
-const folderRow = (a, path) =>
-  `<div class="row folderitem"><div><strong>${esc(a.title)}</strong><small${a.entry === 'design' ? ' id="skillPath"' : ''}>${esc(path)}</small></div>
-  <button data-edit="${esc(a.id)}">${byId(a.id) ? 'Open' : 'Download'}</button><button data-remove="${esc(a.id)}">Remove</button></div>`
+// The first words of a file, without its settings, headings and dates.
+function glance(text) {
+  const lines = text.replace(/^---\n[^]*?\n---\n/, '').split('\n')
+  return lines
+    .filter((x) => x.trim() && !/^(#|Evidence · |Fictional example)/.test(x))
+    .join(' ')
+    .slice(0, 180)
+}
+function savedSheet(a, path) {
+  const button = (name, label) =>
+    `<button data-${name}="${esc(a.id)}">${label}<span class="sr-only"> ${esc(a.file)}</span></button>`
+  return `<section class="paper" style="--tone:${tone(a.id)}">
+    <span class="paper-tab">${esc(a.file)}</span>
+    <div class="paper-body"><h3>${esc(a.title)}</h3>
+    ${a.entry === 'design' ? `<small id="skillPath">${esc(path)}</small>` : ''}
+    <p>${esc(glance(folder[a.id]))}</p>
+    <div class="row">${button('edit', byId(a.id) ? 'Open' : 'Download')}${button('remove', 'Remove')}</div></div></section>`
+}
+// One app to make next, picked by what is here already.
+function nextFile(files) {
+  const related = files.flatMap((a) => pointers[a.id]?.related ?? [])
+  const next = [...related.map(byId), ...apps].find((a) => a && !folder[a.id])
+  if (!next) return ''
+  const { headline } = pointers[next.id]
+  const words = headline === next.title ? next.summary : headline
+  return `<a class="make-next" href="${appPage(next.id)}">${cover(next.id)}<span><b>Make next: ${esc(next.title)}</b>${esc(words)}</span></a>`
+}
+const driveFolder = `<details><summary>Use a folder you already have in Drive or OneDrive</summary>
+    <p>This site cannot see your drive. If your chat is connected to it, paste this text there.</p>
+    <pre>${esc(memoryFolder)}</pre><button id="setupMemory" data-copy="before">Copy text</button></details>`
+const addFile = `<section class="add-file"><div><b>Add a file you downloaded here before</b><small>You can read it before it is saved.</small></div>
+    <label class="btn">Choose a file<input type="file" id="import" accept=".md"></label></section>`
 const skillChoice = (skill) =>
   `<p>Your design skill is packed as a draft, so nothing changes until you switch it on.</p>
   <label class="check"><input id="includeSkill" type="checkbox" autocomplete="off"><span>Switch it on for the folder I unzip into, at <code>${esc(skill.path)}</code>. I have read it.</span></label>`
@@ -236,13 +265,16 @@ function showFolder() {
   dialog(
     'My Atlas',
     '<p>The files you saved in this browser. Nobody else can see them. Download the folder to keep a copy.</p>' +
-      files
-        .map((a) => folderRow(a, a === skill ? zipPath(a) : a.file))
-        .join('') +
-      (skill ? skillChoice(skill) : '') +
-      (files.length ? folderDownload : '') +
-      memoryStarter() +
-      '<label class="field">Add a file you downloaded here before<small>You can read it before it is saved.</small><input type="file" id="import" accept=".md"></label>',
+      (files.length
+        ? '<div class="papers">' +
+          files.map((a) => savedSheet(a, zipPath(a))).join('') +
+          '</div>' +
+          (skill ? skillChoice(skill) : '') +
+          folderDownload +
+          nextFile(files)
+        : firstFile()) +
+      driveFolder +
+      addFile,
   )
   bindPrompts()
   if (!currentFiles())

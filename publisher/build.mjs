@@ -19,6 +19,7 @@ import {
   sitemap,
   startPage,
 } from './pages.mjs'
+import { pointers } from './pitches.mjs'
 import { resultIsCurrent, sharePicture } from './pictures.mjs'
 import { siteSettings } from './site.mjs'
 
@@ -175,6 +176,8 @@ export function build(records, revision = 'local', site = siteSettings()) {
       scriptData(apps) +
       ';\nconst examples=' +
       scriptData(examples) +
+      ';\nconst pointers=' +
+      scriptData(pointers(apps)) +
       ';\n',
   )
   if (apps.length)

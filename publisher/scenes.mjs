@@ -4,6 +4,12 @@ import { readFileSync } from 'node:fs'
 import { opening, tone } from '../web/art.js'
 
 const read = (id) => readFileSync('publisher/scenes/' + id + '.svg', 'utf8')
+// The opening of the decision page says what each part of the road stands for.
+const roadWords = `<g fill="#173e39" font-family="Jost, sans-serif" font-size="25">
+  <text x="470" y="176">An idea you dropped</text>
+  <text x="637" y="362" text-anchor="middle" font-weight="600" font-size="29">What you agreed, and why</text>
+  <text x="470" y="461">Another one</text>
+</g>`
 // Each crop names the part of the scene to show, and which part stays when space is short.
 const scenes = {
   customer: {
@@ -18,16 +24,18 @@ const scenes = {
     drawing: read('decision'),
     sky: '#fbe9c8',
     cardGround: '#dde3bf',
-    page: ['0 0 1200 510', 'xMidYMid'],
+    page: ['0 40 1200 470', 'xMidYMid'],
+    words: roadWords,
     card: ['-420 122 1000 460', 'xMaxYMid'],
   },
 }
 export function scene(id, crop) {
   const {
     drawing,
+    words = '',
     [crop]: [box, align],
   } = scenes[id]
-  return `<svg viewBox="${box}" preserveAspectRatio="${align} slice" aria-hidden="true">${drawing}</svg>`
+  return `<svg viewBox="${box}" preserveAspectRatio="${align} slice" aria-hidden="true">${drawing}${crop === 'page' ? words : ''}</svg>`
 }
 const hasScene = (id) => Object.hasOwn(scenes, id)
 export const pagePicture = (id, side) =>

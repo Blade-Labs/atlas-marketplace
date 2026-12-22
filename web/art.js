@@ -124,14 +124,6 @@ export function scene() {
     ) +
     lake +
     ridge(922, 290, (t) => 242 - 95 * t * t, 44, green, 112) +
-    ridge(
-      430,
-      348,
-      (t) => 208 + 47 * t - 26 * Math.sin(4 * t),
-      31,
-      green,
-      130,
-    ) +
     path('M399 245 Q562 231 692 266T895 322H388Z', 'rgb(145,180,99)') +
     ridge(
       880,
@@ -141,7 +133,6 @@ export function scene() {
       forest,
       91,
     ) +
-    ridge(395, 360, (t) => 248 + 86 * t, 60, forest, 110) +
     pine(1132, 284, 202, forest) +
     pine(1180, 247, 218, forest) +
     pine(1082, 285, 123, forest) +
@@ -155,9 +146,9 @@ export function scene() {
     seq(5, (i) =>
       group(
         'translate(' +
-          (681 + i * 17) +
+          (985 + i * 17) +
           ' ' +
-          (51 + 17 * Math.sin(i)) +
+          (34 + 12 * Math.sin(i)) +
           ') scale(' +
           (i % 2 ? 0.58 : 0.85) +
           ')',

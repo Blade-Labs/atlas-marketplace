@@ -53,6 +53,22 @@ module.exports = async (p, root, out) => {
         '#folder',
       )
   }
+  // What people type when they are asked what they keep repeating.
+  for (const [query, id] of [
+    ['who buys', 'customer'],
+    ['what do i sell', 'offer'],
+    ['why did we choose', 'decision'],
+    ['colors', 'design'],
+    ['logo', 'design'],
+  ]) {
+    await search.fill('')
+    await search.pressSequentially(query)
+    assert((await listingLinks()).includes(page(id)), query)
+    assert.equal(await p.locator('p.above').count(), 0, query)
+  }
+  await search.fill('qqqq')
+  assert.equal(await cards.count(), 3)
+  await p.getByText('These come closest.').waitFor()
   await search.fill('start my AI memory')
   await click('.memory-start a')
   await p
@@ -126,6 +142,11 @@ module.exports = async (p, root, out) => {
       await p.evaluate((id) => JSON.parse(localStorage.atlasFiles)[id], id),
       draft,
     )
+    if (id === 'design')
+      assert.equal(
+        await p.locator('.make-next').getAttribute('href'),
+        '../../../' + page('voice'),
+      )
     if (id === 'customer')
       assert((await p.innerText('.content')).includes('offer.md'))
     await click('.close')
@@ -148,6 +169,10 @@ module.exports = async (p, root, out) => {
     console.log(id, 'reviewed and saved')
   }
   await click('#folder')
+  // Ten sheets of paper, and nothing left to suggest.
+  assert.equal(await p.locator('.paper').count(), 10)
+  assert.equal(await p.locator('.make-next').count(), 0)
+  assert.equal(await p.getByText('Start with one file').count(), 0)
   const dl = p.waitForEvent('download')
   await click('#zip')
   await (await dl).saveAs(out + '/My-Atlas.zip')

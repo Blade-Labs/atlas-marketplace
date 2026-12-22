@@ -51,6 +51,8 @@ Both workflows read the two settings from repository variables of the same names
 
 **Pictures from the apps.** `node scripts/app-pictures.mjs` takes pictures of three built apps. The scenes of Customer profile and Decision record go into publisher/scenes as plain SVG shapes, for the opening. The finished decision, wide and tall, and the finished design go into web/results. The page shows pictures and not a live frame, so it is complete without JavaScript and the Decision picture is never cut down to fit.
 
+**Finding an app.** The front page searches the title, the manifest and, for first-party apps, everyday words from publisher/pitches.mjs. When nothing matches every word, it shows the nearest three. My Atlas suggests the next app from the related apps in the same file.
+
 **Share pictures.** Social sites do not take SVG, so `node scripts/share-pictures.mjs` photographs a card for each first-party app into web/share. Another app gets the general picture.
 
 **Old pictures.** Both scripts record a hash of the words each picture was made from. When a contribution changes those words, the build uses the general share picture, or lays the example out as text, and the contribution goes ahead. `node scripts/check-pictures.mjs`, part of scripts/check.sh, names the pictures to make again. publisher/pictures.mjs holds the rule. It does not notice a change to the page styles or to an app's look.

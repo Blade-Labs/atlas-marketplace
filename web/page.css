@@ -153,6 +153,11 @@
   min-height: 17rem;
   max-height: 36rem;
 }
+@media (min-width: 72rem) {
+  .wide .opening-picture {
+    margin-top: -3rem;
+  }
+}
 .wide .opening .opening-picture::after {
   background: linear-gradient(var(--sky), transparent 4rem);
 }
