@@ -1,0 +1,338 @@
+// My Atlas and the review of a finished file. Used by the front page and by every start page.
+const $ = (s) => document.querySelector(s)
+const modal = $('#modal')
+const byId = (id) => apps.find((a) => a.id === id)
+// Links work from the front page and from the pages under apps/.
+const frontPage = document.documentElement.dataset.home ?? ''
+const appPage = (id) =>
+  frontPage.replace('index.html', '') + 'apps/' + id + '/index.html'
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'atlasFiles' || !e.key) {
+    folder = currentFiles() || Object.create(null)
+    counts()
+    if (modal.open && $('#import')) showFolder()
+  }
+})
+function counts() {
+  const kept = Object.keys(folder).length
+  $('#folder').innerHTML =
+    icon('folder') + 'My Atlas' + (kept ? ' (' + kept + ')' : '')
+}
+function dialog(title, html) {
+  modal.innerHTML =
+    '<div class="top row"><h2 id="modalTitle">' +
+    esc(title) +
+    '</h2><button class="close" aria-label="Close">' +
+    icon('x') +
+    '</button></div><div class="content">' +
+    html +
+    '<div role="status" class="feedback"></div></div>'
+  $('.close').onclick = () => modal.close()
+  if (!modal.open) modal.showModal()
+  modal.scrollTop = 0
+  $('.close').focus({ preventScroll: true })
+}
+function status(t) {
+  if ($('.feedback')) $('.feedback').textContent = t
+}
+function download(file, body) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(
+    body instanceof Blob
+      ? body
+      : new Blob([body], { type: 'text/markdown;charset=utf-8' }),
+  )
+  a.download = file
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000)
+}
+async function copy(t) {
+  try {
+    await navigator.clipboard.writeText(t)
+    status('Copied.')
+  } catch {
+    status('Select the text and copy it yourself.')
+  }
+}
+
+// `expected` is what this browser held when the work began. A different file there now means
+// another tab changed it, and saving stops instead of replacing it.
+function review(a, text, { expected, backLabel, back }) {
+  dialog(
+    'Your ' + a.file,
+    '<label class="field">Read it once and change anything you like<textarea class="output" spellcheck="false"></textarea></label><div class="row"><button id="back">' +
+      esc(backLabel) +
+      '</button><button id="copy">Copy</button><button id="dl">Download</button><button id="keep" class="primary">Save to My Atlas</button></div><p>My Atlas keeps files in this browser only. Download a copy too, so clearing your browser cannot lose it.</p><details><summary>Keep it in Google Drive or OneDrive</summary><p>Choose a folder that your computer already syncs, or download the file and upload it yourself.</p><button id="picker">Choose a folder</button></details>' +
+      atlasHelp(a) +
+      reuseCheck(a),
+  )
+  $('.output').value = text
+  bindPrompts()
+  const value = () => $('.output').value
+  $('.output').oninput = () => {
+    for (const id of ['keep', 'dl', 'picker', 'copy'])
+      $('#' + id).disabled = !value().trim()
+  }
+  $('#back').onclick = () => {
+    if (value() === text || confirm('Leave without your changes to this text?'))
+      back()
+  }
+  $('#copy').onclick = () => copy(value())
+  $('#dl').onclick = () => download(a.file, value())
+  $('#picker').onclick = async () => {
+    const control = $('#picker')
+    control.disabled = true
+    if (!window.showSaveFilePicker) {
+      control.disabled = false
+      status(
+        'This browser cannot do that. Use Download and pick the folder there.',
+      )
+      return
+    }
+    try {
+      const body = value(),
+        handle = await showSaveFilePicker({ suggestedName: a.file })
+      if ((await handle.getFile()).size) {
+        status('This file already has content. Choose a new name.')
+        return
+      }
+      const out = await handle.createWritable()
+      await out.write(body)
+      await out.close()
+      status(
+        (await (await handle.getFile()).text()) === body
+          ? 'Saved in that folder. Check that your sync app has uploaded it.'
+          : 'The saved file looks different. Open it and check.',
+      )
+    } catch (err) {
+      status(
+        err.name === 'AbortError'
+          ? 'Nothing was saved.'
+          : 'That folder could not be used. Use Download instead.',
+      )
+    } finally {
+      control.disabled = false
+    }
+  }
+  $('#keep').onclick = () => {
+    if (
+      expected &&
+      expected !== value() &&
+      !confirm('Replace the ' + a.file + ' you saved before?')
+    )
+      return
+    const outcome = saveFile(a.id, value(), expected)
+    if (outcome !== 'saved') {
+      status(
+        outcome === 'stale'
+          ? 'This file changed in another tab. Download your text, then open the newer file.'
+          : 'This browser cannot keep files. Download your text before you close.',
+      )
+      return
+    }
+    showFolder()
+    nextSteps(a)
+    status('Saved in this browser.')
+  }
+}
+function atlasHelp(a) {
+  return `<details><summary>Save it to your Atlas Library</summary>
+    <p>For a chat that is already connected to Atlas. Download the file, attach it there and paste this text. The chat asks you before it saves anything.${a.entry === 'design' ? ' A design skill changes how your AI works from then on, so it asks separately.' : ''}</p>
+    <pre>${esc(saveToAtlas(a))}</pre><button data-copy="before">Copy text</button></details>`
+}
+function reuseCheck(a) {
+  return `<details class="reuse"><summary>Try the file in a new chat</summary>
+    <p>Attach your file${a.id === 'decision' ? ' and the messages or notes it came from' : ''}, then paste this text.</p>
+    <pre>${esc(reusePrompt(a))}</pre><button data-copy="before">Copy text</button>
+    <p><b>A good answer</b> ${esc(a.guidance.check)}</p></details>`
+}
+function bindPrompts() {
+  for (const button of modal.querySelectorAll('[data-copy]'))
+    button.onclick = () => copy(button.previousElementSibling.textContent)
+}
+function nextSteps(a) {
+  const others = apps
+    .filter((x) => x.id !== a.id && folder[x.id])
+    .map((x) => x.file)
+  $('.content').insertAdjacentHTML(
+    'afterbegin',
+    `<section class="note"><h3>${esc(a.file)} is ready</h3>
+      <p>Download it and attach it to your next chat.${others.length ? ' Check that it agrees with ' + esc(others.join(', ')) + '.' : ''}</p>
+      <button id="downloadSaved">Download ${esc(a.file)}</button>
+      ${reuseCheck(a)}</section>`,
+  )
+  $('#downloadSaved').onclick = () => download(a.file, folder[a.id])
+  bindPrompts()
+}
+
+function memoryStarter() {
+  const link = (id, label, kind) =>
+    byId(id)
+      ? '<a class="btn ' +
+        kind +
+        '" href="' +
+        appPage(id) +
+        '">' +
+        label +
+        '</a>'
+      : ''
+  return `<section class="note"><h3>Start with one file</h3>
+    <p>Write down the one thing you keep repeating to your AI.</p>
+    <p class="tabs">${link('company', 'Explain my company', 'primary')}
+    ${link('decision', 'Record an agreement', '')}</p></section>
+    <details><summary>Use a folder you already have in Drive or OneDrive</summary>
+    <p>This site cannot see your drive. If your chat is connected to it, paste this text there.</p>
+    <pre>${esc(memoryFolder)}</pre><button id="setupMemory" data-copy="before">Copy text</button></details>`
+}
+// A file can outlive its app. It stays here and can still be downloaded.
+const unlisted = (id) => ({
+  id,
+  title: id + ' (no longer listed)',
+  path: 'unlisted/' + id + '.md',
+  file: id + '.md',
+})
+const folderRow = (a, path) =>
+  `<div class="row folderitem"><div><strong>${esc(a.title)}</strong><small${a.entry === 'design' ? ' id="skillPath"' : ''}>${esc(path)}</small></div>
+  <button data-edit="${esc(a.id)}">${byId(a.id) ? 'Open' : 'Download'}</button><button data-remove="${esc(a.id)}">Remove</button></div>`
+const skillChoice = (skill) =>
+  `<p>Your design skill is packed as a draft, so nothing changes until you switch it on.</p>
+  <label class="check"><input id="includeSkill" type="checkbox" autocomplete="off"><span>Switch it on for the folder I unzip into, at <code>${esc(skill.path)}</code>. I have read it.</span></label>`
+const folderDownload =
+  '<p><button id="zip" class="primary">Download folder (.zip)</button></p><p>Unzip it anywhere, then attach what you need to your next chat. <a href="' +
+  frontPage +
+  '#guide">When does Atlas help?</a></p>'
+
+function showFolder() {
+  counts()
+  const files = Object.keys(folder).map((id) => byId(id) || unlisted(id))
+  const skill = files.find((a) => a.entry === 'design')
+  const zipPath = (a) =>
+    a.entry === 'design' && !$('#includeSkill')?.checked
+      ? 'skill-drafts/brand-design/SKILL.md'
+      : a.path
+  dialog(
+    'My Atlas',
+    '<p>The files you saved in this browser. Nobody else can see them. Download the folder to keep a copy.</p>' +
+      files
+        .map((a) => folderRow(a, a === skill ? zipPath(a) : a.file))
+        .join('') +
+      (skill ? skillChoice(skill) : '') +
+      (files.length ? folderDownload : '') +
+      memoryStarter() +
+      '<label class="field">Add a file you downloaded here before<small>You can read it before it is saved.</small><input type="file" id="import" accept=".md"></label>',
+  )
+  bindPrompts()
+  if (!currentFiles())
+    status('This browser cannot keep files. Hold on to your downloads.')
+  $('#import').onchange = async (e) => {
+    const f = e.target.files[0]
+    if (!f) return
+    const a = apps.find((x) => x.file.toLowerCase() === f.name.toLowerCase())
+    if (!a || f.size > 300000) {
+      status('Choose a file made by one of these apps, with its original name.')
+      return
+    }
+    const expected = folder[a.id]
+    const data = await f.text()
+    if (!modal.open || !e.target.isConnected) return
+    if (!data.trim()) {
+      status('The file is empty.')
+      return
+    }
+    openFile(a, data, expected)
+  }
+  modal.querySelectorAll('[data-edit]').forEach((button) => {
+    const id = button.dataset.edit
+    button.onclick = () =>
+      byId(id)
+        ? openFile(byId(id), folder[id], folder[id])
+        : download(id + '.md', folder[id])
+  })
+  modal.querySelectorAll('[data-remove]').forEach((button) => {
+    const id = button.dataset.remove
+    button.onclick = () => {
+      const { file } = files.find((a) => a.id === id)
+      if (!confirm('Remove ' + file + ' from this browser?')) return
+      if (saveFile(id, null, folder[id]) === 'saved') showFolder()
+      else status('That did not work. Open My Atlas again and retry.')
+    }
+  })
+  if (skill)
+    $('#includeSkill').onchange = () => {
+      $('#skillPath').textContent = zipPath(skill)
+    }
+  if (files.length)
+    $('#zip').onclick = () =>
+      download(
+        'My-Atlas.zip',
+        zip([
+          ...files.map((a) => [zipPath(a), folder[a.id]]),
+          [
+            'README.md',
+            '# My Atlas\n\n' +
+              files.map((a) => '- ' + zipPath(a)).join('\n') +
+              '\n\nRead only what is needed. Cite files and flag conflicts. Ask before changing anything. Review skills separately before use.\n',
+          ],
+        ]),
+      )
+}
+function openFile(a, text, expected) {
+  review(a, text, { expected, backLabel: 'Back to My Atlas', back: showFolder })
+}
+// ZIP stored entries, UTF-8 filenames and contents.
+function zip(files) {
+  const enc = new TextEncoder(),
+    parts = [],
+    central = []
+  const pack = (...nums) =>
+    new Uint8Array(nums.flatMap((n) => [n & 255, (n >>> 8) & 255]))
+  const wide = (n) => [n & 65535, n >>> 16]
+  let pos = 0
+  for (const [path, body] of files) {
+    const name = enc.encode(path),
+      data = enc.encode(body)
+    let crc = -1
+    for (const b of data) {
+      crc ^= b
+      for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0)
+    }
+    const fields = [
+      20,
+      2048,
+      0,
+      0,
+      33,
+      ...wide(~crc),
+      ...wide(data.length),
+      ...wide(data.length),
+      name.length,
+      0,
+    ]
+    const header = pack(0x4b50, 0x0403, ...fields)
+    parts.push(header, name, data)
+    central.push(
+      pack(0x4b50, 0x0201, 20, ...fields, 0, 0, 0, 0, 0, ...wide(pos)),
+      name,
+    )
+    pos += header.length + name.length + data.length
+  }
+  return new Blob(
+    [
+      ...parts,
+      ...central,
+      pack(
+        0x4b50,
+        0x0605,
+        0,
+        0,
+        files.length,
+        files.length,
+        ...wide(central.reduce((n, x) => n + x.length, 0)),
+        ...wide(pos),
+        0,
+      ),
+    ],
+    { type: 'application/zip' },
+  )
+}

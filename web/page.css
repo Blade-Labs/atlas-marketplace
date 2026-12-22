@@ -1,0 +1,847 @@
+/* An app's own page. --tone is the app's colour. The opening and the drawn results keep
+   their daylight colours in dark mode, like the pictures. */
+.app-page {
+  --deep: #173e39;
+  --cream: #fffbe7;
+  --sheet: #fffdf6;
+  padding: 0;
+  overflow-x: clip;
+}
+.app-page h2 {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.app-page .small {
+  font-size: 1rem;
+}
+.app-page .start {
+  font-size: 1.15rem;
+  min-height: 3.4rem;
+  padding: 0 2rem;
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--cream);
+  transition: background 0.15s ease-out;
+}
+.app-page .start:hover {
+  background: #0d2b27;
+  color: var(--cream);
+}
+
+/* Opening */
+.opening {
+  position: relative;
+  isolation: isolate;
+  background: var(--tone);
+  color: #12322d;
+  /* Tied to the width too, so that the object never grows under the words. */
+  min-height: min(45rem, 84vh, 50vw);
+  display: flex;
+  align-items: center;
+}
+.opening-picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.opening-picture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.opening-picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--tone) 34%, transparent 52%);
+}
+.left .opening-picture::after {
+  background: linear-gradient(270deg, var(--tone) 40%, transparent 56%);
+}
+.centre .opening-picture::after {
+  background: linear-gradient(var(--tone), transparent 2rem);
+}
+.opening-words {
+  width: min(1200px, 91%);
+  margin: auto;
+  padding: 3rem 0;
+}
+.opening-words > * {
+  max-width: 35rem;
+}
+.left .opening-words > * {
+  margin-left: calc(100% - 35rem);
+}
+.opening p {
+  color: inherit;
+}
+.app-name {
+  font-weight: 550;
+  margin: 0 0 1rem;
+}
+.opening h1 {
+  color: inherit;
+  font-size: clamp(2.9rem, 5.5vw, 5.1rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.opening-line {
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.4;
+  margin-block: 1.4rem 1.9rem;
+}
+.opening .small {
+  margin-block: 0.9rem 0;
+}
+.left .opening .start {
+  max-width: none;
+}
+.centre .opening {
+  flex-direction: column;
+  padding-top: 3.4rem;
+  min-height: min(50rem, 92vh);
+}
+.centre .opening-words {
+  order: -1;
+  padding: 0 0 1.5rem;
+  text-align: center;
+}
+.centre .opening-words > * {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+.centre .opening-line {
+  max-width: 36rem;
+}
+.centre .opening-picture {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 19rem;
+  width: 100%;
+}
+.centre .opening-picture svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* The finished example */
+.example {
+  padding-top: clamp(3.5rem, 7vw, 6.5rem);
+}
+.example > h2 {
+  margin-bottom: 2rem;
+}
+.centre .example > h2,
+.centre .invented {
+  text-align: center;
+}
+.example > div {
+  color: var(--deep);
+}
+.example > div :is(p, h3, dd, blockquote, footer) {
+  color: inherit;
+}
+.app-page .example h3 {
+  font: 600 1.05rem/1.3 var(--body);
+  letter-spacing: 0;
+  margin: 0 0 0.5rem;
+}
+.app-page .example b,
+.app-page dt {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+.example p {
+  margin: 0;
+}
+.invented {
+  padding-top: 1.2rem;
+}
+.say {
+  font: 520 clamp(1.7rem, 3.1vw, 2.65rem) / 1.12 var(--title);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.app-page blockquote {
+  margin: 0;
+  font: italic 480 clamp(1.3rem, 2vw, 1.65rem) / 1.3 var(--title);
+}
+
+.buyer {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  background: var(--sheet);
+  border-radius: 1.6rem;
+  overflow: hidden;
+  box-shadow: 0 1.4rem 3.4rem #173e3920;
+}
+.buyer-picture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.buyer-words {
+  padding: clamp(1.5rem, 4vw, 3.4rem);
+}
+.buyer blockquote {
+  margin: 1.2rem 0 1.8rem;
+  color: #a33d16;
+}
+.buyer dl {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+.buyer dd {
+  margin: 0;
+}
+
+.ledger {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+.slip {
+  background: var(--sheet);
+  border: 2px dashed #b98f78;
+  border-radius: 0.5rem;
+  padding: 1.6rem;
+  rotate: 1.2deg;
+}
+.slip:nth-child(3) {
+  rotate: -1deg;
+  margin-top: 1.4rem;
+}
+.agreed {
+  background: #d9f2a6;
+  border: 0;
+  rotate: -1.2deg;
+  padding: 2rem;
+  box-shadow: 0 1rem 2.4rem #173e391f;
+}
+.agreed p {
+  font: 520 1.6rem/1.2 var(--title);
+}
+.app-page .agreed h3::before {
+  content: '✓ ' / '';
+}
+.app-page .ledger-owner {
+  grid-column: 1 / -1;
+  color: var(--text);
+}
+
+.mock {
+  position: relative;
+  padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 6vw, 6rem) 1.2rem;
+  border-radius: 1.6rem;
+  background: var(--tone);
+}
+.screen {
+  background: var(--p);
+  color: var(--i);
+  border-radius: 0.9rem;
+  overflow: hidden;
+  box-shadow: 0 1.4rem 3.2rem #2b205640;
+}
+.screen-bar {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  background: #fffdf6;
+}
+.screen-bar i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #d8cfbd;
+}
+.screen-page {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.2rem, 4vw, 3.2rem);
+}
+.screen-title {
+  font: 550 clamp(1.9rem, 4.4vw, 3.6rem) / 1.02 var(--title);
+  letter-spacing: -0.03em;
+}
+.screen-action {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 2rem;
+  background: var(--a);
+  color: #000;
+  font-weight: 550;
+}
+.screen-art svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5/6;
+  border-radius: 50% 50% 1rem 1rem / 38% 38% 1rem 1rem;
+}
+.phone {
+  position: absolute;
+  right: clamp(0.6rem, 2vw, 2rem);
+  bottom: 3.8rem;
+  width: 11.5rem;
+  border: 5px solid #1b2a33;
+  border-radius: 1.5rem;
+}
+.phone .screen-bar {
+  display: none;
+}
+.phone .screen-page {
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  padding: 1.2rem 1rem;
+}
+.phone .screen-title {
+  font-size: 1.45rem;
+}
+.phone .screen-action {
+  margin-top: 0.8rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+.phone svg {
+  aspect-ratio: 1.2;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  list-style: none;
+  margin: 1.4rem 0 0;
+  padding: 0;
+}
+.chips li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.chips i {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 2px solid #fffdf6;
+}
+
+.tones {
+  text-align: center;
+  max-width: 54rem;
+  margin: auto;
+}
+.tones span {
+  display: block;
+  font: 600 1.05rem/1.4 var(--body);
+  letter-spacing: 0;
+}
+.app-page .tones .never {
+  font: italic 450 clamp(1.4rem, 2.4vw, 1.9rem) / 1.25 var(--title);
+  color: var(--text);
+}
+.app-page .tones .always {
+  position: relative;
+  margin: 1.8rem 0;
+  padding: clamp(1.6rem, 4vw, 3.2rem);
+  border-radius: 2rem;
+  background: var(--tone);
+  font: 520 clamp(2rem, 4.4vw, 3.7rem) / 1.06 var(--title);
+  letter-spacing: -0.03em;
+}
+.always::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -1.5rem;
+  border: solid transparent;
+  border-width: 1.6rem 1.2rem 0;
+  border-top-color: var(--tone);
+}
+.app-page .tone-note {
+  padding-top: 0.8rem;
+  color: var(--text);
+}
+
+.ticket {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+}
+.ticket-main,
+.ticket-stub {
+  background: var(--tone);
+  padding: clamp(1.5rem, 4vw, 3.4rem);
+  border-radius: 1.4rem;
+}
+.ticket-main .say {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 1.4rem;
+}
+.ticket-main p:last-child {
+  font-size: 1.3rem;
+}
+.ticket-stub {
+  border-left: 3px dashed var(--deep);
+  background: #ffe09a;
+  display: grid;
+  gap: 1.3rem;
+  align-content: center;
+}
+.app-page .ticket-check {
+  grid-column: 1 / -1;
+  padding-top: 1.2rem;
+  color: var(--text);
+}
+.app-page .ticket-check b {
+  display: inline;
+}
+
+.ache > .say {
+  background: #f36638;
+  color: #1c0d06;
+  padding: clamp(1.6rem, 5vw, 4rem);
+  border-radius: 1.6rem 1.6rem 0 0;
+  font-size: clamp(2rem, 4.6vw, 3.9rem);
+}
+.ache-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  border-radius: 0 0 1.6rem 1.6rem;
+}
+.ache-steps p {
+  padding: 1.6rem clamp(1rem, 2.4vw, 2.2rem);
+  background: #ffb27a;
+}
+.ache-steps p:nth-child(2) {
+  background: #ffd08f;
+}
+.ache-steps p:nth-child(3) {
+  background: #ffe9c0;
+}
+
+.shelf-pair {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.2rem;
+}
+.today,
+.later {
+  padding: clamp(1.5rem, 3.4vw, 3rem);
+  border-radius: 1.6rem;
+}
+.today {
+  background: var(--tone);
+}
+.later {
+  border: 2px dashed #6d8fa3;
+}
+.shelf-pair .say {
+  margin: 1.2rem 0 1rem;
+}
+.later .say {
+  font-size: clamp(1.4rem, 2.3vw, 1.9rem);
+}
+.app-page .later :is(p, h3),
+.app-page .shelf-name {
+  color: var(--ink);
+}
+.shelf-name {
+  grid-column: 1 / -1;
+}
+
+.pull {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+}
+.pull > .say {
+  grid-column: 1 / -1;
+  max-width: 48rem;
+  margin: 0 auto 2.4rem;
+  color: var(--ink);
+  font-size: clamp(1.9rem, 4vw, 3.3rem);
+}
+.pull-side {
+  background: var(--tone);
+  padding: 1.8rem clamp(1.6rem, 5vw, 4.5rem);
+  display: grid;
+  gap: 0.35rem;
+  align-content: center;
+}
+.toward {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 2.6rem) 0,
+    100% 50%,
+    calc(100% - 2.6rem) 100%,
+    0 100%
+  );
+  border-radius: 1.4rem 0 0 1.4rem;
+}
+.back {
+  background: #f7b8a0;
+  clip-path: polygon(2.6rem 0, 100% 0, 100% 100%, 2.6rem 100%, 0 50%);
+  border-radius: 0 1.4rem 1.4rem 0;
+}
+
+.heard {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: end;
+}
+.heard blockquote {
+  background: var(--tone);
+  padding: clamp(1.6rem, 5vw, 4rem);
+  border-radius: 2rem 2rem 2rem 0.3rem;
+  font: 520 clamp(2.1rem, 4.6vw, 4rem) / 1.04 var(--title);
+  letter-spacing: -0.03em;
+}
+.heard footer {
+  display: block;
+  border: 0;
+  padding: 1.6rem 0 0;
+  font: 400 1.05rem/1.4 var(--body);
+  letter-spacing: 0;
+}
+.heard-notes {
+  display: grid;
+  gap: 1.2rem;
+}
+.heard-notes p {
+  background: #ffe9a8;
+  padding: 1.4rem;
+  rotate: 1.2deg;
+  box-shadow: 0 0.6rem 1.6rem #173e391a;
+}
+.heard-notes p + p {
+  rotate: -1deg;
+}
+
+.letter {
+  background: var(--sheet);
+  max-width: 50rem;
+  padding: clamp(1.6rem, 6vw, 4.6rem);
+  border-top: 0.8rem solid var(--tone);
+  border-radius: 0.4rem;
+  box-shadow: 0 1.6rem 3.6rem #173e3922;
+  display: grid;
+  gap: 1.3rem;
+}
+.letter-note {
+  border-left: 0.35rem solid var(--tone);
+  padding-left: 1.1rem;
+}
+.letter-label {
+  font-weight: 600;
+}
+
+/* The file, and what to do with it */
+.reuse-it {
+  padding-top: clamp(4.5rem, 9vw, 8rem);
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.5rem clamp(2rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.left .sheet {
+  order: 1;
+}
+.sheet {
+  position: relative;
+  rotate: -2deg;
+  filter: drop-shadow(0 1.2rem 1.8rem #173e3926);
+}
+.left .sheet {
+  rotate: 2deg;
+}
+.sheet-tab {
+  display: inline-block;
+  background: var(--tone);
+  color: var(--deep);
+  font:
+    600 1rem/1 ui-monospace,
+    monospace;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.6rem 0.6rem 0 0;
+}
+.sheet-body {
+  background: var(--sheet);
+  padding: 1.8rem 2rem;
+  height: 25rem;
+  overflow: hidden;
+  border-radius: 0 0.6rem 0.6rem;
+  mask: linear-gradient(#000 70%, transparent);
+}
+.sheet p {
+  color: #4a5a55;
+  margin: 0 0 0.7rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+.sheet .sheet-title {
+  font: 560 1.8rem/1.1 var(--title);
+  color: var(--deep);
+}
+.sheet .sheet-heading {
+  font-weight: 600;
+  color: var(--deep);
+  margin: 1rem 0 0.2rem;
+}
+.composer {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.6rem;
+  padding: 1.2rem 4.6rem 1.4rem 1.4rem;
+  margin: 1.8rem 0 1.2rem;
+  box-shadow: 0 1rem 2.4rem #173e3914;
+}
+.composer p {
+  margin: 0.9rem 0 0;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.attached {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.7rem;
+  background: var(--tone);
+  color: var(--deep);
+}
+.send {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--deep);
+  color: var(--cream);
+}
+.app-page details {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  padding: 0;
+}
+.app-page summary {
+  padding: 1rem 0;
+  font-weight: 550;
+}
+.app-page details[open] {
+  padding-bottom: 1.6rem;
+}
+.whole-file {
+  grid-column: 1 / -1;
+  order: 2;
+}
+
+/* The last invitation */
+.closing {
+  margin-top: clamp(4rem, 8vw, 7rem);
+  background: color-mix(in oklab, var(--tone) 17%, #0a2420);
+  text-align: center;
+  padding: clamp(3.6rem, 8vw, 7rem) 0;
+}
+.app-page .closing h2 {
+  color: var(--cream);
+  font-size: clamp(2.6rem, 5.6vw, 4.8rem);
+  margin-bottom: 2rem;
+}
+.app-page .closing .start {
+  background: var(--tone);
+  border-color: var(--tone);
+  color: var(--deep);
+}
+.app-page .closing .start:hover {
+  background: var(--cream);
+}
+.closing .where {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  color: #d3e2d8;
+  margin: 2rem auto 0;
+  max-width: 34rem;
+  text-align: left;
+}
+.after {
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 3rem clamp(2rem, 6vw, 5.5rem);
+}
+.app-page .after h2 {
+  font-size: 1.9rem;
+}
+.next-apps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+.next-apps h2 {
+  grid-column: 1 / -1;
+}
+.next-app {
+  text-decoration: none;
+}
+.next-app svg {
+  display: block;
+  border-radius: 1rem;
+  width: 100%;
+}
+.next-app span {
+  display: block;
+  padding-top: 0.8rem;
+  line-height: 1.4;
+}
+.next-app b {
+  display: block;
+  font: 560 1.45rem/1.2 var(--title);
+}
+.next-app:hover b {
+  text-decoration: underline;
+}
+.other-ways {
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 72rem) {
+  .opening,
+  .centre .opening {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    min-height: 0;
+  }
+  .opening-picture,
+  .centre .opening-picture {
+    position: relative;
+    order: 1;
+    flex: none;
+    min-height: 0;
+    height: clamp(15rem, 62vw, 24rem);
+  }
+  .opening .opening-picture::after {
+    background: linear-gradient(var(--tone), transparent 3.5rem);
+  }
+  .opening-words,
+  .centre .opening-words {
+    padding: 2rem 0 1.4rem;
+  }
+  .left .opening-words > * {
+    margin-left: 0;
+  }
+  .opening h1 {
+    font-size: clamp(2.6rem, 11vw, 4rem);
+  }
+  .opening-line {
+    margin-block: 1rem 1.4rem;
+  }
+}
+@media (max-width: 58rem) {
+  .buyer,
+  .ledger,
+  .ticket,
+  .ache-steps,
+  .shelf-pair,
+  .heard,
+  .reuse-it,
+  .after {
+    grid-template-columns: 1fr;
+  }
+  .buyer-picture {
+    height: 15rem;
+  }
+  .slip,
+  .slip:nth-child(3) {
+    rotate: none;
+    margin: 0;
+  }
+  .ticket-stub {
+    border-left: 0;
+    border-top: 3px dashed var(--deep);
+  }
+  .left .sheet {
+    order: 0;
+  }
+  .sheet-body {
+    height: 19rem;
+  }
+}
+@media (max-width: 42rem) {
+  .mock {
+    padding: 1rem 1rem 1.2rem;
+  }
+  .phone {
+    display: none;
+  }
+  .screen-page {
+    gap: 1rem;
+  }
+  .pull {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .pull-side {
+    clip-path: none;
+    border-radius: 1.2rem;
+  }
+  .pull .say {
+    margin-bottom: 1rem;
+  }
+}
+
+/* The picture that social sites show */
+.share-card {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  background: var(--tone);
+  color: #12322d;
+}
+.share-card > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.share-card > div {
+  position: absolute;
+  inset: 0;
+  padding: 58px 64px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(90deg, var(--tone) 32%, transparent 50%);
+}
+.share-card img {
+  width: 132px;
+}
+.share-card p {
+  margin: auto 0;
+  max-width: 550px;
+  color: inherit;
+  font: 560 70px/1 var(--title);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.share-card span {
+  font-size: 27px;
+}

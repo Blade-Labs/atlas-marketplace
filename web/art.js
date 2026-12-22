@@ -1,9 +1,5 @@
-const scheme = matchMedia('(prefers-color-scheme:dark)')
-function theme() {
-  document.documentElement.classList.toggle('dark', scheme.matches)
-}
-theme()
-scheme.onchange = theme
+// Every picture on the site is drawn here. The publisher imports this file and the build
+// drops the word `export` so that it also runs as an ordinary script.
 const seq = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
 const path = (d, c, more = '') =>
   '<path d="' + d + '" fill="' + c + '" ' + more + '/>'
@@ -20,7 +16,7 @@ const line = (d, c, w = 2) =>
       w +
       '" stroke-linecap="round" stroke-linejoin="round"',
   )
-function scene() {
+export function scene() {
   let seed = 942
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const pine = (x, y, h, c) =>
@@ -178,7 +174,7 @@ const ink = '#173e39',
   blue = '#6a97df',
   lime = '#bde568',
   gold = '#ffd062'
-const colors = {
+const tones = {
   customer: '#f9c6a5',
   design: '#cdc5f1',
   jobs: '#f9df88',
@@ -189,27 +185,28 @@ const colors = {
   voice: '#a9ddd9',
   interview: '#c8c0ed',
   decision: '#efc3ab',
-  map: '#bcdfc8',
-  contacts: '#f5ce99',
-  'library-map': '#b9d8f8',
-  'missing-links': '#e2cbf6',
 }
-function cover(id) {
-  const bg = Object.hasOwn(colors, id) ? colors[id] : gold,
-    star = 'M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10'
+const spareTones = ['#bcdfc8', '#f5ce99', '#b9d8f8', '#e2cbf6', '#ffd062']
+// An app without its own colour always gets the same one of the spare colours.
+export function tone(id) {
+  if (Object.hasOwn(tones, id)) return tones[id]
+  const sum = [...id].reduce((n, letter) => n + letter.charCodeAt(0), 0)
+  return spareTones[sum % spareTones.length]
+}
+const star = 'M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10'
+const page = (tr, fill) =>
+  group(
+    tr,
+    path('M-40-47H24L40-31V49H-40Z', fill) +
+      path('M24-47V-31H40', gold) +
+      line('M-26-17H10M-26-2H25M-26 13H23M-26 28H4', ink, 3),
+  )
+// The object that stands for an app. It is drawn around 0,0 and is about 150 wide.
+function emblem(id) {
   const g = group,
     c = circle,
     p = path,
     l = line
-  const ring = (x, y, r, f) =>
-    g('translate(' + x + ' ' + y + ')', c(0, 0, r, f))
-  const page = (tr, fill) =>
-    g(
-      tr,
-      p('M-40-47H24L40-31V49H-40Z', fill) +
-        p('M24-47V-31H40', gold) +
-        l('M-26-17H10M-26-2H25M-26 13H23M-26 28H4', ink, 3),
-    )
   const art = {
     customer: g(
       'rotate(-12)',
@@ -326,32 +323,17 @@ function cover(id) {
       page('rotate(9)', paper) +
       c(33, 22, 32, lime) +
       l('M17 20L30 33 51 9', ink, 6),
-    contacts:
-      page('rotate(-9)', gold) +
-      p('M-25-37H61V48H-25Z', paper) +
-      c(18, -10, 15, red) +
-      p('M-7 34Q18-14 43 34Z', blue),
-    map:
-      l('M-55-29L0 0 49-36M0 0L45 41M0 0L-57 32', ink, 4) +
-      c(0, 0, 23, gold) +
-      c(-55, -29, 16, red) +
-      c(49, -36, 16, paper) +
-      c(45, 41, 16, blue) +
-      c(-57, 32, 16, paper),
   }
-  art['library-map'] = art.map
-  art['missing-links'] =
-    page('rotate(-20) translate(-25)', gold) +
-    page('rotate(15) translate(20)', paper) +
-    c(40, 25, 24, red) +
-    l('M40 11V26M40 35v1', paper, 5)
+  return Object.hasOwn(art, id) ? art[id] : page('rotate(-10)', paper)
+}
+export function cover(id) {
   return (
     '<svg viewBox="0 0 360 160" aria-hidden="true" style="background:' +
-    bg +
+    tone(id) +
     '">' +
     '<g opacity=".24">' +
     seq(9, (i) =>
-      l(
+      line(
         'M-15 ' +
           (66 + i * 10) +
           ' Q93 ' +
@@ -370,17 +352,343 @@ function cover(id) {
     '" stroke-width="2.6" stroke-linejoin="round">' +
     '<ellipse rx="121" ry="38" fill="none" transform="rotate(-16)" stroke-dasharray="4 5" stroke-width="1.25" opacity=".55"/>' +
     seq(4, (i) =>
-      g(
+      group(
         [
           'translate(-100 -30)',
           'translate(104 32) scale(.8)',
           'translate(-79 49) scale(.55)',
           'translate(85 -44) scale(.5)',
         ][i],
-        p(star, i % 2 ? ink : paper),
+        path(star, i % 2 ? ink : paper),
       ),
     ) +
-    (Object.hasOwn(art, id) ? art[id] : page('rotate(-10)', paper)) +
+    emblem(id) +
     '</g></svg>'
+  )
+}
+
+// The world behind the object in an app's opening picture. Each one is drawn from x -700 to
+// 1600 and y 0 to 640, with the object at 430,330, so that it can be cropped to any shape.
+const hills = (y, height, wave, colour) =>
+  path(
+    'M-700 640V' +
+      y +
+      seq(24, (i) => {
+        const x = -700 + i * 100
+        return (
+          'Q' +
+          (x + 50) +
+          ' ' +
+          (y - height * Math.sin(i * wave + 1)) +
+          ' ' +
+          (x + 100) +
+          ' ' +
+          (y - height * Math.sin(i * wave + wave / 2 + 1) * 0.6)
+        )
+      }) +
+      'V640Z',
+    colour,
+  )
+const cloud = (x, y, size) =>
+  group(
+    'translate(' + x + ' ' + y + ') scale(' + size + ')',
+    path('M-61 0Q-48-5-34-4Q-28-13-15-9Q0-33 17-11Q32-13 37-4L64 0Z', paper),
+  )
+const scatter = (n, step, draw) =>
+  seq(n, (i) => draw(-660 + i * step, 40 + ((i * 211) % 560), i))
+const sparkle = (x, y, size, colour) =>
+  group(
+    'translate(' + x + ' ' + y + ') scale(' + size + ')',
+    path(star, colour),
+  )
+const faded = (opacity, s) => '<g opacity="' + opacity + '">' + s + '</g>'
+const backdrops = {
+  customer: () =>
+    circle(690, 150, 76, gold) +
+    cloud(180, 120, 1.7) +
+    cloud(900, 90, 1.3) +
+    hills(330, 90, 0.9, '#eda883') +
+    hills(420, 60, 1.3, '#7db0a0') +
+    path('M-700 500H1600V640H-700Z', '#4c8f86') +
+    seq(26, (i) =>
+      line(
+        'M' +
+          (-650 + i * 87) +
+          ' ' +
+          (520 + ((i * 37) % 100)) +
+          'h' +
+          (30 + ((i * 23) % 60)),
+        '#a8d8cb',
+        3,
+      ),
+    ),
+  design: () =>
+    circle(60, 420, 210, '#b3a7ea') +
+    circle(790, 180, 190, '#f7b8a0') +
+    path('M560 380H860V680H560Z', '#ffe09a') +
+    path('M-420 640L-250 330 -80 640Z', '#a9d6c4') +
+    circle(1180, 480, 170, '#a9d6c4') +
+    path('M-660 90H-480V270H-660Z', '#f7b8a0') +
+    faded(
+      0.35,
+      seq(46, (i) =>
+        seq(5, (j) => circle(-680 + i * 50, 60 + j * 130, 3, ink)),
+      ),
+    ),
+  jobs: () =>
+    faded(
+      0.55,
+      seq(
+        7,
+        (i) =>
+          '<circle cx="410" cy="342" r="' +
+          (250 + i * 120) +
+          '" fill="none" stroke="' +
+          paper +
+          '" stroke-width="' +
+          (30 - i * 3) +
+          '"/>',
+      ),
+    ) +
+    line('M-520 560Q-240 610-90 480T170 440', ink, 5) +
+    faded(
+      1,
+      seq(4, (i) =>
+        circle(
+          -520 + i * 175,
+          560 + [0, 20, -42, -112][i],
+          13,
+          i % 2 ? red : paper,
+        ),
+      ),
+    ) +
+    line('M1010 210V320', ink, 6) +
+    path('M1010 210L1100 240 1010 272Z', red),
+  product: () =>
+    faded(
+      0.5,
+      seq(16, (i) =>
+        line(
+          'M' + (-1100 + i * 190) + ' 640L' + (0 + i * 190) + ' 0',
+          paper,
+          3,
+        ),
+      ) +
+        seq(16, (i) =>
+          line(
+            'M' + (-1100 + i * 190) + ' 0L' + (0 + i * 190) + ' 640',
+            paper,
+            3,
+          ),
+        ),
+    ) +
+    [
+      [40, 520, 0.9],
+      [810, 130, 0.7],
+      [850, 540, 1.1],
+      [1210, 330, 0.9],
+    ]
+      .map(([x, y, size]) =>
+        group(
+          'translate(' + x + ' ' + y + ') scale(' + size + ')',
+          path('M-58-25L0-55 58-25 0 4Z', paper) +
+            path('M-58-25L0 4V58L-58 29Z', '#7fb9e6') +
+            path('M58-25L0 4V58L58 29Z', blue),
+        ),
+      )
+      .join(''),
+  problem: () =>
+    seq(18, (i) => {
+      const turn = (i * Math.PI) / 9
+      const at = (r, a) => 430 + r * Math.cos(a) + ' ' + (340 + r * Math.sin(a))
+      return path(
+        'M430 340L' + at(1400, turn) + 'L' + at(1400, turn + 0.17) + 'Z',
+        '#f9cbc3',
+      )
+    }) +
+    circle(430, 350, 235, '#fbe0c4') +
+    scatter(15, 158, (x, y, i) =>
+      sparkle(x, y, 1 + (i % 3) * 0.7, i % 2 ? red : paper),
+    ),
+  offer: () =>
+    faded(
+      0.55,
+      seq(12, (i) =>
+        path('M' + (-700 + i * 200) + ' 0h100V640h-100Z', '#c9eccf'),
+      ),
+    ) +
+    line('M-700 60Q-200 190 300 80T1600 90', ink, 3) +
+    seq(19, (i) => {
+      const x = -640 + i * 116
+      const y = 98 + 34 * Math.sin(i * 0.72 + 0.4)
+      return path(
+        'M' +
+          (x - 30) +
+          ' ' +
+          y +
+          'H' +
+          (x + 30) +
+          'L' +
+          x +
+          ' ' +
+          (y + 62) +
+          'Z',
+        [red, gold, paper, blue][i % 4],
+      )
+    }) +
+    path('M-700 560H1600V640H-700Z', '#8ccaa0'),
+  company: () =>
+    circle(650, 120, 62, '#fff1c4') +
+    cloud(120, 130, 1.5) +
+    cloud(1050, 110, 1.8) +
+    seq(24, (i) => {
+      const height = 90 + ((i * 97) % 210)
+      return path(
+        'M' + (-700 + i * 98) + ' ' + (505 - height) + 'h84V505h-84Z',
+        i % 2 ? '#edbd74' : '#f3cb87',
+      )
+    }) +
+    path('M-700 500H1600V640H-700Z', '#7fb39c') +
+    seq(14, (i) => line('M' + (-660 + i * 165) + ' 575h80', paper, 6)),
+  voice: () =>
+    seq(8, (i) =>
+      line(
+        'M' +
+          (560 + i * 78) +
+          ' ' +
+          (300 - 62 - i * 34) +
+          'Q' +
+          (640 + i * 104) +
+          ' 270 ' +
+          (600 + i * 82) +
+          ' ' +
+          (300 + 40 + i * 34),
+        [paper, red, gold, blue][i % 4],
+        15 - i,
+      ),
+    ) +
+    faded(
+      0.65,
+      seq(38, (i) => {
+        const height =
+          16 + 58 * Math.abs(Math.sin(i * 0.8) * Math.cos(i * 0.31))
+        return line(
+          'M' + (-680 + i * 60) + ' ' + (560 - height) + 'V' + (560 + height),
+          paper,
+          14,
+        )
+      }),
+    ),
+  interview: () =>
+    [
+      [780, 130, 1.9, '#f7c9b4'],
+      [870, 470, 1.4, '#ddd7f7'],
+      [1250, 280, 2, '#b4a9e6'],
+      [-480, 250, 1.8, '#ddd7f7'],
+    ]
+      .map(([x, y, size, colour]) =>
+        group(
+          'translate(' + x + ' ' + y + ') scale(' + size + ')',
+          path(
+            'M-62-42Q-62-52-52-52H52Q62-52 62-42V22Q62 32 52 32H-20L-42 56V32H-52Q-62 32-62 22Z',
+            colour,
+          ) + line('M-38-26H36M-38-8H22', paper, 6),
+        ),
+      )
+      .join(''),
+  decision: () =>
+    hills(350, 60, 0.8, '#e6ad90') +
+    path('M-700 430H1600V640H-700Z', '#8fb99b') +
+    path(
+      'M330 640Q400 500 160 440L-60 392 -70 402 110 452Q250 520 130 640Z',
+      '#fbe9c6',
+    ) +
+    path(
+      'M480 640Q470 520 740 450L1010 396 1018 408 820 462Q640 540 700 640Z',
+      '#fbe9c6',
+    ) +
+    cloud(240, 90, 1.4) +
+    cloud(980, 130, 1.6),
+}
+const plainBackdrop = () =>
+  faded(
+    0.5,
+    seq(11, (i) =>
+      line(
+        'M-700 ' +
+          (150 + i * 46) +
+          'Q-250 ' +
+          (430 + i * 26) +
+          ' 160 ' +
+          (190 + i * 48) +
+          'T900 ' +
+          (230 + i * 44) +
+          'T1600 ' +
+          (180 + i * 46),
+        paper,
+        5,
+      ),
+    ),
+  ) +
+  scatter(12, 198, (x, y, i) =>
+    sparkle(x, y, 1.4 + (i % 3) * 0.8, i % 2 ? ink : paper),
+  )
+
+const crops = {
+  right: ['-600 0 1400 640', 'xMaxYMid'],
+  left: ['100 0 1400 640', 'xMinYMid'],
+  centre: ['-470 70 1800 500', 'xMidYMid'],
+}
+// The large picture at the top of an app's page. `side` is where the object stands.
+export function opening(id, side) {
+  const [box, align] = crops[side]
+  const backdrop = Object.hasOwn(backdrops, id) ? backdrops[id] : plainBackdrop
+  return (
+    '<svg viewBox="' +
+    box +
+    '" preserveAspectRatio="' +
+    align +
+    ' slice" aria-hidden="true">' +
+    backdrop() +
+    '<g transform="translate(430 330) scale(3)" stroke="' +
+    ink +
+    '" stroke-width="1.8" stroke-linejoin="round">' +
+    emblem(id) +
+    '</g></svg>'
+  )
+}
+// Someone to put a customer profile next to.
+export function portrait() {
+  return (
+    '<svg viewBox="0 0 320 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    path('M0 0H320V360H0Z', '#bfe0dc') +
+    circle(248, 74, 34, gold) +
+    path('M0 210L74 118 118 160 176 96 246 176 320 128V360H0Z', '#7db0a0') +
+    path('M0 252Q90 226 170 250T320 240V360H0Z', '#4c8f86') +
+    group(
+      'translate(160 214)',
+      path(
+        'M-62-66Q-66-138 0-138Q66-138 62-66Q74-20 52-8H-52Q-74-20-62-66Z',
+        '#6b3f2a',
+      ) +
+        path('M-20-22H20V24H-20Z', '#d99a75') +
+        path(
+          'M-46-78Q-46-122 0-122Q46-122 46-78Q46-14 0-14Q-46-14-46-78Z',
+          '#efb692',
+        ) +
+        path(
+          'M-48-72Q-40-112 6-112Q30-92 48-76Q50-126 0-128Q-52-126-48-72Z',
+          '#6b3f2a',
+        ) +
+        circle(-17, -70, 4, ink) +
+        circle(17, -70, 4, ink) +
+        line('M-13-42Q0-30 13-42', ink, 3) +
+        path('M-112 146Q-108 26-34 10L0 40 34 10Q108 26 112 146Z', red) +
+        path('M-40 12L0 46 40 12 46 40 0 78-46 40Z', gold) +
+        line('M0 78V146', ink, 3) +
+        path('M-84 40L-58 24V146H-84Z', ink) +
+        path('M84 40L58 24V146H84Z', ink),
+    ) +
+    '</svg>'
   )
 }

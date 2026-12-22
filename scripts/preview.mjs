@@ -24,11 +24,15 @@ const types = {
   '.svg': 'image/svg+xml',
   '.md': 'text/plain; charset=utf-8',
   '.zip': 'application/zip',
+  '.png': 'image/png',
+  '.xml': 'application/xml',
+  '.txt': 'text/plain; charset=utf-8',
 }
 const port = Number(process.env.PORT || 43319)
 createServer((req, res) => {
   const path = req.url.split('?')[0]
-  const data = assets.get(path === '/' ? '/index.html' : path)
+  const file = path.endsWith('/') ? path + 'index.html' : path
+  const data = assets.get(file)
   if (
     !data ||
     req.method !== 'GET' ||
@@ -36,7 +40,7 @@ createServer((req, res) => {
   )
     return res.writeHead(404).end()
   res.writeHead(200, {
-    'Content-Type': types[extname(path)] || 'text/html; charset=utf-8',
+    'Content-Type': types[extname(file)] || 'text/plain',
     'X-Content-Type-Options': 'nosniff',
     'Cache-Control': 'no-store',
     'Referrer-Policy': 'no-referrer',
