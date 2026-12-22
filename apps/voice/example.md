@@ -2,17 +2,17 @@
 
 Fictional example, possibly edited. Do not use it as evidence.
 
-## Our words
-
-Practise, together, guide, dock
-
-## Feeling
-
-Calm and direct, like a guide at the dock.
-
-## We say
+## On our website
 
 New to kayaking? We practise together before we set off.
+
+## In an email
+
+The wind picks up after lunch, so we moved you to nine. Wear wool, not cotton.
+
+## In a message
+
+Running late? No stress. We wait ten minutes at the dock.
 
 ## We never say
 
@@ -28,6 +28,6 @@ Fjord Kayak, a fictional example
 
 ## How to check a new text
 
-Look for these first: guaranteed sightings, once in a lifetime, extreme adventure.
+Read it aloud after our own lines. It should sound like the same person.
 
-If it could come from anyone, write it again.
+Look for these first: guaranteed sightings, once in a lifetime, extreme adventure.

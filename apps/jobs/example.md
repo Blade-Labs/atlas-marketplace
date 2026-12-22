@@ -10,7 +10,7 @@ I have one free morning in Bergen
 
 get out on the fjord without planning a route
 
-## So that
+## What it gives
 
 I can enjoy the water and still catch my train
 
@@ -51,7 +51,3 @@ Reduce the time needed to find a suitable route before a morning departure.
 ## Source and date
 
 Fjord Kayak, a fictional example
-
-## The job in one sentence
-
-When I have one free morning in Bergen, I want to get out on the fjord without planning a route, so that I can enjoy the water and still catch my train.

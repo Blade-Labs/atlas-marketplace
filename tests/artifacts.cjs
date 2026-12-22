@@ -76,6 +76,74 @@ async function testShared(p, id) {
   assert.equal(await p.locator('#leftovers button').count(), 1)
   await finish()
   assert((await file()).includes('first thing\n\nFrom: A call, 3 May'))
+
+  // Prose comes apart at its sentences, and nothing is lost.
+  await click('#revise')
+  await click('.paste summary')
+  await p.fill('#source', 'we met dr. amina on monday. she wants it cheap! her boss said no')
+  await click('#cite')
+  assert.deepEqual(
+    await p.locator('#leftovers button').allInnerTexts(),
+    ['we met dr. amina on monday.', 'she wants it cheap!', 'her boss said no'],
+  )
+  if (typists[id]) await testTypist(p, id, click, finish)
+}
+
+// Real founders, typed key by key, and what each must find on the page and in the file.
+const typists = {
+  company: {
+    typed: { 0: 'Velo Joost, bike repair in ghent, we come to ur house', 2: 'fill the tuesdays, they are empty', 4: 'prices for cargo bikes, ask me first' },
+    file: ['prices for cargo bikes, ask me first'],
+    never: [/everything else it needs/i],
+  },
+  jobs: {
+    typed: { 0: 'When the winter come and my boiler make noise', 1: 'i want know if is dangerous or can wait', 2: 'i dont pay emergency price for nothing', 8: 'maybe i am not real technician they think' },
+    page: ['When the winter come and my boiler make noise', 'I want know if is dangerous or can wait', 'Maybe i am not real technician they think'],
+    never: [/When it is the winter/i, /one sentence/i],
+  },
+  offer: {
+    typed: { 0: 'small cafes get there windows cleaned every 2 weeks', 1: '35 eur per time, outside only', 4: 'if i can really do fridays' },
+    file: ['## Ready to publish?\n\nNot yet. Check this first: if i can really do fridays.', 'We have not said how we know this: Promise, Terms.'],
+  },
+  product: {
+    typed: { 0: 'Rostr', 4: 'make a week plan, export to excel', 5: 'me, tested it on 18 dec' },
+    file: ['## What you can say today\n\nHold it back. We have not marked this'],
+  },
+  voice: {
+    typed: { 0: 'your bread is ready at 7. if its not, coffee is on us', 1: 'sorry for the late reply, the oven was down', 2: 'still warm if u come now', 4: 'artisanal, journey' },
+    page: ['Your bread is ready at 7', 'Sorry for the late reply', 'Still warm if u come now'],
+    file: ['Look for these first: artisanal, journey.'],
+  },
+}
+async function testTypist(p, id, click, finish) {
+  const { typed, page = [], file = [], never = [] } = typists[id]
+  await click('#reset')
+  const order = await p.evaluate(() => order)
+  const last = Math.max(...Object.keys(typed).map((i) => order.indexOf(+i)))
+  for (const i of order.slice(0, last + 1)) {
+    if (typed[i]) await p.keyboard.type(typed[i])
+    if (i !== order[last]) await click(typed[i] ? '#next' : '#skip')
+  }
+  const picture = await p.innerText('#result')
+  for (const words of page) assert(picture.includes(words), words)
+  await finish()
+  const text = await p.inputValue('#output')
+  for (const words of [...Object.values(typed), ...file])
+    assert(text.includes(words), id + ' lost: ' + words + '\n' + text)
+  for (const words of never) assert.doesNotMatch(picture + text, words)
+  if (id !== 'offer') return
+
+  // Known claims with nothing left to check are ready, and only those.
+  await click('#revise')
+  for (const [i, value] of [[4, 'nothing'], [0, null]]) {
+    await p.evaluate((i) => correct(i), i)
+    if (value) await p.fill('#answer', value)
+    else await p.selectOption('#trust', { label: 'I know this' })
+  }
+  await finish()
+  const ready = (await p.inputValue('#output')).split('## Ready to publish?')[1]
+  assert.match(ready, /Small cafes get there windows/)
+  assert(!ready.includes('35 eur'), ready)
 }
 
 async function testArtifacts(p, root, out) {

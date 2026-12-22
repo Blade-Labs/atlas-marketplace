@@ -8,7 +8,7 @@ First-time paddlers get a guided morning on the fjord.
 
 ## Terms
 
-€75 per guest including equipment and instruction.
+590 kr per guest, with breakfast, equipment and instruction.
 
 A guess. Check it before you use it.
 
@@ -28,10 +28,8 @@ Confirm the price and the dates before release.
 
 Fjord Kayak, a fictional example
 
-## Ready to publish
+## Ready to publish?
 
-First-time paddlers get a guided morning on the fjord.
-A short clip of the beginner briefing and the route map.
-Choose a date and reserve a kayak.
+Not yet. Check this first: confirm the price and the dates before release.
 
-Not checked yet, so leave it out: Terms.
+Still a guess: Terms.

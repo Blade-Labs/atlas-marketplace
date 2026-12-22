@@ -10,7 +10,7 @@
   "fields": [
     [
       "Who we are",
-      "What do you do, and where?",
+      "What is it called, what do you do, and where?",
       "Fjord Kayak, a small tour operator in Bergen."
     ],
     [
@@ -45,7 +45,7 @@
     "check": "The plan fits what matters now, respects what to remember and asks before it promises anything.",
     "challenge": "What do you still explain in every new chat that is missing here?"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
