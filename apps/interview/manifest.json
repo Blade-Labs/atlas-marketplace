@@ -45,7 +45,7 @@
     "check": "The quote matches the file exactly and is kept apart from the reading of it.",
     "challenge": "Would the customer agree with your reading of their words?"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",

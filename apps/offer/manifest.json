@@ -16,7 +16,7 @@
     [
       "Terms",
       "What does it cost, and what is included?",
-      "€75 per guest including equipment and instruction."
+      "590 kr per guest, with breakfast, equipment and instruction."
     ],
     [
       "Proof",
@@ -45,7 +45,7 @@
     "check": "The page has one next step. Anything marked as a guess stays out of it.",
     "challenge": "Which part of this offer could you not keep if ten people said yes today?"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": "kolesarp1",
   "maker": "Blade Labs",
   "license": "LicenseRef-PrivatePilot",
