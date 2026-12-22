@@ -395,6 +395,7 @@ try {
     const has = (id) => catalog.some((a) => a.id === id)
     for (const fn of [
       has('design') && design,
+      has('customer') && (await import('./customer.cjs')).default,
       [
         'customer',
         'offer',
