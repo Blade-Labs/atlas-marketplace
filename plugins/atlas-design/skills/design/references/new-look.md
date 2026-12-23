@@ -13,14 +13,9 @@ From the site and their words, write down for yourself:
 
 If the site is vague, your first job is a clearer promise. Keep the facts, improve the words.
 
-## Find three worlds
+## Find three directions
 
-This is for a page about one thing. For a marketplace, shop, library or tool, take from this section only the ground and the type: the brand lives in the frame, the logo, the colours and the lettering, and the items stay themselves.
-
-Each idea starts from a different place:
-1. the thing itself: an object, tool, mark or material at the heart of the work;
-2. the moment it changes something for the user, seen large;
-3. a visual tradition from a completely different trade that does the same job, such as tickets, seed packets, road signs, record sleeves, type specimens, ship charts, sports kit, sweet wrappers, exam papers. Find your own; do not take the first that comes to mind or one from this list.
+Take each from who the customers are and what would make them trust this company: calm and precise, bold and confident, warm and friendly, or another mood that fits. Aim for the finish of the best product websites of today. The brand lives in the type, the colours, the logo and the care, not in a theme.
 
 Then force them apart. No two may share any of these:
 - **ground**: one light, one dark, one a strong colour that fills the screen;

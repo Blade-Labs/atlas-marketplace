@@ -1,6 +1,6 @@
 # Build something people pass around
 
-The thing people came for, shown as well as it can be. If the page is about one thing, one idea carries it. If it is a place with many things, there is no theme: the frame is calm and each item is itself. Leave things out.
+The thing people came for, shown as well as it can be. If the page is about one thing, its real product or result carries it. If it is a place with many things, there is no theme: the frame is calm and each item is itself. Leave things out.
 
 ## Care
 
