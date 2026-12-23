@@ -109,10 +109,10 @@
   background: center/contain no-repeat;
   content: "";
 }
-#save-onedrive::before {
+#save-folder #save-onedrive::before {
   background-image: url("../brand/onedrive.svg");
 }
-#save-google::before {
+#save-folder #save-google::before {
   background-image: url("../brand/google-drive.svg");
 }
 #save-folder #save-zip::before {
