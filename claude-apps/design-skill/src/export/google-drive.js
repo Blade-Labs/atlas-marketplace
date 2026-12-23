@@ -83,17 +83,23 @@ async function readForm() {
   return form;
 }
 
+/** Without an answer about whose folder it is, a new one is made. */
 async function findRoot() {
   try {
-    return (await searchFolders(ROOT))[0]?.id;
+    return (await findOwnFolders(ROOT))[0]?.id;
   } catch (error) {
-    if (["tool_error", "bad_request"].includes(error?.code)) throw UNKNOWN_FORM;
+    if (["tool_error", "bad_request"].includes(error?.code)) return undefined;
     throw error;
   }
 }
 
-async function searchFolders(name) {
-  const query = `title = '${name.replace(/['\\]/g, "")}'`;
+/**
+ * Folders of this name that belong to the user. A search also finds what others have shared,
+ * and the user's work must never land there. So the search asks only for the user's own, and
+ * a folder is used only if the answer also names its owner and does not call it shared.
+ */
+async function findOwnFolders(name) {
+  const query = `title = '${name.replace(/['\\]/g, "")}' and owner = 'me'`;
   const answer = await claude.connectors.callTool(
     CONNECTOR,
     "search_files",
@@ -101,7 +107,7 @@ async function searchFolders(name) {
     { cache: false },
   );
   return readItems(answer).filter(
-    (item) => item.name === name && item.type === FOLDER_TYPE,
+    (item) => item.name === name && item.type === FOLDER_TYPE && item.isOwn,
   );
 }
 
@@ -118,6 +124,7 @@ function readItems(answer) {
           name: String(name),
           type: String(value.mimeType || ""),
           parent: value.parentId ?? value.parents?.[0],
+          isOwn: !!value.owner && !value.sharedWithMeTime,
         });
       } else Object.values(value).forEach(collect);
     }
@@ -153,7 +160,7 @@ class GoogleDriveFolder {
   async freeName(parent, name) {
     const parentId = await this.#idOf(parent);
     if (this.#newIds.has(parentId)) return name;
-    const isTaken = (await searchFolders(name)).some(
+    const isTaken = (await findOwnFolders(name)).some(
       (folder) => folder.parent === parentId,
     );
     const time = new Date().toTimeString().slice(0, 5).replace(":", "");
@@ -187,7 +194,7 @@ class GoogleDriveFolder {
 
   async #find(name, parentId) {
     if (this.#newIds.has(parentId)) return undefined;
-    const folders = await searchFolders(name);
+    const folders = await findOwnFolders(name);
     if (folders.length && !folders.some((folder) => folder.parent))
       throw UNKNOWN_FORM;
     return folders.find((folder) => folder.parent === parentId)?.id;
