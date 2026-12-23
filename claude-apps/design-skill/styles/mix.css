@@ -1,0 +1,72 @@
+/* "Mix it": the parts of the themes to put together. */
+#mix-panel {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 3vw, 44px);
+  padding: clamp(18px, 2.4vw, 32px);
+  border-radius: 20px;
+  background: var(--field);
+}
+#mix-panel.design {
+  grid-template-columns: minmax(0, 1fr);
+}
+#mix-options {
+  display: grid;
+  gap: 1.1rem;
+}
+.option {
+  display: grid;
+  gap: 0.45rem;
+}
+.option > span {
+  font-weight: 500;
+}
+.option .row {
+  gap: 0.5rem;
+}
+.chip {
+  min-height: 46px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 12px;
+}
+.chip:where([aria-pressed="true"], .on) {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+.chip .swatches {
+  overflow: hidden;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px #8885;
+}
+.chip .swatches i {
+  display: block;
+  width: 22px;
+  height: 26px;
+}
+@media (hover: hover) {
+  .chip:hover .swatches i:first-child {
+    transform: scaleX(1.12);
+  }
+}
+.own-colour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid #8884;
+  cursor: pointer;
+}
+.own-colour input {
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  #mix-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

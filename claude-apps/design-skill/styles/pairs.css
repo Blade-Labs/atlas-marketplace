@@ -1,0 +1,137 @@
+/* "This or that": both samples and every answer fit on one screen, on any screen. */
+#work.pairing .band {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+#work.pairing .inner {
+  max-width: 1700px;
+}
+#work.pairing #heard {
+  display: none;
+}
+#work.pairing .work-head {
+  flex-wrap: nowrap;
+  margin-bottom: 20px;
+}
+#work.pairing #work-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+}
+#work.pairing #comment-dock {
+  margin-top: 16px;
+}
+#work.pairing #comment-form {
+  box-shadow: none;
+}
+
+/* src/ui/fit.js sets --pair-room to the height that is left for the samples. */
+#choices.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 30px);
+}
+#choices.pair .choice {
+  grid-template-columns: none;
+  gap: 0;
+  animation-name: from-left;
+}
+#choices.pair .choice + .choice {
+  animation-name: from-right;
+}
+#choices.pair .preview {
+  width: min(100%, calc(var(--pair-room, 460px) * 640 / 456));
+  outline: 0;
+  box-shadow: var(--tile-shadow);
+}
+#choices.pair .choice:first-child .preview {
+  margin-left: auto;
+}
+@keyframes from-left {
+  from {
+    opacity: 0;
+    rotate: -1.2deg;
+    translate: -46px 0;
+  }
+}
+@keyframes from-right {
+  from {
+    opacity: 0;
+    rotate: 1.2deg;
+    translate: 46px 0;
+  }
+}
+@media (hover: hover) {
+  #choices.pair .preview:hover {
+    translate: 0 -3px;
+  }
+  #choices.pair:has(.preview:hover) .preview:not(:hover) {
+    opacity: 0.62;
+    scale: 0.975;
+  }
+}
+/* After the answer, for a moment. The id twice puts these above the hover rules. */
+#work #choices .won .preview {
+  box-shadow:
+    0 0 0 4px var(--page),
+    0 0 0 8px var(--ink);
+  opacity: 1;
+  scale: 1.02;
+}
+#work #choices .lost .preview {
+  opacity: 0;
+  scale: 0.9;
+}
+
+#pair-answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.4rem;
+  margin-top: 18px;
+}
+#pair-answers .row {
+  justify-content: center;
+}
+.pair-progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pair-progress i {
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+  transition: width 0.4s var(--spring);
+}
+.pair-progress .done {
+  background: var(--ink);
+}
+.pair-progress .now {
+  width: 28px;
+  background: var(--ink);
+}
+
+@media (max-width: 620px) {
+  #choices.pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-inline: auto;
+  }
+  #choices.pair .preview {
+    width: min(100%, calc((var(--pair-room, 460px) - 14px) / 2 * 640 / 456));
+    margin-inline: auto;
+  }
+  #pair-answers {
+    gap: 0.3rem 0.9rem;
+    margin-top: 12px;
+  }
+  #pair-answers .row {
+    gap: 0.4rem;
+  }
+  #pair-answers button {
+    padding-inline: 0.85rem;
+  }
+  #work.pairing .soft {
+    display: none;
+  }
+}

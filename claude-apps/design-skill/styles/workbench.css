@@ -1,0 +1,246 @@
+/* The steps for theme, layout and design: the head, what Claude heard, and the way on. */
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+}
+#work-title {
+  animation: rise 0.5s var(--ease);
+}
+#top-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+#top-actions:empty {
+  display: none;
+}
+#top-actions button {
+  min-height: 50px;
+  padding-inline: 1.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#work-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#work-logo img {
+  display: block;
+  max-width: 130px;
+  height: 40px;
+  padding: 6px 10px;
+  border: 1px solid #8885;
+  border-radius: 10px;
+  object-fit: contain;
+}
+#work-logo .current-logo {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+}
+#work-logo .remove {
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+}
+
+.shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.shuffle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  color: light-dark(#007a52, #c9f757);
+  transition: rotate 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.shuffle circle {
+  fill: currentColor;
+  stroke: none;
+}
+.shuffle:hover svg {
+  rotate: 90deg;
+}
+.shuffle.rolling svg {
+  animation: roll 0.6s ease-out;
+}
+@keyframes roll {
+  from {
+    rotate: -360deg;
+    scale: 0.7;
+  }
+}
+
+/* What Claude took from the user's words */
+#heard {
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+#heard ul {
+  max-width: 1100px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#heard li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: baseline;
+  gap: 0.3rem 2.4rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  animation: appear 0.5s both;
+}
+#heard q {
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  quotes: none;
+}
+#heard .gap q {
+  color: var(--soft);
+}
+#heard summary {
+  min-height: 44px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+#heard details li {
+  padding: 0.6rem 0;
+  animation: none;
+}
+#heard details q {
+  font-size: 1.1rem;
+}
+#heard .progress {
+  display: block;
+  margin: 1.4rem 0 0;
+}
+#website-peek {
+  width: min(100%, 620px, 64vh);
+  margin-bottom: 18px;
+  border: 1px solid #8884;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px -28px #0007;
+  animation: rise 0.5s var(--ease);
+}
+
+/* The way on: buttons and the user's taste */
+#next {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 40px);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+#main-actions {
+  grid-column: 1/-1;
+}
+#main-actions button {
+  min-height: 56px;
+  padding-inline: 1.6rem;
+}
+#side-panel,
+#taste {
+  display: grid;
+  gap: 1rem;
+}
+#taste {
+  padding: 1.5rem 1.6rem;
+  border-radius: 20px;
+  background: var(--field);
+}
+#taste ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#taste li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+#taste li button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+@media (max-width: 620px) {
+  .work-head .row {
+    margin-left: -0.4rem;
+  }
+}
+@media (min-width: 621px) {
+  .work-head {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 700px) {
+  #heard li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  #top-actions {
+    flex-wrap: wrap;
+  }
+  #next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 901px) {
+  #work .band {
+    padding-top: 10px;
+    padding-bottom: 14px;
+  }
+  .work-head {
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .work-head > div:first-child {
+    flex: 1;
+  }
+  .work-head .row {
+    flex-wrap: nowrap;
+  }
+  #work-title {
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  }
+  /* The picture of the website stands beside what Claude heard. */
+  #work-content:has(> #website-peek:not([hidden])) {
+    position: relative;
+  }
+  #website-peek {
+    position: absolute;
+    top: 86px;
+    right: 0;
+    width: min(39%, 58vh);
+    margin: 0;
+  }
+  #work-content:has(> #website-peek:not([hidden])) #heard {
+    max-width: 57%;
+  }
+}

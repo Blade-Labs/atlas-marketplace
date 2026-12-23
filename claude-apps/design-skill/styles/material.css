@@ -1,0 +1,231 @@
+/* What the user brings along: their website, a logo and screenshots. */
+#material {
+  display: grid;
+  gap: 8px;
+}
+
+#website-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  transition: border-color 0.2s;
+}
+#website-row:focus-within {
+  border-color: var(--ink);
+}
+#website-row svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+#website {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: inherit;
+}
+#choose-reader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 15px;
+  white-space: nowrap;
+}
+#choose-reader svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+#choose-reader .icon {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+#look-up {
+  min-height: 44px;
+  border-radius: 12px;
+  background: none;
+  white-space: nowrap;
+}
+
+#website-status {
+  padding: 0 4px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#website-status.busy {
+  animation: breathe 1.2s ease-in-out infinite alternate;
+}
+#website-status :is(button, a) {
+  min-height: 28px;
+  padding: 0 2px;
+  color: inherit;
+  text-decoration: underline;
+}
+#website-status a {
+  font-weight: 600;
+}
+
+#drop-area {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  padding: 8px;
+  border: 2px dashed color-mix(in srgb, var(--ink) 34%, transparent);
+  border-radius: 16px;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    scale 0.28s var(--spring);
+}
+#drop-area:is(:hover, .over) {
+  border-color: var(--ink);
+}
+#drop-area.over {
+  border-style: solid;
+  background: color-mix(in srgb, var(--focus) 20%, transparent);
+  scale: 1.015;
+}
+#drop-area.busy {
+  opacity: 0.6;
+}
+#add-files {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  box-shadow: none;
+  line-height: 1.25;
+  text-align: left;
+  translate: 0;
+}
+#add-files svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#add-files .up {
+  transition: transform 0.35s var(--spring);
+}
+#drop-area:hover .up {
+  transform: translateY(-3px);
+}
+#drop-area.over .up {
+  animation: hop 0.6s var(--ease) infinite alternate;
+}
+@keyframes hop {
+  to {
+    transform: translateY(-6px);
+  }
+}
+#add-files b {
+  display: block;
+  font-weight: 600;
+}
+#add-files small {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+#files {
+  display: flex;
+  gap: 8px;
+}
+#files:empty {
+  display: none;
+}
+#files figure {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  margin: 0;
+  animation: rise 0.4s var(--ease);
+}
+#files img {
+  max-width: 120px;
+  height: 40px;
+  padding: 3px 6px;
+  border: 1px solid #8885;
+  border-radius: 7px;
+  background: var(--card);
+  object-fit: contain;
+}
+#files figcaption {
+  color: var(--soft);
+  font-size: 13px;
+}
+#files .remove {
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  width: 26px;
+  min-height: 26px;
+  padding: 0;
+  background: var(--page);
+  font-size: 16px;
+  line-height: 1;
+}
+#files .use-as-logo {
+  min-height: 24px;
+  padding: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 620px) {
+  #website-row {
+    flex-wrap: wrap;
+    padding: 5px 8px 8px 16px;
+  }
+  #website {
+    flex: 1 1 calc(100% - 40px);
+  }
+  #choose-reader,
+  #look-up {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 10px;
+  }
+  #drop-area.has {
+    flex-direction: column;
+  }
+  #files {
+    flex-wrap: wrap;
+    padding: 4px 6px;
+  }
+}
+@media (min-width: 901px) {
+  #add-files {
+    min-height: 52px;
+  }
+  #add-files b {
+    font-size: 16.5px;
+  }
+}

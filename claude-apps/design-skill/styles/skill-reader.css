@@ -1,0 +1,205 @@
+/* "Look inside your skill": the files on the left, the open one on the right. */
+#skill-reader {
+  display: grid;
+  gap: 1.2rem;
+  scroll-margin-top: 16px;
+}
+#reader-panes {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #8885;
+  border-radius: 20px;
+}
+
+#file-tree {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 18px 12px;
+  background: var(--field);
+}
+#file-tree > div {
+  display: grid;
+  gap: 2px;
+}
+#file-tree > div > .small {
+  padding: 0 12px;
+}
+#file-tree button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.3rem 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  translate: 0;
+}
+@media (hover: hover) {
+  #file-tree button {
+    transition:
+      padding 0.25s var(--ease),
+      background-color 0.2s;
+  }
+  #file-tree button:hover {
+    padding-left: 18px;
+    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    color: var(--ink);
+  }
+}
+#file-tree button[aria-current] {
+  background: var(--page);
+  font-weight: 600;
+}
+#file-tree .badge {
+  padding: 0.15rem 0.55rem;
+  background: var(--button);
+  color: var(--on-button);
+  font-size: 12px;
+}
+#file-tree .writing {
+  background: var(--lime);
+  color: var(--forest);
+  animation: breathe 1s ease-in-out infinite alternate;
+}
+
+/* The page takes the height of the list and scrolls by itself. */
+#file-page {
+  --space: clamp(18px, 2.4vw, 34px);
+  height: 0;
+  min-height: 100%;
+  padding: var(--space);
+  overflow: auto;
+}
+#file-page .head {
+  position: sticky;
+  z-index: 1;
+  top: calc(-1 * var(--space));
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: -10px;
+  margin-bottom: 20px;
+  padding-top: 10px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #8884;
+  background: var(--page);
+}
+#download-skill-again {
+  white-space: nowrap;
+}
+
+/* A file as text. Its headings start at h4: the page has others above them. */
+#file-body {
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+#file-body > * {
+  animation: appear 0.32s var(--ease) both;
+}
+#file-body.live > * {
+  animation: none;
+}
+#file-body > * + * {
+  margin-top: 0.8rem;
+}
+#file-body :is(h4, h5, h6) {
+  margin-bottom: 0;
+}
+#file-body h4.h1 {
+  font-size: 1.7rem;
+}
+#file-body .h2 {
+  margin-top: 1.8rem;
+  font-size: 1.2rem;
+}
+#file-body .h3 {
+  margin-top: 1.3rem;
+  font-size: 1.05rem;
+}
+#file-body :is(ul, ol) {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.3rem;
+}
+#file-body pre {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--field);
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#file-body code {
+  padding: 0.1em 0.35em;
+  border-radius: 5px;
+  background: var(--field);
+}
+#file-body .plain {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+}
+#file-body .table {
+  overflow: auto;
+}
+#file-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#file-body :is(th, td) {
+  padding: 0.55rem 0.8rem 0.55rem 0;
+  border-bottom: 1px solid #8884;
+  text-align: left;
+  vertical-align: top;
+}
+#file-body .preview {
+  max-width: 640px;
+}
+@media (hover: hover) {
+  #file-body .preview:hover {
+    translate: 0 -3px;
+  }
+}
+.logo-view {
+  display: grid;
+  place-items: center;
+  padding: 48px 32px;
+  border: 1px solid #8885;
+  border-radius: 16px;
+}
+.logo-view img {
+  max-width: min(100%, 360px);
+  max-height: 180px;
+}
+
+@media (max-width: 900px) {
+  #reader-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  #file-tree {
+    max-height: 300px;
+    overflow: auto;
+  }
+  #file-page {
+    height: auto;
+    min-height: 0;
+    max-height: 80vh;
+  }
+  #file-page .head {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,38 @@
+/* The look of Atlas: cream paper, forest ink, lime, Quicksand and Inter, and tiles with an ink
+   edge and a hard shadow. Every colour has a light and a dark value. */
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#f9f6eb, #02130c);
+  --card: light-dark(#fefdfa, #072118);
+  --field: light-dark(#f1eddd, #051c13);
+  --ink: light-dark(#071e15, #f1efe4);
+  --heading: light-dark(#001910, #f1efe4);
+  --soft: light-dark(#3e5249, #bbc0af);
+  --line: light-dark(#dbdccd, #1c332a);
+  --edge: light-dark(#001910, #416455);
+  --button: light-dark(#002b1d, #c9f757);
+  --on-button: light-dark(#f9f6eb, #001910);
+  --error: light-dark(#9a3420, #ffab93);
+  --success: light-dark(#007a52, #6ed889);
+  --focus: #ffc22e;
+
+  /* The same in light and dark. */
+  --forest: #001910;
+  --deep-green: #002b1d;
+  --cream: #f9f6eb;
+  --lime: #c9f757;
+
+  --display-font: "Quicksand", ui-rounded, system-ui, sans-serif;
+  --hard-shadow: 4px 5px 0 var(--edge);
+  --tile-shadow: 0 0 0 2.5px var(--edge), 5px 6px 0 2px var(--edge);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

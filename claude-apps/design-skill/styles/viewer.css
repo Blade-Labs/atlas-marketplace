@@ -1,0 +1,73 @@
+/* One design at full size, with a clear sheet on top to point at its parts. */
+#viewer {
+  position: fixed;
+  z-index: 9;
+  inset: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--page);
+  color: inherit;
+}
+#viewer[open] {
+  display: grid;
+  animation: open 0.34s var(--ease);
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+#viewer header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem max(16px, 2vw);
+  border-bottom: 1px solid var(--line);
+}
+#viewer-stage {
+  position: relative;
+  overflow: auto;
+  background: var(--field);
+}
+#viewer-stage iframe {
+  position: absolute;
+  top: 0;
+  border: 0;
+  background: #fff;
+  transform-origin: 0 0;
+}
+#viewer-comment {
+  padding: 10px 14px;
+}
+#viewer-comment:empty {
+  display: none;
+}
+
+.sheet {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+.trying .sheet {
+  display: none;
+}
+.mark {
+  position: absolute;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 3px #2563eb,
+    0 0 0 5px #fff;
+  pointer-events: none;
+}
+.mark.picked {
+  background: #2563eb22;
+}

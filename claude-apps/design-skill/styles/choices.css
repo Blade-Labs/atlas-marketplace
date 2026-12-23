@@ -1,0 +1,233 @@
+/* The cards to choose from. #choices has the name of the step and of the piece as classes. */
+#choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 30px);
+}
+#choices.layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#choices.design {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  animation: rise 0.55s var(--ease) both;
+}
+.choice:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.choice:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.choice:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.choice:nth-child(5) {
+  animation-delay: 0.24s;
+}
+.choice:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+.caption {
+  display: grid;
+  gap: 0.3rem;
+}
+.caption h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.7rem;
+}
+.caption .badge {
+  position: absolute;
+  z-index: 2;
+  top: -17px;
+  left: 14px;
+  box-shadow: 0 0 0 2px var(--forest);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#choices .preview {
+  border-radius: 14px;
+}
+#choices .preview:has(> .waiting) {
+  background: var(--field);
+}
+#choices .waiting {
+  background: linear-gradient(
+      100deg,
+      transparent 35%,
+      color-mix(in srgb, var(--card) 80%, transparent) 50%,
+      transparent 65%
+    )
+    0/220% 100%;
+}
+#choices .on .preview {
+  outline: 0;
+  box-shadow: var(--tile-shadow);
+  animation: chosen 0.45s var(--spring);
+}
+@keyframes chosen {
+  40% {
+    scale: 0.975;
+  }
+}
+@media (hover: hover) {
+  #choices .preview:not(.idle):hover {
+    box-shadow: var(--tile-shadow);
+  }
+}
+
+/* Nobody works on it yet: the icon of the step stands in its place. */
+#choices .idle {
+  box-shadow: none;
+  cursor: default;
+}
+#choices .idle .waiting {
+  justify-items: center;
+  gap: 16px;
+  background: none;
+  color: var(--soft);
+}
+#choices .idle .waiting::before {
+  width: 58px;
+  height: 58px;
+  border: 2.5px solid var(--forest);
+  border-radius: 16px;
+  background: var(--step-icon) center/30px no-repeat var(--step-colour);
+  box-shadow: var(--hard-shadow);
+  content: "";
+  rotate: -5deg;
+}
+#choices .choice:nth-child(even) .idle .waiting::before {
+  rotate: 4deg;
+}
+#choices.layout {
+  --step-colour: var(--layout-colour);
+  --step-icon: var(--layout-icon);
+}
+#choices.design {
+  --step-colour: var(--design-colour);
+  --step-icon: var(--design-icon);
+}
+
+/* The one design fills the screen. The shape comes from the page as a style, so it has to be
+   overruled here. */
+#choices.design:not(.pdf) .preview {
+  height: min(78vh, 900px);
+  aspect-ratio: auto !important;
+}
+#choices.design.pdf {
+  max-width: 760px;
+}
+@media (hover: hover) {
+  #choices.design .preview:hover {
+    translate: 0 -3px;
+  }
+}
+
+@media (max-width: 900px) {
+  #choices.theme {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  #choices:is(.theme, .layout) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On a wide screen src/ui/fit.js gives the cards the width at which all of them can be seen. */
+@media (min-width: 901px) {
+  #choices:is(.theme, .layout) {
+    grid-template-columns: repeat(
+      var(--columns, 3),
+      minmax(0, var(--choice-width, 1fr))
+    );
+    justify-content: center;
+    gap: 24px;
+  }
+  #choices.layout {
+    --columns: 2;
+  }
+  #choices.layout.pdf {
+    --columns: var(--count);
+  }
+  #choices.design:not(.pdf) .preview {
+    height: var(--design-height, 70vh);
+  }
+  #choices.design.pdf {
+    justify-items: center;
+    max-width: none;
+  }
+  #choices.design.pdf .preview {
+    width: calc(var(--design-height, 70vh) * 794 / 1123);
+  }
+
+  #choices:is(.theme, .layout) .choice {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  #choices .preview {
+    grid-column: 1/-1;
+  }
+  .choice .row {
+    align-self: start;
+  }
+  .caption {
+    gap: 1px;
+  }
+  .caption h3 {
+    flex-wrap: nowrap;
+    font-size: 1.12rem;
+    white-space: nowrap;
+  }
+  .caption .badge {
+    top: -9px;
+    right: 14px;
+    left: auto;
+  }
+  .caption p {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 15px;
+    line-height: 1.35;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  /* A layout has its button beside the name and its reason below both. */
+  #choices.layout .choice {
+    gap: 4px 10px;
+  }
+  .layout .caption {
+    display: contents;
+  }
+  .layout .caption h3 {
+    display: block;
+    align-self: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .layout .caption p {
+    grid-row: 3;
+    grid-column: 1/-1;
+  }
+  .layout .choice .row {
+    grid-row: 2;
+    grid-column: 2;
+    align-self: center;
+  }
+  .layout .choice .row button {
+    min-height: 38px;
+    padding: 0.2rem 1rem;
+    font-size: 15px;
+  }
+}

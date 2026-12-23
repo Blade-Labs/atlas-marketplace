@@ -1,0 +1,13 @@
+# The website has its own style.
+/page/
+/*.md
+/package-lock.json
+/.github/
+
+# These texts are saved with the user's work exactly as they are here.
+claude-apps/*/skill/
+claude-apps/*/folder/
+
+claude-apps/*/brand/
+claude-apps/*/examples/
+claude-apps/*/fonts/
