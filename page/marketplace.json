@@ -1,0 +1,7 @@
+[
+  { "app": "design-skill", "size": "large", "colour": "lime" },
+  { "soon": "Writing", "summary": "Sounds like you, not like AI.", "keeps": "Writing skill", "art": "writing", "colour": "mint" },
+  { "soon": "Reports", "summary": "The answer first, then the proof.", "keeps": "Report skill", "art": "report", "colour": "lilac" },
+  { "soon": "Your business", "summary": "Stop explaining it in every chat.", "keeps": "Company file", "art": "business", "colour": "sky" },
+  { "invite": true }
+]
