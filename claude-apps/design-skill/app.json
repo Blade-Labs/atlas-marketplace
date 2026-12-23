@@ -1,0 +1,11 @@
+{
+  "id": "design-skill",
+  "name": "Design",
+  "category": "Design",
+  "summary": "Make a website, deck or PDF with Claude. Pick what you like, and it learns your taste.",
+  "keeps": ["Design skill", "Website, deck or PDF"],
+  "maker": { "name": "Blade Labs", "url": "https://bladelabs.io" },
+  "pictures": ["examples/web-payroll.jpg", "examples/deck-chart.jpg", "examples/pdf-dark.jpg"],
+  "address": "https://claude.ai/artifact/Ue1Hu5SYmeAewqw3d4tG1u",
+  "added": "2026-12-23"
+}
