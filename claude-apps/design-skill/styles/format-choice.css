@@ -1,0 +1,91 @@
+/* What the user needs: three choices, with a plate that slides under the chosen one. */
+.format-choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.format-choice legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 500;
+}
+.segments {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--field);
+  isolation: isolate;
+}
+.segments::before {
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 16px) / 3);
+  border-radius: 11px;
+  background: light-dark(#fefdfa, #1f4536);
+  box-shadow:
+    0 0 0 1px light-dark(#dbdccd, #416455),
+    0 1px 3px #00191024;
+  content: "";
+  transition: translate 0.42s var(--spring);
+}
+.segments:has(label:nth-of-type(2) :checked)::before {
+  translate: calc(100% + 4px);
+}
+.segments:has(label:nth-of-type(3) :checked)::before {
+  translate: calc(200% + 8px);
+}
+.segments label {
+  position: relative;
+  display: block;
+}
+.segments input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.segments span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.4rem 0.5rem;
+  border-radius: 11px;
+  color: var(--soft);
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+}
+.segments svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.segments input:is(:hover, :checked) + span {
+  color: var(--ink);
+}
+.segments input:checked + span svg {
+  transform: scale(1.14);
+}
+.segments input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .segments input:hover + span svg {
+    transform: translateY(-2px);
+  }
+}

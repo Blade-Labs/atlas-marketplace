@@ -1,0 +1,123 @@
+/* A design in a frame that opens when it is pressed. */
+.preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: var(--field);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 18px 44px #0b2b261f;
+}
+.preview iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  background: #fff;
+  transform-origin: 0 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+/* A light passes over it while Claude works, and a dot stands for the drawing hand. */
+.preview .waiting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.8rem;
+  padding: 1.5rem;
+  font-weight: 500;
+  text-align: center;
+}
+.preview:has(.waiting)::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--ink) 9%, transparent) 50%,
+      transparent 70%
+    )
+    0/220% 100%;
+  content: "";
+  animation: sweep 1.7s linear infinite;
+}
+@keyframes sweep {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+.preview.drawing::after {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--focus);
+  box-shadow: 0 0 0 3px #111312;
+  content: "";
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.25;
+  }
+}
+
+.open-label {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 99px;
+  background: #13201ee8;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+}
+.hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  padding: 0.55rem 1.15rem;
+  border-radius: 99px;
+  background: #111312;
+  box-shadow:
+    0 8px 24px #0005,
+    0 0 0 1px #fff3;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 12px;
+  transition:
+    opacity 0.2s,
+    translate 0.32s var(--spring);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .preview:hover {
+    box-shadow:
+      0 0 0 2px var(--glow, var(--ink)),
+      0 30px 70px color-mix(in srgb, var(--glow, #0b2b26) 34%, transparent);
+    translate: 0 -6px;
+  }
+  .preview:is(:hover, :focus-visible) .hint {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  .preview:hover .open-label {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,85 @@
+/* The line where the user says what they want instead. It stays at the bottom of the screen. */
+#comment-dock {
+  position: sticky;
+  z-index: 5;
+  bottom: 14px;
+  margin-top: 1.8rem;
+}
+#comment-form {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #8886;
+  border-radius: 22px;
+  background: var(--page);
+  box-shadow: 0 14px 44px #0003;
+  animation: slide-up 0.5s var(--ease);
+}
+#comment-form:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 18px 60px #0000004d;
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+#comment-form .line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#comment-form button {
+  min-height: 48px;
+  white-space: nowrap;
+}
+#comment {
+  flex: 1;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  font-size: 17px;
+}
+#comment:focus-visible {
+  outline: 0;
+}
+#part {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 14px;
+  border-radius: 12px;
+  background: var(--field);
+}
+#part-name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 620px) {
+  #comment-form .line {
+    flex-wrap: wrap;
+  }
+  #comment {
+    flex-basis: 100%;
+  }
+  #point {
+    flex: 1;
+  }
+  #work.pairing #comment-form .line {
+    flex-wrap: nowrap;
+  }
+  #work.pairing #comment {
+    flex-basis: 0;
+  }
+}
+@media (min-width: 901px) {
+  #comment-dock {
+    margin-top: 20px;
+  }
+}

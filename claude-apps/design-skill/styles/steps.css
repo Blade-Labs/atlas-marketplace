@@ -1,0 +1,208 @@
+/* The five steps at the top: a tile for each, with a small sign for what it is doing. */
+#steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 2vw, 24px) max(5vw, 16px) 0;
+}
+#steps ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  max-width: 1320px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#steps button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 0.3rem 0.8rem 0.3rem 0.4rem;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  box-shadow: none;
+  color: var(--soft);
+  line-height: 1.15;
+  text-align: left;
+  translate: 0;
+}
+#steps :is(.can, .now) button {
+  color: var(--ink);
+}
+#steps .now button {
+  font-weight: 600;
+}
+#steps b {
+  display: block;
+  font-weight: inherit;
+}
+#steps .now b {
+  font-weight: 700;
+}
+#steps small {
+  display: block;
+  color: var(--soft);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#steps .new small {
+  color: var(--success);
+  font-weight: 600;
+}
+#steps .bad small {
+  color: var(--error);
+}
+
+/* The tile. Its icon is a mask, so it can take any colour. */
+#steps .state {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid color-mix(in srgb, var(--edge) 34%, transparent);
+  border-radius: 10px;
+  background: var(--card);
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+#steps .state::before {
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  mask: var(--step-icon) center/contain no-repeat;
+  opacity: 0.55;
+  content: "";
+}
+#steps [data-step="start"] {
+  --step-colour: var(--start-colour);
+  --step-icon: var(--start-icon);
+}
+#steps [data-step="theme"] {
+  --step-colour: var(--theme-colour);
+  --step-icon: var(--theme-icon);
+}
+#steps [data-step="layout"] {
+  --step-colour: var(--layout-colour);
+  --step-icon: var(--layout-icon);
+}
+#steps [data-step="design"] {
+  --step-colour: var(--design-colour);
+  --step-icon: var(--design-icon);
+}
+#steps [data-step="skill"] {
+  --step-colour: var(--skill-colour);
+  --step-icon: var(--skill-icon);
+}
+#steps :is(.now, .done, .busy, .new) .state {
+  border-color: var(--forest);
+  background: var(--step-colour);
+}
+#steps :is(.now, .done, .busy, .new) .state::before {
+  background: var(--forest);
+  opacity: 1;
+}
+#steps .now .state {
+  box-shadow: 3px 3px 0 var(--edge);
+  translate: -1px -1px;
+}
+@media (hover: hover) {
+  #steps button:hover .state {
+    border-color: var(--forest);
+    background: var(--step-colour);
+    box-shadow: 3px 4px 0 var(--edge);
+    translate: -1px -2px;
+  }
+  #steps button:hover .state::before {
+    background: var(--forest);
+    opacity: 1;
+  }
+}
+
+/* The sign in its corner. A step can be done and busy at once: the later rule wins. */
+#steps .state::after {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+#steps .done .state::after {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--page);
+  background: var(--tick-icon) center/12px no-repeat var(--deep-green);
+  content: "";
+}
+#steps .busy .state::after {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #2f6b50;
+  border-top-color: var(--lime);
+  background: var(--deep-green);
+  box-shadow: 0 0 0 2px var(--page);
+  content: "";
+  animation: turn 0.9s linear infinite;
+}
+#steps .new .state::after {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--page);
+  background: #08a14c;
+  content: "";
+}
+#steps .bad .state::after {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: #ce2a29;
+  color: #fff;
+  font:
+    700 12px/18px "Inter",
+    sans-serif;
+  content: "!";
+}
+#steps .done.bad .state::after {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--page);
+}
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 620px) {
+  #steps ol {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    width: 100%;
+  }
+  #steps button {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 6px 0;
+    font-size: 13px;
+    text-align: center;
+  }
+  #steps small {
+    font-size: 11px;
+    white-space: normal;
+  }
+}
