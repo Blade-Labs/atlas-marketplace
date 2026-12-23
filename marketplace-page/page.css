@@ -5,7 +5,7 @@ h1,h2,h3{font-family:var(--q);font-weight:700;letter-spacing:-.03em;line-height:
 header,main,footer{max-width:1440px;margin:auto;padding-inline:clamp(20px,4vw,56px)}
 header{display:flex;align-items:center;justify-content:space-between;height:80px}.by{display:flex;align-items:center;gap:10px;text-decoration:none}.by em{font-style:normal;color:var(--soft);font-size:15px}.by .lock{height:30px;width:auto}.blade svg{height:14px;width:auto;display:block}.lock .word{fill:var(--ink)}
 .left-sheet,.right-sheet{transform-box:fill-box;transform-origin:50% 100%;transition:transform .2s cubic-bezier(0,0,.2,1)}@media(hover:hover){.by:hover .left-sheet,.end:hover .left-sheet{transform:rotate(-10deg) translateX(-3px)}.by:hover .right-sheet,.end:hover .right-sheet{transform:rotate(10deg) translateX(3px)}}
-nav{display:flex;align-items:center;gap:22px;font-weight:600}nav a:first-child{text-decoration:none}nav a:first-child:hover{text-decoration:underline;text-underline-offset:4px}
+nav{display:flex;align-items:center;gap:22px;font-weight:600}nav a:not(.btn){text-decoration:none}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;white-space:nowrap;transition:translate .2s var(--glide),box-shadow .2s}.btn.lime{background:#c9f757;color:#001910}.btn.go{background:light-dark(#002b1d,#c9f757);color:light-dark(#f9f6eb,#001910)}
 .ic{width:20px;height:20px;fill:none;stroke:light-dark(#c9f757,#001910);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s var(--glide)}
 .top{display:flex;align-items:end;justify-content:space-between;gap:32px;padding-block:clamp(12px,2.4vw,32px) 26px}h1{font-size:clamp(2.3rem,4.4vw,3.9rem);line-height:1}.top p{max-width:58ch;margin-top:14px;color:var(--soft);font-size:18px}
@@ -37,6 +37,11 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:14px}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.top{flex-direction:column;align-items:start}.end{grid-template-columns:1fr}.end .btn{justify-self:start}}
 @media(max-width:620px){header{height:68px}.blade,.by em{display:none}.grid,.grid[data-f]{grid-template-columns:1fr}.main{grid-column:auto}.main .art,.grid[data-f=design] .art{min-height:230px}.body{flex-direction:column;align-items:stretch}.btn.go{justify-content:center}.how ol{grid-template-columns:1fr}.seg{width:100%}.seg button{flex:1;padding:11px 4px}.top p{font-size:17px}.end{padding:28px 24px;gap:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.by b{font:700 25px/1 var(--q);letter-spacing:-.045em;margin-left:-3px}@media(max-width:620px){.by b{font-size:21px}.by .lock{height:26px}nav a:first-child{display:none}}
+.by b{position:relative;top:-.75px;font:700 24.3px/1 var(--q);letter-spacing:-.045em;margin-left:-3px}@media(max-width:620px){.by b{font-size:21px;top:-.5px}.by .lock{height:26px}nav a:not(.btn){display:none}}
 @media(min-width:621px){.grid[data-f=design] .p1{width:43%;left:4%;top:9%}.grid[data-f=design] .p2{width:30%;left:auto;right:21%;top:38%}.grid[data-f=design] .p3{width:18%;right:3%;top:8%}}
 .free{display:inline-block;background:#c9f757;color:#001910;border:2px solid #001910;border-radius:9px;box-shadow:2px 3px 0 var(--edge);padding:1px 10px;margin-right:4px;font:700 17px/1.45 var(--q);rotate:-2deg}
+.by em{position:relative;top:2.75px}.blade{position:relative;top:2px}
+.add{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;margin-top:36px;padding:24px 28px;border:2.5px dashed var(--edge);border-radius:26px}.add h2{font-size:26px}.add p{color:var(--soft);margin-top:4px;max-width:66ch}
+.plus{display:grid;place-items:center;width:60px;height:60px;border:2.5px solid #001910;border-radius:18px;box-shadow:3px 4px 0 var(--edge);transition:rotate .3s var(--glide)}.plus svg{width:28px;fill:none;stroke:#001910;stroke-width:3;stroke-linecap:round}.btn.line{border:2.5px solid var(--edge);background:var(--card)}
+@media(hover:hover){.add:hover .plus{rotate:90deg}.btn.line:hover{translate:0 -2px;box-shadow:3px 4px 0 var(--edge)}}
+@media(max-width:820px){.add{grid-template-columns:1fr;padding:22px;gap:16px}.add .btn{justify-content:center}}
