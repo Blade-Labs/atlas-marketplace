@@ -1,0 +1,44 @@
+{
+  "id": "design-skill",
+  "name": "Design",
+  "category": "Design",
+  "summary": "Make a website, deck or PDF with Claude. Pick what you like, and it learns your taste.",
+  "keeps": ["Design skill", "Website, deck or PDF"],
+  "maker": {
+    "name": "Blade Labs",
+    "url": "https://bladelabs.io"
+  },
+  "pictures": [
+    "examples/web-payroll.jpg",
+    "examples/deck-chart.jpg",
+    "examples/pdf-dark.jpg"
+  ],
+  "address": "https://claude.ai/artifact/Ue1Hu5SYmeAewqw3d4tG1u",
+  "added": "2026-12-23",
+  "permissions": [
+    {
+      "name": "Claude",
+      "why": "Designs with the user's own Claude, looks at the pictures they add and searches the web for their business."
+    },
+    {
+      "name": "Downloads",
+      "why": "Gives the user the design, the skill and the folder as files."
+    },
+    {
+      "name": "Firecrawl, Jina or Exa",
+      "why": "Opens the user's website, if they connect one of them. Its pictures and logo are fetched through images.weserv.nl."
+    },
+    {
+      "name": "Microsoft 365",
+      "why": "Saves the work to the user's OneDrive when they press the button."
+    },
+    {
+      "name": "Google Drive",
+      "why": "Saves the work to the user's Google Drive when they press the button."
+    },
+    {
+      "name": "Browser storage",
+      "why": "Keeps the work in this browser, so the user can come back to it."
+    }
+  ]
+}
