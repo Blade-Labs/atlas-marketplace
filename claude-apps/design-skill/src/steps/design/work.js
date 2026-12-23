@@ -2,6 +2,7 @@
 import { ask, askForLines, htmlFrom } from "../../claude/answers.js";
 import { claude } from "../../claude/connection.js";
 import { wasStopped } from "../../claude/errors.js";
+import { cleanHtml } from "../../clean-html.js";
 import { redraw } from "../../events.js";
 import { takePictures } from "../../export/snapshot.js";
 import { FORMATS } from "../../formats.js";
@@ -37,7 +38,7 @@ export async function makeDesign(format, change) {
       // A sheet of paper is seen as a whole: there is nothing to scroll along with.
       onText: drawWhileWriting(DESIGN_CARD, format !== "pdf", isOnPage),
     });
-    const html = htmlFrom(text);
+    const html = cleanHtml(htmlFrom(text));
     if (!html) throw { code: "upstream_error" };
     state.html[format] = await checkDesign(format, html);
     if (current) state.before[format] = current;
@@ -182,9 +183,9 @@ function switchTheme(id) {
   state.theme = { ...theme };
 }
 
-/** Replaces one exact piece of a design. Null if the piece is not there exactly once. */
+/** Replaces one exact piece of a design. Nothing if the piece is not there exactly once. */
 export function replaceOnce(html, { find, replace }) {
-  if (!find || typeof replace !== "string") return null;
+  if (!find || typeof replace !== "string") return "";
   const parts = html.split(find);
-  return parts.length === 2 ? parts.join(replace) : null;
+  return parts.length === 2 ? cleanHtml(parts.join(replace)) : "";
 }

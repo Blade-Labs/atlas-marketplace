@@ -1,5 +1,6 @@
 // Everything the app knows. `state` is saved in the browser after each step,
 // `session` lasts until the page is closed.
+import { cleanHtml } from "./clean-html.js";
 import { oneLine } from "./text.js";
 
 /** Users have work saved under this name and in this shape: change neither without a migration. */
@@ -162,6 +163,11 @@ function load() {
 function repair(saved) {
   const hasDrawnLayout = () =>
     saved.layouts[saved.format]?.some((layout) => layout.html);
+  // Designs were not always cleaned before they were saved.
+  for (const designs of [saved.html, saved.before]) {
+    for (const piece of Object.keys(designs))
+      designs[piece] = cleanHtml(designs[piece] || "");
+  }
   if (saved.view === "theme" && !saved.themes.length && !saved.pairing)
     saved.view = "start";
   if (saved.view === "design" && !saved.html[saved.format]) {

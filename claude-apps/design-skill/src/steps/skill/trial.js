@@ -1,6 +1,7 @@
 // "Does it work?": a fresh Claude gets only the skill and makes something with it.
 import { ask, htmlFrom } from "../../claude/answers.js";
 import { runJob, runningJob } from "../../claude/jobs.js";
+import { cleanHtml } from "../../clean-html.js";
 import { guides } from "../../export/guides.js";
 import { skillFiles } from "../../export/skill-files.js";
 import { withLogo } from "../../logo/placing.js";
@@ -75,7 +76,7 @@ async function tryOut() {
       onText: showSoFar,
     },
   );
-  const html = htmlFrom(text);
+  const html = cleanHtml(htmlFrom(text));
   if (!html) throw { code: "upstream_error" };
   state.trial = withTheirLogo(html);
   showDesign(preview, state.trial);

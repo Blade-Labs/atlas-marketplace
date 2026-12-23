@@ -3,6 +3,7 @@ import { ask, askForLines, htmlFrom } from "../../claude/answers.js";
 import { inPlainWords, wasStopped } from "../../claude/errors.js";
 import { reportFailure, runningJob } from "../../claude/jobs.js";
 import { RANK } from "../../claude/queue.js";
+import { cleanHtml } from "../../clean-html.js";
 import { redraw } from "../../events.js";
 import { layoutsPrompt } from "../../prompts/layouts.js";
 import { previewPrompt } from "../../prompts/preview.js";
@@ -75,7 +76,7 @@ export async function drawPreview(format, layout) {
       rank: RANK.preview,
       onText: drawWhileWriting(layout.id, false),
     });
-    layout.html = htmlFrom(text);
+    layout.html = cleanHtml(htmlFrom(text));
     if (!layout.html) throw { code: "upstream_error" };
   } catch (error) {
     layout.failed = true;
