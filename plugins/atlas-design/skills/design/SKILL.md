@@ -15,6 +15,8 @@ Open the user's website, first with a browser tool if you have one, otherwise by
 
 Collect the logo, exact colours and how much of the page each covers, typefaces, their own sentences, the product and what it looks like at work, any character or picture they already use. Read [brand.md](references/brand.md) for how to collect them and what to do when you could only read text.
 
+Open the pages behind the first page too: product, prices, single items. The true examples and numbers are there.
+
 Say plainly what you could not see.
 
 Then decide what the site is for you:
@@ -23,26 +25,19 @@ Then decide what the site is for you:
 - **Give them a new look.** They say they don't like their site, ask for something fresh, or have no site. The site then tells you only what the business does, for whom, and in which words. Its colours, typefaces, pictures and layout are what they came to leave. Follow [new-look.md](references/new-look.md).
 - **You can't tell.** Don't ask. Make the first idea a much better version of what they have, and the other two a new look. Their pick is the answer.
 
-## 2. Work out the job
+## 2. Work out the job and the layout
 
-Before any idea, decide what this page, deck or one-pager is for, following [job.md](references/job.md): who opens it, what they came to get done, what they must see and in which order. The job chooses the layout. A marketplace, one product, a hotel and an investor deck each need a different first screen.
+Before any idea, think it through with [job.md](references/job.md): who opens this, what they came to get done, and which layout does that best. You choose the layout, by reasoning about this visitor, and never by habit.
 
-Tell the user in a few lines what they do, what the visitor comes to do, what the first screen must therefore show, and whether you keep or replace the look.
+Tell the user in a few lines what they do, what the visitor comes to do, what the first screen therefore shows, and whether you keep or replace the look.
 
 ## 3. Three ideas
 
-All three do the same job for the visitor. Think of twelve ideas, one sentence each, drop those that get in the way of the job, and keep the best three. An idea is the one thing a visitor would still remember tomorrow. If the sentence describes a layout, it is not an idea yet.
+All three do the same job for the visitor. Think of twelve ideas, one sentence each, drop those that get in the way of the job, and keep the best three. An idea is the one thing a visitor would still remember tomorrow. It lives in the thing they came for, not in front of it.
 
-When you keep the look, all three belong unmistakably to this company. With a new look, each is its own complete world. Either way they differ in what leads.
+When you keep the look, all three belong unmistakably to this company. With a new look, each is its own complete world. People came for something they can use tomorrow, not for three posters.
 
-For one product, a service, a place or a deck, choose from:
-- a real moment from the product, made huge;
-- one familiar object, changed in one surprising way that tells the promise;
-- the thing itself or its place, as a whole scene.
-
-For a marketplace, shop, catalogue or gallery, nothing leads but the cards. All three ideas show the same full grid, one card for every item, and differ in what a card is: what it is made of, what its picture shows, its type and colour.
-
-Take the layout from the job, not from the idea. People came for something they can use tomorrow, not for three posters.
+Before you show them, look at each on a computer and a phone and do the five-second check in [job.md](references/job.md). If one fails, change it.
 
 Build the first screen of each, following [build.md](references/build.md). Put the three in one artifact, large, one under the other, each with its number, its name and its idea in one sentence. Ask which one, and what they would change. Any answer is fine: "2, but calmer".
 

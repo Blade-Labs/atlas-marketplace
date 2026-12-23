@@ -1,47 +1,39 @@
-# Work out the job before the look
+# Work out the job, then find the layout
 
-A layout is good when it helps somebody do what they came for. Decide this first, in writing, before any idea.
+No list of page types is given here on purpose. Every business has its own job to do, and the layout comes out of thinking that through.
 
-## Five answers
+## The job
 
-1. **What are we making?** A page, a deck, a one-pager. For what: one product, a marketplace, a service, a place, an event, a person's work?
-2. **Who opens it, and what happened just before?** From a search, a friend's link, an advert, handed over in a meeting, already a customer?
-3. **What did they come to get done?** Write it as: "When ___, I want to ___, so that I can ___." Use the visitor's life, not the company's wishes.
-4. **What must they see, in which order, before they say yes?** Write their questions in their own words, three to five. The order of those questions is the order of the page.
-5. **What is the one action, and what makes them hesitate?** Answer the hesitation next to the action.
+Write down, before any idea:
 
-If the owner's wish and the visitor's job differ, design for the visitor and say so.
+1. **Who opens this, and what happened just before?** A search, a friend's link, an advert, a sheet of paper put in their hand?
+2. **What did they come to get done?** "When ___, I want to ___, so that I can ___." Take it from the visitor's life, not from the company's wishes. If the two differ, design for the visitor and tell the user.
+3. **What must they see before they say yes,** as three to five questions in their own words, in the order they would ask them?
+4. **What is the one action,** and what makes them hesitate?
+5. **How will it be used?** Read or scanned, once or every week, on a phone, printed, shown on a wall, passed on without you there?
 
-Tell the user the result in two sentences: what the page is for and what its first screen must therefore do. They can correct you while you work. Do not wait for an answer.
+## The principle
 
-## The job chooses the layout
+**What people came for is the first screen.** Not a promise of it, not a picture about it, not a button that leads to it. Ask what that thing is here, and give it the space.
 
-These are starting points. The five answers win over the table.
+An opening headline with a picture and a button is one possible answer, right when people first need to understand something new. It is not where you start.
 
-| What it is | What the visitor came to do | The first screen must | Then |
-|---|---|---|---|
-| **One product** | understand it and judge if it is for them | say what it does and show it: the calm hero, or the product very large | how it works, proof, the main worry, action |
-| **Marketplace, shop, catalogue** | find the right thing among many, and trust it | be the cards. No hero: a slim strip with a headline, then an even grid with a card for every item | how it works in one row, how to add your own |
-| **Service, local business** | know if you do this, here, soon, and reach you | say what, where and when, with the way to book in sight | how it goes, prices or how pricing works, real work, contact |
-| **Place: hotel, restaurant, venue** | feel what it is like and check a date | a full scene of the place, with dates or booking | rooms or menu, getting there, practical facts |
-| **Event** | decide to go | what, when, where, who, and the ticket | programme, people, practical facts |
-| **Someone's work** | see if they are good | the work itself, large, almost no words | few chosen pieces, what they do, contact |
-| **Sign-up before launch** | see why to care now | one promise, one picture, one field or button | what they get and when. Keep it short |
-| **Pitch deck for investors** | decide if a second meeting is worth it | say the change you make, in one line, readable from the back | problem, what you built, proof, market, how you earn, team, what you ask. One point a slide |
-| **Sales deck** | see their own problem solved | name their problem, not your company | cost of leaving it, how it gets solved, a real case, next step |
-| **One-pager that gets handed over** | remember you and pass you on | be understood in five seconds at arm's length | what you do, for whom, proof, price or offer, one way to reach you. It must work printed and without you there |
+## Find the layout
 
-## When there are many things
+1. Think of the three or four best places, on screen or in real life, where people already do this job well, in any trade. What do they put first, and why does that work?
+2. Sketch at least four truly different layouts in a few words each: what is on the first screen, how much room each thing gets, what comes next.
+3. Walk through each one as the visitor. Count what stands between them and what they came for. Look for the place where they would hesitate or leave.
+4. Keep the layout that gets the job done soonest and leaves room for something worth remembering. Say why in one sentence. If your reason would fit any business, think again.
 
-Use this for marketplaces, shops, galleries and lists.
+The three ideas may share that layout or use different ones, as long as each does the job.
 
-- Real items are visible without scrolling, on the phone too. With up to about 20, show them all. With more, lead with groups and a search field.
-- Each item says what the visitor gets, in their words: the question it answers or the thing it makes, with a true example of the result. A name alone is not enough.
-- Each item has its own picture that shows what it is. No picture is used twice, and items can be told apart from across the room. They still belong to one family: same light, same angle, same ground.
-- One card for every item, all the same size, so that they can be compared. A featured item is the owner's decision, never yours.
-- Opening an item takes one press, and the whole card can be pressed.
-- The striking idea lives in the card: what it is made of, what its picture shows, how it answers a touch. It never becomes a hero above the cards.
+## The five-second check
 
-## Check the result
+Look at a picture of each first screen as somebody who knows nothing. In five seconds, can they say:
+- what this is, in plain words that are on the page, such as "a podcast" or "knife sharpening for restaurants";
+- whether it is for them;
+- which thing to choose, and what to press or do next?
 
-Give the picture of the first screen to fresh eyes for five seconds. Could the visitor say what this is, whether it is for them and what to press? Then walk through their questions in order. A beautiful page that fails this is not finished.
+A clever idea that hides one of these has to give way. Keep the idea and put the plain words next to it.
+
+Tell the user in two sentences what the visitor comes to do and what the first screen therefore shows. Do not wait for an answer.
