@@ -12,6 +12,7 @@ Name the one task of this screen, and how often it is done. Done every day: dens
 - Use the forms people know: list and detail, table, form, steps. Do not invent new controls.
 - Text at least 14 px in tables and 16 px in forms. Labels stand above their fields and stay there.
 - The accent marks what to press and what is selected, nothing else.
+- Hover, focus and press each show a small change, 150 to 250 ms. Things that appear or leave do it softly and quickly.
 - Buttons say what happens: "Send invoice", not "Submit".
 
 ## Every state

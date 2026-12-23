@@ -19,6 +19,7 @@ For a home page, a landing page, a shop or a catalogue.
 - Things that are equal to the visitor look equal: same card, same size, same facts in the same place.
 - Use the strong panel of the theme once or twice, where it matters most.
 - Body text 16 to 18 px, lines of 45 to 75 characters. Headings in clear steps, at most three sizes.
+- Let buttons, cards and links answer the hand: one soft change on hover and focus, 150 to 250 ms. Nothing loops, nothing hides until scrolled to, and reduced motion turns it off.
 - Phone: one column, no sideways scroll, buttons at least 44 px high, text at least 16 px.
 
 ## Deliver
