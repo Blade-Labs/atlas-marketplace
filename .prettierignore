@@ -1,13 +1,5 @@
-# The kinds of app that came before claude-apps/ keep their own style.
-/apps/
-/docs/
-/marketplace-page/
+# The website has its own style.
 /page/
-/publisher/
-/scripts/
-/tests/
-/verification/
-/web/
 /*.md
 /package-lock.json
 /.github/

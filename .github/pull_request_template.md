@@ -1,15 +1,12 @@
-## What job does this solve?
+**What the app does, and who it is for**
 
-Include listing ID, version, verified maker login, support route, change summary and any limitations.
+**What the user leaves with**
 
-## Evidence
+**Maker name to show**
 
-- [ ] One listing only, fictional inputs, exact Markdown and fresh-chat reuse evidence
-- [ ] I have redistribution rights and have named the proposed terms and all credits
-- [ ] Permission changes, host claims, failure cases and fallback described
-- [ ] Browser, keyboard, screen reader, zoom and human pilot checks listed with gaps
-- [ ] I included no private documents, credentials, personal information or executable submissions
-
-## Independent review
-
-Record the current head, preview digest, score, open issues and rollback version. Approval belongs in GitHub review on the exact tested commit.
+- [ ] Tried from the first screen to the saved file in my own Claude
+- [ ] A picture of the first screen and one finished result are attached
+- [ ] Every connector and outside address the app uses is listed here, with the reason
+- [ ] The code is readable: nothing minified or generated
+- [ ] Examples are invented, and I may share every picture, font and text
+- [ ] No keys, private data or tracking

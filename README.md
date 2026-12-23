@@ -23,8 +23,7 @@ Anyone may propose one. Start with [the guide](claude-apps/README.md).
 ## What is in this repository
 
 - `claude-apps/`: the apps that run in Claude.
-- `marketplace-page/`: the page that lists them. `python3 build.py` writes `index.html`.
-- `apps/`, `publisher/`, `web/` and `tests/`: an older kind of app that runs in the browser without Claude. See [the older browser apps](docs/older-apps.md).
+- `page/`: [the website](https://bladelabs.io/atlas/marketplace/) that lists them, and the file that decides what it shows.
 
 ## Licence
 
