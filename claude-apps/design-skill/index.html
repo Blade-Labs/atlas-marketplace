@@ -28,19 +28,25 @@ textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:
 textarea{resize:vertical;min-height:9.5rem}
 .row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
 
-#start .in{display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center}
+#start .in{display:grid;gap:clamp(24px,4vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start}
 #start form{display:grid;gap:1.15rem}
 #start h1+p{font-size:1.2rem;max-width:34rem}
 fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:.5rem;font-weight:500}
-.choice label{position:relative;display:inline-flex}
+.choice .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--field)}
+.choice label{position:relative;display:block}
 .choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.choice span{padding:.6rem 1.15rem;border-radius:99px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card)}
-.choice input:checked+span{background:var(--go);color:var(--goink);border-color:var(--go)}
-.choice input:focus-visible+span{outline:3px solid var(--pick);outline-offset:3px}
+.choice span{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.4rem .5rem;border-radius:11px;color:var(--soft);font-weight:500;text-align:center;line-height:1.15}
+.choice svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.choice input:hover+span{color:var(--ink)}
+.choice input:checked+span{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0003,0 0 0 1px var(--line)}
+.choice input:focus-visible+span{outline:3px solid var(--pick);outline-offset:2px}
+#addPics{padding-inline:0;text-align:left}
+#begin{min-height:60px;font-size:1.15rem;font-weight:600;padding-inline:1.8rem;justify-self:start;display:inline-flex;align-items:center;gap:.7rem}
+#begin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-#wall img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:8px;box-shadow:0 14px 34px #0b2b2633;display:block}
-#wall img:nth-child(1){grid-column:span 6;aspect-ratio:16/8.6}
-#wall img:nth-child(n+2){grid-column:span 3;aspect-ratio:16/9.6}
+#wall img{width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px #0000000f,0 14px 34px #0b2b2633;display:block;grid-column:span 3;aspect-ratio:var(--r);object-fit:cover;object-position:0 0;animation:in .45s both}
+#wall img:first-child{grid-column:span 6}
+#wall.pdf img,#wall.pdf img:first-child{grid-column:span 2;border-radius:3px}
 #wall p{grid-column:1/-1}
 #pics{display:flex;gap:.5rem;flex-wrap:wrap}#pics img{height:52px;border-radius:8px}
 
@@ -106,19 +112,18 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:.5rem;font-w
       <p>Tell Claude what you do, who comes and what you need. It works out what your visitors want, designs three versions, checks its own work, and turns your choices into a skill you keep.</p>
       <label for="brief" class="small" hidden>About you and your business</label>
       <textarea id="brief" aria-label="About you and your business" placeholder="We bake sourdough in a small shop in Oslo. My customers are neighbours who come on foot. I like old enamel signs and hate anything that looks like a startup."></textarea>
-      <fieldset class="choice"><legend>Design first</legend><div class="row">
-        <label><input type="radio" name="format" value="landing" checked><span>Website</span></label>
-        <label><input type="radio" name="format" value="deck"><span>Deck</span></label>
-        <label><input type="radio" name="format" value="pdf"><span>One-page PDF</span></label>
+      <div><button type="button" class="plain" id="addPics" hidden>Add screenshots of your website, a logo or a look you love</button>
+        <input type="file" id="file" multiple hidden><div id="pics"></div></div>
+      <fieldset class="choice"><legend>What do you need?</legend><div class="seg">
+        <label><input type="radio" name="format" value="landing" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01"/></svg>Website</span></label>
+        <label><input type="radio" name="format" value="deck"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg>Deck</span></label>
+        <label><input type="radio" name="format" value="pdf"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>PDF</span></label>
       </div></fieldset>
-      <div class="row"><button type="submit" class="go" id="begin">Design three looks</button>
-        <button type="button" class="plain" id="addPics" hidden>Add screenshots of your website, a logo or a look you love</button>
-        <input type="file" id="file" multiple hidden></div>
-      <div id="pics"></div>
+      <button type="submit" class="go" id="begin"><span id="beginText">Design three websites</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="say" id="startSay" role="status"></p>
       <p class="small soft" id="cost">Runs on your own Claude and uses your limits.</p>
     </form>
-    <div id="wall"><img src="examples/night-lights.jpg" alt="Website for a podcast about night workers: each episode is shown as the light that person works by"><img src="examples/shadow.jpg" alt="Website for a knife sharpener: one knife hangs on a kitchen wall and the missing ones have left their shadows"><img src="examples/tool-board.jpg" alt="The podcast again: six night workers shown as the tools they use"><img src="examples/jacket.jpg" alt="The podcast again: guests as stitched patches on a yellow work jacket"><img src="examples/lying-down.jpg" alt="The podcast again: the jobs stand upright while the letters of everyone else lie down"><p class="small soft">Made by Claude with this skill, for invented businesses.</p></div>
+    <div id="wall" aria-live="polite"></div>
   </div></div>
 </section>
 
@@ -169,7 +174,7 @@ const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(t
 const KEY='design-skill-1'
 const FORMATS={
  landing:{name:'website',w:1280,h:1500,rules:`A WEB PAGE, complete from navigation to footer, with the sections the visitor needs and no more. Responsive: beautiful at 1280 and at 390 wide, with one @media (max-width:700px) block and no sideways scroll. The first screen (1280x800) already does the visitor's job.`},
- deck:{name:'deck',w:1280,h:1440,rules:`A DECK of 5 slides. Each slide is <section class="slide"> exactly 1280px wide and 720px high with overflow hidden, stacked vertically with no gap. Body margin 0. One idea per slide, text at least 24px, and five clearly different compositions: a cover, a statement, a picture slide, a comparison or list, a close. Nothing may be cut off or overlap.`},
+ deck:{name:'deck',w:1280,h:1440,rules:`A DECK of 5 slides. Each slide is <section class="slide"> exactly 1280px wide and 720px high with overflow hidden, stacked vertically with no gap. Body margin 0. One idea per slide, text at least 24px, and five clearly different compositions: a cover, a statement, a picture slide, a comparison or list, a close. Nothing may be cut off or overlap. A deck is presented, not clicked: no buttons, links or menus on any slide, and no blanks in brackets; leave out what the client did not say.`},
  pdf:{name:'one-page PDF',w:794,h:1123,rules:`A ONE-PAGE PRINTED DOCUMENT (A4). One <main> exactly 794px wide and 1123px high with overflow hidden. Body margin 0. Add @page{size:A4;margin:0}. It is something this business would really hand over: an offer, a menu, a one-page introduction. Fill the sheet well, with margins of at least 48px for text and nothing cut off. Text at least 13px.`},
 }
 const CRAFT=`You are the best designer this person will ever work with. Judge yourself as an art director would: would this be printed in a design annual?
@@ -190,6 +195,17 @@ The person watches the page appear while you write, so write it in the order it 
 Technical: one complete HTML document. Heights in px, never vh. A search field or filters may be shown, but need not work. No JavaScript, no images from the web, no comments. All links are href="#". Keep it under 20000 characters so that it is never cut off.
 Reply with only the HTML, starting with <!DOCTYPE html>.`
 
+// Examples made by Claude with this skill. The start page shows the kind that is chosen.
+const WALL={
+ landing:{r:'16/9.6',say:'Websites made by Claude with this skill, for an invented podcast and an invented knife sharpener.',pics:[['night-lights','Podcast website: each episode is shown as the light that person works by'],['shadow','Knife sharpener website: one knife hangs on a kitchen wall and the missing ones have left their shadows'],['tool-board','Podcast website: six night workers shown as the tools they use'],['jacket','Podcast website: guests as stitched patches on a yellow work jacket'],['lying-down','Podcast website: the jobs stand upright while the letters of everyone else lie down']]},
+ deck:{r:'16/9',say:'Slides made by Claude with this skill, for an invented podcast looking for a sponsor.',pics:[['deck-dusk','Opening slide: a night street with every worker’s lit window, and a time line that starts at 10 pm'],['deck-cup','Opening slide: a coffee cup seen from above is also a clock'],['deck-tools','Opening slide: six workers shown as their tools, with a flask for the first sponsor'],['deck-flask','Slide: Coffee is already on the shift, with a flask full of lit windows'],['deck-cups','Slide: Who we meet, six workers in six coffee cups']]},
+ pdf:{r:'794/1123',say:'One-page PDFs made by Claude with this skill, for an invented knife sharpener. Dashed boxes are for the owner to fill in.',pics:[['sheet-cut','Printed page: Cut this page, with two lines for testing a knife'],['sheet-moon','Printed page: a half-moon knife hangs like the moon over the words I sharpen while Leeds sleeps'],['sheet-card','Printed page: a card to fill in and hang on the knife rack, Please take my knives'],['sheet-label','Printed page: the service written on a kitchen label'],['sheet-rack','Printed page: a knife rack full, empty overnight and full again'],['sheet-paper','Printed page: Cut this page, with three curves to slice along']]}}
+let wall=''
+function drawWall(){
+ $('beginText').textContent={landing:'Design three websites',deck:'Design three decks',pdf:'Design three one-page PDFs'}[S.format]
+ if(wall===S.format)return;wall=S.format
+ const w=WALL[wall];$('wall').className=wall;$('wall').style.setProperty('--r',w.r)
+ $('wall').replaceChildren(...w.pics.map(([f,alt])=>el('img',{src:`examples/${f}.jpg`,alt})),el('p',{className:'small soft',textContent:w.say}))}
 const fresh=()=>({view:'start',brief:'',format:'landing',about:'',job:'',site:'',notes:[],rounds:[],set:{},chosen:null,skill:'',task:'',trial:''})
 let S=fresh(),pics=[],lim=null,sample=null,downloads=null,ctl=null
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
@@ -351,6 +367,7 @@ function asFormat(format){settle();const l={...blank(S.chosen.name),idea:S.chose
 /* ---------- Drawing the page ---------- */
 let shown=''
 function draw(){
+ drawWall()
  for(const v of ['start','work','skill'])$(v).hidden=S.view!==v
  if(S.view==='work')drawWork()
  if(S.view==='skill')drawSkill()
@@ -488,7 +505,7 @@ $('save').onclick=async()=>{
 
 /* ---------- Start ---------- */
 $('brief').value=S.brief;$('brief').oninput=e=>{S.brief=e.target.value;keep()}
-for(const i of document.getElementsByName('format')){i.checked=i.value===S.format;i.onchange=()=>{S.format=i.value;keep()}}
+for(const i of document.getElementsByName('format')){i.checked=i.value===S.format;i.onchange=()=>{S.format=i.value;keep();drawWall()}}
 $('form').onsubmit=e=>{e.preventDefault();if($('brief').value.trim().length<20){$('startSay').textContent='Tell me a little more: what you do, for whom, and what you like.';return $('brief').focus()}
  $('startSay').textContent='';S={...fresh(),brief:$('brief').value.trim(),format:S.format};newRound('first',S.format)}
 $('addPics').onclick=()=>$('file').click()
