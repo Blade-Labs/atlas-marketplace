@@ -43,7 +43,15 @@
       integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA=="
       crossorigin="anonymous"
     ></script>
-    <script type="module" src="src/main.js"></script>
+    <!-- One file that does not arrive keeps the whole app from starting, so the page says so. -->
+    <script
+      type="module"
+      src="src/main.js"
+      onerror="
+        document.getElementById('start-message').textContent =
+          'This page did not load completely. Reload it to try again.'
+      "
+    ></script>
   </head>
   <body>
     <main>
