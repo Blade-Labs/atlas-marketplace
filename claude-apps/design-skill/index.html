@@ -248,6 +248,8 @@ textarea:focus,input[type=text]:focus{border-color:var(--ink)}#steer:focus-withi
 @media(max-width:900px){.soon{width:100%}}
 @media(max-width:620px){#steps ol{display:grid;grid-template-columns:repeat(4,1fr);width:100%}#steps button{flex-direction:column;gap:4px;padding:6px 2px;width:100%;text-align:center;font-size:15px}#steps button small{font-size:11.5px;white-space:normal}}
 #pageBody.live>*{animation:none!important}#page .head{position:sticky;top:calc(-1*clamp(18px,2.4vw,34px));background:var(--bg);z-index:1;padding-top:10px;margin-top:-10px}
+#looks .shot.idle{animation:none;cursor:default;box-shadow:none;background:var(--field)}#looks .shot.idle .wait{color:var(--soft);background:none;animation:none}#steps li:not(.can):not(.now) button{color:var(--soft)}
+.dice{display:inline-flex;align-items:center;gap:9px}.dice svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;transition:rotate .5s cubic-bezier(.3,1.5,.5,1)}.dice circle{fill:currentColor;stroke:none}.dice:hover svg{rotate:90deg}.dice.roll svg{animation:roll .6s ease-out}@keyframes roll{from{rotate:-360deg;scale:.7}}
 </style>
 </head>
 <body>
@@ -366,7 +368,7 @@ function drawWall(){
 
 
 /* ---------- What is kept ---------- */
-const fresh=()=>({view:'start',brief:'',format:'landing',about:'',job:'',site:'',refs:'',heard:[],notes:[],card:null,themes:[],pick:null,theme:null,themesOut:[],list:[],seen:[],hist:[],lean:[],own:null,told:[],logo:null,noLogo:false,pairing:false,pair:null,rounds:0,layouts:{},layout:{},html:{},before:{},asked:[],skill:'',stale:false,task:'',trial:''})
+const fresh=()=>({view:'start',brief:'',format:'landing',about:'',job:'',site:'',refs:'',heard:[],notes:[],card:null,themes:[],pick:null,theme:null,themesOut:[],list:[],seen:[],hist:[],lean:[],own:null,told:[],logo:null,noLogo:false,pairing:false,pair:null,rounds:0,layouts:{},shelf:{},layout:{},html:{},before:{},asked:[],skill:'',stale:false,task:'',trial:''})
 let S=fresh(),pics=[],lim=null,sample=null,downloads=null,mcp=null
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 try{const old=JSON.parse(localStorage.getItem(KEY));if(old?.themes)S={...fresh(),...old}}catch{}
@@ -376,7 +378,7 @@ if(S.view==='layout'&&!S.layouts[S.format]?.some(l=>l.html))S.view='theme'
 if(S.skill&&!/^=== brand\.md/m.test(S.skill))S.skill=''
 if(S.view==='skill'&&!S.skill)S.view=S.html[S.format]?'design':'start'
 for(const l of Object.values(S.layouts).flat())l.busy=false
-for(const f in S.layouts)if(!S.layouts[f].some(l=>l.html)){delete S.layouts[f];if(!S.html[f])delete S.layout[f]}
+for(const f in S.layouts)if(!S.layouts[f].some(l=>l.html)){const had=S.shelf[f]?.pop();if(had)S.layouts[f]=had;else{delete S.layouts[f];if(!S.html[f])delete S.layout[f]}}
 
 const WHY={rate_limited:'You have reached a limit in Claude for now. Your work is kept. Try again later.',session_expired:'Sign in to Claude again, then try once more.',refused:'Claude would not do this one. Change the words and try again.',not_granted:'This app needs your permission to use Claude. Reload the page to be asked again.',sampling_disabled:'Claude is not available in this account.'}
 const why=e=>WHY[e?.code]||'Something went wrong on the way. Try again.'
@@ -486,7 +488,9 @@ const vars=t=>`:root{
  --edge:${t.edge==='line'?'1px solid var(--line)':t.edge==='shadow'?'1px solid transparent':'0 solid transparent'};
  --shadow:${t.edge==='shadow'?(light(t.ground)<.2?'0 18px 50px #0008':'0 1px 2px #0000000f, 0 16px 40px #0000001a'):'none'};
 }`
-const themed=(html,t=S.theme)=>t?placed(html,t).replace(/<head[^>]*>/i,m=>`${m}<link rel="stylesheet" href="${link(t)}"><style id="theme">${vars(t)}</style>`):html
+// The theme to show things in before the user has picked one.
+const look_=()=>S.theme||S.themes.find(t=>t.best)||S.themes[0]||sound({...LIBRARY[LIB.get(S.list[0]?.id)??0]})
+const themed=(html,t=look_())=>t?placed(html,t).replace(/<head[^>]*>/i,m=>`${m}<link rel="stylesheet" href="${link(t)}"><style id="theme">${vars(t)}</style>`):html
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
 
 /* ---------- This or that ---------- */
@@ -689,7 +693,7 @@ function logoOn(bg){
  return{src:L.src,plate:L.ground&&lost2(L,L.ground)<.1?L.ground:lost2(L,'#ffffff')<.1?'#ffffff':'#141414'}}
 const lost2=(L,bg)=>L.ink.filter(x=>contrast(x[0],bg)<1.9).length/(L.ink.length||1)
 // Designs only say where the logo goes: <img data-logo>. The file itself is put in when the design is shown or saved.
-const placed=(html,t=S.theme)=>html.replace(/<img\b[^>]*\sdata-logo\b[^>]*>/gi,m=>{
+const placed=(html,t=look_())=>html.replace(/<img\b[^>]*\sdata-logo\b[^>]*>/gi,m=>{
  const get=k=>(new RegExp(`\\s${k}\\s*=\\s*"([^"]*)"`,'i').exec(m)||[])[1]||'',on=get('data-logo'),name=get('alt')||esc(brand()),style=get('style')
  if(!S.logo)return `<span data-logo="${on}" class="${get('class')}" style="font-weight:700;white-space:nowrap">${name}</span>`
  const {src,plate}=logoOn({panel:t.panel,accent:t.accent,surface:t.surface}[on]||t.ground),h=+(/height\s*:\s*(\d+)px/i.exec(style)||[])[1]||+get('height')||34
@@ -882,10 +886,10 @@ addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])].filter(f=
 
 /* ---------- Every step fits the screen ---------- */
 function fit2(){
- const L=$('looks'),v=S.view,wide=innerWidth>900,W=$('work').querySelector('.in');if(S.pairing||!['theme','layout','design'].includes(v)||!wide||v!=='design'&&!L.children.length){W.style.maxWidth='';for(const k of ['--w','--h'])L.style.removeProperty(k);return}
+ const L=$('looks'),v=S.view,wide=innerWidth>900,W=$('work').querySelector('.in');if(S.pairing&&v==='theme'||!['theme','layout','design'].includes(v)||!wide||v!=='design'&&!L.children.length){W.style.maxWidth='';for(const k of ['--w','--h'])L.style.removeProperty(k);return}
  const f=S.format,top=L.getBoundingClientRect().top+scrollY,room=innerHeight-top-($('steer').hidden?20:$('steerHome').offsetHeight+34),gap=24,full=innerWidth-Math.max(32,innerWidth*.1)
  if(v==='design'){L.style.setProperty('--h',Math.max(340,room)+'px');W.style.maxWidth=Math.min(1500,full)+'px';return}
- const n=L.children.length,cols=v==='theme'?3:f==='pdf'?n:2,rows=Math.ceil(n/cols)||1,K=FORMATS[v==='theme'?'tile':f==='pdf'?'pdf':BOARD[f]],cap=v==='theme'?58:68
+ const n=v==='layout'&&busy()?Math.max(4,L.children.length):L.children.length,cols=v==='theme'?3:f==='pdf'?n:2,rows=Math.ceil(n/cols)||1,K=FORMATS[v==='theme'?'tile':f==='pdf'?'pdf':BOARD[f]],cap=v==='theme'?58:68
  const h=Math.max(v==='theme'?176:f==='pdf'?300:170,(room-(rows-1)*gap-rows*cap)/rows),w=Math.min(h*K.w/K.h,(full-(cols-1)*gap)/cols,v==='theme'?620:860)
  L.style.setProperty('--w',Math.floor(w)+'px');W.style.maxWidth=Math.max(860,Math.floor(w)*cols+(cols-1)*gap+1)+'px'}
 addEventListener('resize',fit2);new ResizeObserver(()=>requestAnimationFrame(fit2)).observe($('steerHome'))
@@ -916,6 +920,7 @@ async function makeThemes(wish){
  const again=!!wish||!!S.themes.length;if(!again){draw();await opened()}
  if(again)putAside(wish)
  S.themes=[];S.list=[];S.pick=null;if(!S.layout[S.format])S.theme=null;S.pairing=false;if(!again)S.hist=[];draw()
+ let looked=false;const me=S,fmt=S.format,early=()=>{if(me===S&&!again&&looked&&S.job&&S.card&&!S.layouts[fmt]&&!busy('layout',fmt)&&S.format===fmt)toLayouts('',true)}
  const ask=lines(`You are the brand designer of a first-class studio, meeting a new client.\n\n${facts()}\n\nFirst work out the visitor's job: who opens this ${FORMATS[S.format].name}, what happened just before, what they came to get done, and what they must see first. If they say they do not like their current look, use it for facts only.\n\nThen choose ${again?'EIGHT':'SIXTEEN'} themes from the library below, the best first. A theme is colours, lettering and corners, never a layout. Each was finished by a designer. The client compares them and picks one.\n- The test for each: a well-run company in this business could put it on its website, invoices and app tomorrow, keep it for five years, and nobody would ask why. A theme that belongs to another trade is wrong, even when it is beautiful.\n- First decide whether they sell fun: toys, a festival, sweets, parties. Software, a marketplace of tools, advice, care and trades do not, however playful their words are. If not, choose nothing marked FUN. If so, at least ${again?'three':'six'} marked FUN, then the most cheerful of the rest.\n- Make it a real choice: light and dark${again?'':' (three or four dark, but none for small children)'}, quiet and stronger, different hues, different lettering. At most three with an accent of the same hue.${again?`\n- They have seen other themes and liked none enough.${wish?` They said: "${wish}". Follow that before anything else.`:''}`:''}\n\nThe library, one per line: id | background | accent | strong panel | lettering | corners | suits\n${LIBRARY.filter(t=>!S.seen.includes(t.id)).map(t=>[t.id,t.ground,t.accent,t.panel,t.display,t.radius,t.suits].join(' | ')).join('\n')}\n\nReply with one JSON object per line and nothing else, in this order:
 {"about":"one sentence, at most 14 words, that shows you understood their business","job":"at most 60 words: who comes, what they came to get done, and what the first screen therefore shows"${pics.length&&!S.refs?',"refs":"what the attached pictures show. For a screenshot of their website: every item name, description, headline and menu label you can read, word for word, then its colours as hex and its type. For other pictures: colours, type, shapes and mood"':''}}
 {"taste":["2 to 6 short notes on what they like and avoid, only from what they said or showed, each at most 12 words"]}
@@ -924,11 +929,11 @@ then ${again?'eight':'sixteen'} lines:
 {"id":"from the library","idea":"what this look does for this business, at most 9 plain words, never a type of person"}\nThese words use only facts they gave: never invent prices, dates, names, numbers or ratings. Write to them in their own language${''}, and if that is not English, add "name" to each theme: its colours in two or three plain words.`,{slot:'theme',modelTier:'complex',...(pics.length&&!S.refs?{images:pics}:{})},o=>{
   if(o.about){S.about=String(o.about);if(o.job)S.job=String(o.job);if(o.refs)S.refs=String(o.refs)}
   if(Array.isArray(o.taste)&&!again)S.notes=o.taste.map(String).slice(0,8)
-  if(o.brand&&!S.card)S.card=o
+  if(o.brand&&!S.card){S.card=o;early()}
   if(/^#[0-9a-f]{6}$/i.test(o.own||'')&&!again)S.own={hex:S.logo?.hex||o.own,base:String(o.base)}
   if(LIB.has(o.id)&&!S.seen.includes(o.id)&&!S.list.some(x=>x.id===o.id)){S.list.push({id:o.id,name:o.name?String(o.name).slice(0,40):'',idea:String(o.idea||''),best:!S.list.length})
    if(!again&&S.list.length===12&&!S.pairing&&!S.themes.length)pairUp(ROUNDS)}})
- await (again?ask:Promise.all([ask,read(),lookUp(),findLogo()]))
+ await (again?ask:Promise.all([ask,read(),lookUp().then(()=>{looked=true;early()}),findLogo()]))
  if(S.list.length<3)throw{code:'upstream_error'}
  if(!S.pairing&&!S.themes.length){if(again||S.list.length<8)six();else pairUp(ROUNDS)}}
 function putAside(wish){for(const t of S.themes){S.themesOut.push(t.name);if(t.lib)S.seen.push(t.lib)}if(wish)S.asked.push('Themes: '+wish)}
@@ -949,8 +954,8 @@ const SHAPES={
 async function makeLayouts(f,wish){
  const old=(S.layouts[f]||[]).map(l=>l.name);if(wish)S.asked.push('Layout: '+wish)
  const was=(S.layouts[f]||[]).map(l=>`"${l.name}": ${l.spec}`);const L=S.layouts[f]=[];if(!S.html[f]&&!busy('design',f))delete S.layout[f];draw();const all=[]
- await lines(`You are the lead designer. The theme is a set of colours and lettering, decided apart. Plan the layout of a ${FORMATS[f].name}.\n\n${facts()}\n\nReason from the visitor's job to THREE or FOUR layouts that would each do it well, and that a client can tell apart at a glance. ${SHAPES[f]}\nUse forms people already know. No metaphors, no theme, no riddles. They have no photos to give you: every layout must be complete and good with words, lists, prices, real interface and colour alone, with no empty places for photos.${old.length?`\nThey have seen these:\n${was.join('\n')}\n${wish?`They said: "${wish}". Follow it exactly. If they like one of these, or parts of two, start from that.`:'They want others.'}`:''}\n\nReply with one JSON object per line and nothing else, one line per layout:\n{"name":"two to four plain words for the arrangement","idea":"when it is the best choice, at most 14 words, starting with Best","best":true only for the one you would choose,"spec":"for the designer, 70 to 110 words: what stands where on the first screen with rough sizes, what each part holds, and what follows below"}\nWrite name and idea in their language.`,{slot:'layout:'+f,modelTier:'complex'},o=>{
-  if(o.name&&o.spec&&L.length<4&&!L.some(l=>l.name===String(o.name))){const l={id:'l'+ids++,name:String(o.name),idea:String(o.idea||''),best:o.best===true,spec:String(o.spec),html:'',busy:false};L.push(l);all.push(sketch(f,l))}})
+ await lines(`You are the lead designer. The theme is a set of colours and lettering, decided apart. Plan the layout of a ${FORMATS[f].name}.\n\n${facts()}\n\nReason from the visitor's job to THREE or FOUR layouts that would each do it well, and that a client can tell apart at a glance. ${SHAPES[f]}\nUse forms people already know. No metaphors, no theme, no riddles. They have no photos to give you: every layout must be complete and good with words, lists, prices, real interface and colour alone, with no empty places for photos.${old.length?`\nThey have seen these:\n${was.join('\n')}\n${(S.shelf[f]||[]).flat().filter(l=>!old.includes(l.name)).map(l=>'"'+l.name+'"').join(', ')}\n${wish?`They said: "${wish}". Follow it exactly. If they like one of these, or parts of two, start from that.`:`They want exactly FOUR others, clearly unlike all of these. By chance, let each one lead with one of these, if it serves the visitor's job: ${chance(4).join('; ')}. Replace one that does not fit with a better idea of your own.`}`:''}\n\nReply with one JSON object per line and nothing else, one line per layout:\n{"name":"two to four plain words for the arrangement","idea":"when it is the best choice, at most 14 words, starting with Best","best":true for the one you would choose and false for the others,"spec":"for the designer, 70 to 110 words: what stands where on the first screen with rough sizes, what each part holds, and what follows below"}\nEvery line has all four: name, idea, best and spec. Write name and idea in their language.`,{slot:'layout:'+f,modelTier:'complex'},o=>{
+  if(o.name&&(o.spec||o.idea)&&L.length<4&&!L.some(l=>l.name===String(o.name))){const l={id:'l'+ids++,name:String(o.name),idea:String(o.idea||''),best:o.best===true,spec:String(o.spec||`${o.name}. ${o.idea} Work out the arrangement from this name.`),html:'',busy:false};L.push(l);all.push(sketch(f,l))}})
  if(!L.length)throw{code:'upstream_error'}
  await Promise.all(all)}
 const BOARD={landing:'board',deck:'story'}
@@ -1025,16 +1030,16 @@ async function run(job,slot=slotOf(),over){
  finally{jobs.delete(slot);keep();draw();end()}}
 const stopAll=async()=>{const all=[...jobs.values()];for(const j of all)j.ctl.abort();await Promise.all(all.map(j=>j.done));news.clear();for(const k in said)delete said[k]}
 function go(view){
- if((view==='layout'||view==='design')&&!S.theme){if(!S.themes.length)six();const t=S.themes.find(t=>t.best)||S.themes[0];S.pick=t.id;S.theme={...t}}
  S.view=view;const slot=slotOf();if(!news.delete(slot))S.told=[];part=null;$('pieceSay').textContent='';$('comment').value='';if(view!=='start')saying().textContent=said[slot]||'';keep();draw();scrollTo({top:0});$(view==='skill'?'skillTitle':'ask').focus({preventScroll:true})
+ if(view==='skill'){chose=false;if(!S.skill&&!busy('skill'))reading='SKILL.md'}
  if(view==='skill'&&S.stale&&!busy('skill'))writeSkill()}
 const toThemes=async wish=>{const me=S,old={list:S.list,seen:[...S.seen],asked:[...S.asked],themes:S.themes,theme:S.theme,pick:S.pick,card:S.card,themesOut:[...S.themesOut]};go('theme');const e=await run(()=>makeThemes(wish),'theme',true);if(me!==S||busy('theme'))return
  if(e&&!S.themes.length&&S.list.length>=6){S.pairing||six();keep();draw()}
- else if(e&&!S.themes.length){Object.assign(S,old);if(!S.themes.length&&S.view==='theme')S.view='start';keep();draw();if(e.code!=='cancelled')saying().textContent=why(e)}
+ else if(e&&!S.themes.length){Object.assign(S,old);if(!S.themes.length){busy('layout')?.ctl.abort();if(S.view==='theme'||!S.layouts[S.format])S.view='start'};keep();draw();if(e.code!=='cancelled')saying().textContent=why(e)}
  // The layouts use the theme's variables, so they can be drawn while the user still compares themes.
  if(!e&&!S.layouts[S.format]&&!busy('layout'))toLayouts('',true)}
-const toLayouts=async(wish,quiet)=>{const me=S,f=S.format,old=S.layouts[f],was=S.layout[f];if(!quiet)go('layout');const e=await run(()=>makeLayouts(f,wish),'layout:'+f,!!wish);if(me!==S||busy('layout',f))return
- if(e&&!S.layouts[f]?.some(l=>l.html)){if(old)S.layouts[f]=old,S.layout[f]=was;else{delete S.layouts[f];if(S.view==='layout'&&S.format===f){S.view='theme';if(e.code!=='cancelled')$('workSay').textContent=why(e)}}keep();draw()}}
+const toLayouts=async(wish,quiet)=>{const me=S,f=S.format,old=S.layouts[f],was=S.layout[f],kept=old?.some(l=>l.html);if(!quiet)go('layout');const e=await run(()=>{if(kept)(S.shelf[f]??=[]).push(old);return makeLayouts(f,wish)},'layout:'+f,!quiet);if(me!==S||busy('layout',f))return
+ if(e&&!S.layouts[f]?.some(l=>l.html)){if(kept)S.shelf[f]=S.shelf[f].filter(x=>x!==old);if(old){S.layouts[f]=old;if(was)S.layout[f]=was}else{delete S.layouts[f];if(S.view==='layout'&&S.format===f){S.view='theme';if(e.code!=='cancelled')$('workSay').textContent=why(e)}}keep();draw()}}
 const toDesign=async change=>{const me=S,f=S.format;go('design');const p=run(()=>makeDesign(f,change),'design:'+f,true);if(!change)writeSkill('',true)
  const e=await p;if(me!==S||busy('design',f))return;if(e&&!S.html[f]&&S.view==='design'&&S.format===f){S.view='layout';keep();draw();if(e.code!=='cancelled')$('workSay').textContent=why(e)}}
 const stale=()=>{S.stale=!!(S.skill||busy('skill'))}
@@ -1049,13 +1054,19 @@ function drawSteps(){
  const f=S.format,ol=$('steps').querySelector('ol'),done={theme:!!S.theme,layout:!!S.layout[f],design:!!S.html[f],skill:!!S.skill&&!S.stale},can={theme:S.themes.length||S.pairing||busy('theme'),layout:S.layouts[f]?.length||busy('layout'),design:S.html[f]||busy('design'),skill:S.skill||busy('skill')}
  if(!ol.children.length)ol.append(...[['theme','Theme'],['layout','Layout'],['design','Design'],['skill','Your skill']].map(([v,t])=>{const b=el('button',{type:'button',onclick:()=>v!==S.view&&go(v)},el('i',{className:'state',ariaHidden:'true'}),el('span',{},el('b',{textContent:t}),el('small')));b.dataset.v=v;return el('li',{},b)}))
  for(const li of ol.children){const b=li.firstChild,v=b.dataset.v,[k,text,time]=status(v),now=v===S.view,s=b.querySelector('small'),say=text+(time?' '+time:'')
-  b.disabled=!can[v]&&!now;now?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');li.className=(now?'now ':'')+(done[v]?'done':'')+(k?' '+k:'')+(can[v]?' can':'');if(s.textContent!==say)s.textContent=say;s.hidden=!say}}
+  now?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');li.className=(now?'now ':'')+(done[v]?'done':'')+(k?' '+k:'')+(can[v]?' can':'');if(s.textContent!==say)s.textContent=say;s.hidden=!say}}
 /* Claude answers only a few calls of one user at a time. So what the user waits for goes first, and previews never take every place. */
 const queue=[];let calls=0,previews=0
 function pump(){queue.sort((a,b)=>a.rank-b.rank);for(let i=0;i<queue.length&&calls<3;){const w=queue[i];if(w.rank===1&&previews>1){i++;continue}queue.splice(i,1);calls++;if(w.rank===1)previews++;w.ok()}}
 const inTurn=raw=>Object.assign(async(input,{rank=0,...o}={})=>{
  await new Promise((ok,no)=>{const w={rank,ok};queue.push(w);o.signal?.addEventListener('abort',()=>{const i=queue.indexOf(w);if(i>=0){queue.splice(i,1);no({code:'cancelled'})}},{once:true});pump()})
  try{return await raw(input,o)}catch(e){throw o.signal?.aborted?{code:'cancelled'}:e}finally{calls--;if(rank===1)previews--;pump()}},{limits:()=>raw.limits()})
+
+/* The dice: four others, by chance. What they have seen stays on the shelf. */
+const dice=(name,about,go)=>{const b=el('button',{type:'button',className:'dice',title:about,onclick:()=>{b.classList.add('roll');go()}});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.500"/><circle cx="8.200" cy="8.200" r="1.500"/><circle cx="15.800" cy="8.200" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="8.200" cy="15.800" r="1.500"/><circle cx="15.800" cy="15.800" r="1.500"/></svg>';b.append(name);b.setAttribute('aria-label',about);return b}
+const LEADS=['one thing, very large','a list people can scan','a side by side comparison','a question the visitor answers','steps in their order','a live preview of the thing itself','groups to choose from','a search or a filter','a table of facts','a short story from top to bottom','the most asked questions','prices or terms first','proof and real numbers first','a menu or index','a calendar or timeline','a large statement and one action']
+const chance=n=>{const a=[...LEADS];return Array.from({length:n},()=>a.splice(Math.random()*a.length|0,1)[0])}
+const earlier=async()=>{const f=S.format,j=busy('layout');if(j){j.ctl.abort();await j.done}const L=S.layouts[f],back=S.shelf[f]?.pop();if(!back)return;if(L?.some(l=>l.html))S.shelf[f].unshift(L);S.layouts[f]=back;keep();draw()}
 let part=null
 async function steer(){
  const say=$('comment').value.trim(),v=S.view;if(!say)return $('comment').focus();$('comment').value=''
@@ -1072,7 +1083,7 @@ function drawSteer(){
  const box=$('full').open?$('fullSteer'):$('steerHome');if($('steer').parentNode!==box)box.append($('steer'))}
 $('point').onclick=()=>open(S.format,`Your ${FORMATS[S.format].name}`,themed(S.html[S.format]),true)
 function pickTheme(t){S.pick=t.id;S.theme={...t};stale();keep();draw()}
-function useLayout(l){S.layout[S.format]=l;busy('layout',S.format)?.ctl.abort();toDesign()}
+function useLayout(l){if(!S.theme){const t=look_();S.theme={...t};S.pick=t.id}S.layout[S.format]=l;busy('layout',S.format)?.ctl.abort();toDesign()}
 // Their own brand colour, put into the theme they picked.
 function ownColour(t){
  const base=S.themes.find(x=>x.id===(t.from||S.pick)),i=el('input',{type:'color',value:t.own||t.accent}),b=el('label',{className:'chip own'},i,'My own colour');if(t.own)b.classList.add('on')
@@ -1093,17 +1104,17 @@ function draw(){
  $('begin').disabled=!sample}
 function drawWork(){
  const running=!!busy(),making=mk[S.format],v=S.view,f=S.format,name=FORMATS[f].name,L=S.layouts[f]||[],pairing=v==='theme'&&S.pairing,reading=v==='theme'&&running&&!S.themes.length&&!pairing
- $('stop').hidden=!running;$('back').hidden=false
- $('ask').textContent=v==='theme'?(pairing?'This or that?':reading?'Getting to know you':'Pick a theme'):v==='layout'?(L.length||!running?'Pick a layout':'Working out the layouts'):running?(making?.quick?'Making your change':making?.step==='check'?'Checking its own work':`Designing your ${name}`):`Your ${name}`
- $('peek').hidden=!(v==='theme'&&reading&&S.web?.state==='read'&&snap0);if(!$('peek').hidden&&$('peek').src!==seenUrl)$('peek').src=seenUrl;$('about').textContent=pairing?'Press the one you like more. Go with your first feeling.':v==='theme'?(reading?(S.heard.length?'This is what Claude takes from your words.':S.web?.state==='busy'?S.web.say:'Claude is reading what you gave.'):running?'Claude is still looking up your website.':'Colours, lettering and shapes only. The layout comes next.')
-  :v==='layout'?(running&&!L.length?S.job:running?'Pick one as soon as you like it. The others go on.':`Each does the job in a different way. Shown in ${S.theme?.name||'your theme'}.`):running?(making?.quick?(making.seen.at(-1)||'Claude is working on it. You see each change as it lands.'):making?.step==='check'?(making.seen.at(-1)?'Repairing: '+making.seen.at(-1):'Claude is looking at it with fresh eyes.'):`Watch it being made, or look at Your skill meanwhile. It takes a few minutes.`):`${S.theme?.name}, ${S.layout[f]?.name.toLowerCase()}.`+(S.told?.length?` Changed: ${S.told.map(x=>x.replace(/[.\s]+$/,'')+'.').join(' ')}`:'')
+ $('stop').hidden=!running;$('back').hidden=v!=='theme'
+ $('ask').textContent=v==='theme'?(pairing?'This or that?':reading?'Getting to know you':'Pick a theme'):v==='layout'?(L.length?'Pick a layout':running?'Working out the layouts':'Layouts come next'):running?(making?.quick?'Making your change':making?.step==='check'?'Checking its own work':`Designing your ${name}`):S.html[f]?`Your ${name}`:`Your ${name} will be here`
+ $('peek').hidden=!(v==='theme'&&reading&&S.web?.state==='read'&&snap0);if(!$('peek').hidden&&$('peek').src!==seenUrl)$('peek').src=seenUrl;$('about').textContent=pairing?'Press the one you like more. Go with your first feeling.':v==='theme'?(reading?(S.heard.length?'This is what Claude takes from your words.':S.web?.state==='busy'?S.web.say:'Claude is reading what you gave.'):running?'Claude is still looking up your website.':'Colours, lettering and shapes.')
+  :v==='layout'?(!L.length&&!running?(busy('theme')?'Claude starts on them by itself, as soon as it knows what you do.':'Press the button to start.'):running&&!L.length?S.job:running?'Use one as soon as you like it.':`Shown in ${look_().name}.`):running?(making?.quick?(making.seen.at(-1)||'Claude is working on it. You see each change as it lands.'):making?.step==='check'?(making.seen.at(-1)?'Repairing: '+making.seen.at(-1):'Claude is looking at it with fresh eyes.'):`Watch it being made, or look at Your skill meanwhile. It takes a few minutes.`):!S.html[f]?(L.some(l=>l.html)?'Pick a layout, and Claude starts to draw it.':'Claude draws it when you have picked a layout. Those are on their way.'):`${S.theme?.name}, ${S.layout[f]?.name.toLowerCase()}.`+(S.told?.length?` Changed: ${S.told.map(x=>x.replace(/[.\s]+$/,'')+'.').join(' ')}`:'')
  // What Claude took from their words
  const H=$('heard');H.hidden=v!=='theme'||!S.heard.length&&!reading
  const rows=()=>S.heard.map(h=>el('li',{className:h.said?'':'gap'},el('q',{textContent:h.said||'You did not say'}),el('span',{textContent:h.means})))
  if(reading){if(!H.querySelector('.live'))H.replaceChildren(el('ul',{className:'live'}),el('span',{className:'bar',style:'display:block;margin:1.4rem 0 0'},el('i')));const u=H.querySelector('.live');u.append(...rows().slice(u.children.length));$('looks').after(H)}
  else if(!H.hidden&&H.dataset.n!==String(S.heard.length)||H.querySelector('.live')){H.dataset.n=S.heard.length;H.replaceChildren(el('details',{},el('summary',{textContent:'What Claude took from your words'}),el('ul',{},...rows())));$('next').after(H)}
  // The choices themselves
- const items=pairing?['a','b'].map(k=>({...fixed(LIBRARY[S.pair[k]]),id:k+S.hist.length,side:k,name:'',idea:''})):v==='theme'?S.themes.map(t=>({...t,html:'x'})):v==='layout'?L:[{id:'final',name:'',idea:'',html:S.html[f]||(making?.step==='check'?making.html:'')}]
+ const items=pairing?['a','b'].map(k=>({...fixed(LIBRARY[S.pair[k]]),id:k+S.hist.length,side:k,name:'',idea:''})):v==='theme'?S.themes.map(t=>({...t,html:'x'})):v==='layout'?(L.length?L:[1,2,3,4].map(i=>({id:'next'+i,name:'',idea:'',html:'',idle:running?'Planning…':'Comes next'}))):[{id:'final',idle:running?'':'Not started yet',name:'',idea:'',html:S.html[f]||(making?.step==='check'?making.html:'')}]
  const kind=v==='theme'?'tile':v==='layout'&&f!=='pdf'?BOARD[f]:f,key=v+f+items.map(l=>l.id).join()
  $('looks').className=v+' '+f+(pairing?' pair':'');$('work').classList.toggle('pairing',!!pairing);drawPair(pairing);$('looks').hidden=!items.length;$('looks').style.setProperty('--n',items.length)
  if(shown!==key){const old=new Map([...$('looks').children].map(c=>[c.dataset.look,c]));shown=key
@@ -1114,10 +1125,10 @@ function drawWork(){
   c.classList.toggle('on',sel);c.style.setProperty('--glow',v==='theme'?l.accent:S.theme?.accent||'')
   const say=l.side?'This one':v==='theme'?(sel?'Your theme':'Pick this theme'):html0(l)?'Open full size':'';let D=box.querySelector('.do');if(!D)box.append(D=el('span',{className:'do',ariaHidden:'true'}));D.textContent=say;D.hidden=!say
   c.querySelector('h3').replaceChildren(l.name||'',...(l.best?[el('span',{className:'best',textContent:l.tag||'Claude would pick this'})]:[]));c.querySelector('.cap p').textContent=l.failed&&!l.skipped?'This one did not finish.':l.idea||'';c.querySelector('.cap').hidden=!l.name
-  const html=v==='theme'?tile(l):l.html&&!(v==='design'&&running&&!making?.quick&&making?.step!=='check')?themed(l.html):'',mark=html?String(html.length)+(v==='theme'?'':JSON.stringify(S.theme))+html.slice(-1500):''
+  const html=v==='theme'?tile(l):l.html&&!(v==='design'&&running&&!making?.quick&&making?.step!=='check')?themed(l.html):'',mark=html?String(html.length)+(v==='theme'?'':JSON.stringify(look_()))+html.slice(-1500):''
   if(html&&box.dataset.mark!==mark){box.dataset.mark=mark;paint(box,html);box.querySelector('.tag')?.remove();if(v==='design')box.append(el('span',{className:'tag',textContent:'Open full size'}))}
-  if(!html){delete box.dataset.mark;box.querySelector('.tag')?.remove();if(!box.querySelector('iframe')&&!box.querySelector('.wait'))box.append(waiting(l.skipped?'Not drawn yet':l.failed?'This one did not finish':'Drawing…'))}
-  if(l.failed)box.querySelector('.bar')?.remove()
+  if(!html){delete box.dataset.mark;box.querySelector('.tag')?.remove();if(!box.querySelector('iframe')&&!box.querySelector('.wait'))box.append(waiting(l.idle?l.idle:l.skipped?'Not drawn yet':l.failed?'This one did not finish':'Drawing…'))}
+  const W0=box.querySelector('.wait');if(W0&&!html&&l.idle)W0.firstChild.textContent=l.idle;if(W0&&v==='design'&&running&&W0.firstChild.textContent==='Not started yet')W0.replaceWith(waiting('Drawing…'));box.classList.toggle('idle',!!l.idle&&!running&&!html);if(l.failed||l.idle&&!running&&!html)box.querySelector('.bar')?.remove()
   box.onclick=()=>l.side?answer(l.side):v==='theme'?pickTheme(S.themes.find(t=>t.id===l.id)):html&&open(v==='layout'&&f!=='pdf'?BOARD[f]:f,l.name||`Your ${name}`,html,v==='design'&&!running)
   if(l.side)box.setAttribute('aria-label',`I like this one more: ${LIBRARY[S.pair[l.side]].name}`);else if(v==='theme'){box.setAttribute('aria-pressed',sel);box.setAttribute('aria-label','Pick '+l.name)}
   row.replaceChildren(...(v==='layout'&&(l.html||l.failed&&!running)?[l.html?button(sel?'Make it again':'Use this layout',()=>useLayout(l),sel||!S.layout[f]&&l.best):button(l.skipped?'Draw it':'Try again',()=>run(()=>sketch(f,l),'layout:'+f))]:[]))
@@ -1147,16 +1158,16 @@ function drawMix(){
   row('Corners',...[['Square',0],['Soft',10],['Round',22]].map(([n,r])=>chip(n+' corners',[0,10,22].reduce((a,b)=>Math.abs(b-t.radius)<Math.abs(a-t.radius)?b:a)===r,()=>{S.theme={...t,radius:r};stale();keep();draw()},n))))
  if(S.view==='theme'){const b=$('mixed');b.hidden=false;const html=sheet(t),box=b.querySelector('.shot')||b.appendChild(shot('sheet','your theme'));if(box.dataset.mark!==html){box.dataset.mark=html;paint(box,html)}box.onclick=()=>open('sheet','Your theme',html)}else $('mixed').hidden=true}
 function drawNext(){
- drawPrimary();const B=[...$('primary').children],n=$('next').hidden?0:S.view==='design'?2:1;$('topgo').replaceChildren(...B.slice(0,n));$('primary').hidden=$('next').hidden||B.length<=n;requestAnimationFrame(fit2)}
+ drawPrimary();const B=[...$('primary').children],n=$('next').hidden?0:S.view==='design'?2:1;$('topgo').replaceChildren(...B.slice(0,n));$('primary').hidden=$('next').hidden||B.length<=n;const V=S.view,LL=S.layouts[S.format]||[];if(V==='design'&&!S.html[S.format]&&!busy())$('topgo').prepend(button(LL.length?'Pick a layout':'See the layouts',()=>go('layout'),true));if(V==='layout'&&LL.length&&LL.some(l=>l.html||l.failed)){$('topgo').prepend(dice('Shuffle','Four other layouts',()=>toLayouts()));if(S.shelf[S.format]?.length){const e=button('Earlier ones',earlier);e.className='plain';$('topgo').prepend(e)}}else if(V==='theme'&&!S.pairing&&S.themes.length&&!busy())$('topgo').prepend(dice('Shuffle','Six other themes',()=>moreThemes()));requestAnimationFrame(fit2)}
 function drawPrimary(){
  const v=S.view,f=S.format,L=S.layouts[f]||[],running=!!busy(),ready=(v==='layout'||!running||v==='theme'&&!!S.themes.length)&&(v==='theme'?S.themes.length:v==='layout'?L.some(l=>l.html):S.html[f])
  $('next').hidden=!ready;$('mixbox').hidden=!ready||$('mix').hidden;$('mixbox').className=v
  if(!ready)return $('primary').replaceChildren()
  $('taste').hidden=!(S.notes.length+S.lean.length)||v!=='theme'
- $('primary').replaceChildren(...(v==='theme'?(S.theme?[button(S.layout[f]?`See my ${FORMATS[f].name} in this theme`:'Next: pick a layout',()=>S.layout[f]&&S.html[f]?go('design'):S.layouts[f]||busy('layout')?go('layout'):toLayouts(),true)]:[button('Choose for me',()=>{pickTheme(S.themes.find(t=>t.best)||S.themes[0]);S.layouts[f]||busy('layout')?go('layout'):toLayouts()},true)])
+ $('primary').replaceChildren(...(v==='theme'?(S.theme?[button(S.layout[f]?`See it on my ${FORMATS[f].name}`:'Next: pick a layout',()=>S.layout[f]&&S.html[f]?go('design'):S.layouts[f]||busy('layout')?go('layout'):toLayouts(),true)]:[button('Choose for me',()=>{pickTheme(S.themes.find(t=>t.best)||S.themes[0]);S.layouts[f]||busy('layout')?go('layout'):toLayouts()},true)])
   :v==='layout'?(S.layout[f]?[]:[button('Choose for me',()=>useLayout(L.find(l=>l.best&&l.html)||L.find(l=>l.html)))])
   :[button('Finish: take it with my skill',()=>S.skill||busy('skill')?go('skill'):writeSkill(),true),...pieceButtons(f,$('pieceSay')),...KINDS.filter(k=>k!==f).map(k=>button(S.html[k]?`Open my ${FORMATS[k].name}`:`Make a ${FORMATS[k].name} too`,()=>{S.format=k;for(const i of document.getElementsByName('format'))i.checked=i.value===k;S.html[k]?go('design'):S.layouts[k]||busy('layout',k)?go('layout'):toLayouts()})),...(S.before[f]?[button('Undo the last change',()=>{S.html[f]=S.before[f];delete S.before[f];if(S.beforeTheme)S.theme=S.beforeTheme;delete S.beforeTheme;S.told=[];S.asked.pop();stale();keep();draw()})]:[])]))
- $('buttons').replaceChildren(...(v==='design'?[]:v==='theme'?[button('Show me others',()=>moreThemes()),button('Compare three more pairs',()=>{pairUp(3);if(S.pairing)S.themes=[];keep();draw();scrollTo({top:0})})]:running?[]:[button('Show other layouts',()=>toLayouts())]))
+ $('buttons').replaceChildren(...(v==='design'?[]:v==='theme'?[button('Compare three more pairs',()=>{pairUp(3);if(S.pairing)S.themes=[];keep();draw();scrollTo({top:0})})]:[]))
  $('act').hidden=!$('buttons').children.length&&$('taste').hidden
  $('notes').replaceChildren(...S.notes.map((t,i)=>el('li',{},el('span',{textContent:t}),(()=>{const x=button('×',()=>{S.notes.splice(i,1);keep();draw()});x.setAttribute('aria-label','Remove: '+t);return x})())),...S.lean.map((t,i)=>el('li',{},el('span',{textContent:`Seems to lean to ${t}. A guess from your quick picks.`}),(()=>{const x=button('×',()=>{S.lean.splice(i,1);keep();draw()});x.setAttribute('aria-label','Remove: '+t);return x})())))}
 
@@ -1201,7 +1212,7 @@ const parts=raw=>{const m=/^\s*(?:```\w*\s*)?(\{[^\n]*\})\s*\n=== taste\.md\s*\n
 const line=s=>String(s).replace(/\s+/g,' ').trim()
 let draft='',drawnAt=0,chose=false
 async function writeSkill(change,quiet){
- const me=S,f=S.format,before=S.skill;S.trial='';S.stale=false;draft='';if(!before){chose=false;reading='taste.md'}if(!quiet)go('skill')
+ const me=S,f=S.format,before=S.skill;S.trial='';S.stale=false;draft='';if(!before&&(S.view!=='skill'||!chose)){chose=false;reading='taste.md'}if(!quiet)go('skill')
  const e=await run(async()=>{
   const l=S.layout[f],made=Object.entries(S.html).filter(([,h])=>h),{text}=await sample(`${SKILL}\n\n${facts()}\n\nThe theme, exact values:\n${vars(S.theme)}\n\n${made.map(([f,h])=>`Their finished ${FORMATS[f].name}, layout "${S.layout[f]?.name}" (${S.layout[f]?.spec}):\n${h}`).join('\n\n')}${!S.html[f]&&l?`\n\nTheir ${FORMATS[f].name} is being made at this moment in the layout they chose, "${l.name}" (${l.spec}). The preview they picked:\n${l.html}`:''}${before?`\n\nThe two files as they are now:\n${before}\n\n${change?`A fresh Claude used the skill to make "${S.task}". The person says this is off: "${change}". Change the rules that caused it, add it to the log, keep the rest.`:'They have chosen or changed things since. Bring the files up to date, add it to the log, keep the name and all that still holds.'}`:''}`,{rank:2,modelTier:'complex',cache:false,signal:sigOf('skill'),onText:({text})=>{draft=text;if(S.view==='skill'&&!S.skill&&Date.now()-drawnAt>350){drawnAt=Date.now();browse()}}})
   if(!parts(text))throw{code:'upstream_error'}
@@ -1209,7 +1220,7 @@ async function writeSkill(change,quiet){
  if(me!==S||busy('skill'))return
  if(e){S.stale=!!before;if(!before&&S.view==='skill'){S.view=S.html[f]||busy('design',f)?'design':'layout';keep();draw();if(e.code!=='cancelled')$('workSay').textContent=why(e)}}}
 // The skill as far as it is written.
-const half=t=>{let h={};try{h=JSON.parse(/^\s*(\{[^\n]*\})/.exec(t)?.[1]||'{}')}catch{}const T=/=== taste\.md\s*\n([\s\S]*?)(?=\n===|$)/.exec(t)?.[1]?.trim(),B=/=== brand\.md\s*\n([\s\S]*)$/.exec(t)?.[1]?.trim();return{name:plain(brand())+'-design',description:line(h.description||'Claude is writing this line now.'),idea:line(h.idea||''),taste:T||'Claude is starting on this file.',brand:B||'Claude writes this file after taste.md.',at:B?'brand.md':'taste.md'}}
+const half=t=>{let h={};try{h=JSON.parse(/^\s*(\{[^\n]*\})/.exec(t)?.[1]||'{}')}catch{}const T=/=== taste\.md\s*\n([\s\S]*?)(?=\n===|$)/.exec(t)?.[1]?.trim(),B=/=== brand\.md\s*\n([\s\S]*)$/.exec(t)?.[1]?.trim();return{name:plain(brand())+'-design',description:line(h.description||'Claude writes this line for you.'),idea:line(h.idea||''),taste:T||(busy('skill')?'Claude is starting on this file.':'Claude writes this file for you when you have picked a layout: what you choose, what you turn down, and why.'),brand:B||(busy('skill')?'Claude writes this file after taste.md.':'Claude writes this file for you when you have picked a layout: who it is for, and how your colours, type, pictures and words are used.'),at:B?'brand.md':'taste.md'}}
 const now=()=>parts(S.skill)||half(draft)
 const slug=()=>now().name
 const FILENAMES={landing:'website',deck:'deck',pdf:'one-page'},PIECE={landing:'website',deck:'deck',pdf:'one-page PDF'}
@@ -1264,7 +1275,7 @@ ${S.logo?`   **The logo** is [theme/logo.png](theme/logo.png). Always use the fi
 `}
 const logoFiles=()=>S.logo?[['theme/logo.png',S.logo.src],...(S.logo.light?[['theme/logo-on-dark.png',S.logo.light],['theme/logo-on-light.png',S.logo.dark]]:[])].map(([p,u])=>[p,dataBlob(u)]):[]
 const blobs=new Map(),dataBlob=u=>{if(!blobs.has(u)){const s=atob(u.split(',')[1]);blobs.set(u,new Blob([Uint8Array.from(s,c=>c.charCodeAt(0))],{type:'image/png'}))}return blobs.get(u)}
-const skillFiles=(name=slug())=>{const p=now();return[['SKILL.md',router(name)],['taste.md',p.taste],['brand.md',p.brand],['theme/theme.css',`@import url("${link(S.theme)}");\n${vars(S.theme)}\n`],['theme/kit.html',sheet(S.theme)],...logoFiles(),...Object.entries(GUIDES),...Object.entries(S.html).filter(([,h])=>h).map(([f,h])=>[`examples/${FILENAMES[f]}.html`,themed(h)])]}
+const skillFiles=(name=slug())=>{const p=now();return[['SKILL.md',router(name)],['taste.md',p.taste],['brand.md',p.brand],...(S.theme?[['theme/theme.css',`@import url("${link(S.theme)}");\n${vars(S.theme)}\n`],['theme/kit.html',sheet(S.theme)]]:[]),...logoFiles(),...Object.entries(GUIDES),...Object.entries(S.html).filter(([,h])=>h).map(([f,h])=>[`examples/${FILENAMES[f]}.html`,themed(h)])]}
 
 /* ---------- Looking inside the skill ---------- */
 // A small reader for our own Markdown. Everything is escaped first.
@@ -1335,11 +1346,11 @@ async function folder(name=slug(),max){
  return{once:[['.atlasignore',ONCE.ignore],['sources/saved-skills/library-rules.md',ONCE.rules]],notes:[`sources/design/${d}-${n}.md`,notesFile()],skill:['sources/saved-skills',name],work:['outputs/design',`${d}-${n}`],files:work}}
 function drawSkill(){
  const ok=!!parts(S.skill),w=!!busy('skill'),d=!!busy('design'),off=w||d||!!jobs.get('save'),P0=PIECE[S.format]
- $('skillTitle').textContent=ok?`Your ${P0} and your skill`:'Your skill, as it is written'
- $('skillAbout').textContent=!ok?'Claude writes down your taste here. Look around: every other file is ready.':w?'Claude is bringing your skill up to date with your last changes.':d?`Your skill is written. Your ${P0} is still being made and joins it when it is done.`:'Take both with you. The skill lets any Claude make the next piece in your taste: a page, a deck, a PDF, a post.'
+ $('skillTitle').textContent=ok?`Your ${P0} and your skill`:w?'Your skill, as it is written':'Your skill, so far'
+ $('skillAbout').textContent=!ok&&!w?`The guides are ready to read. ${S.theme?'Your theme is in too. ':''}Your ${S.theme?'':'theme, '}taste and finished work join as you go.`:!ok?'Claude writes down your taste here. Look around: every other file is ready.':w?'Claude is bringing your skill up to date with your last changes.':d?`Your skill is written. Your ${P0} is still being made and joins it when it is done.`:'Take both with you. The skill lets any Claude make the next piece in your taste: a page, a deck, a PDF, a post.'
  for(const id of ['keep','atlas','proof','take'])$(id).hidden=!ok
- const at=chose&&!$('inside').hidden?$('inside').getBoundingClientRect().top:null;$('inside').hidden=!ok&&!w;$('writing').hidden=true
- if(ok||w)browse();if(ok){drawPieces();$('count').textContent=off&&!jobs.get('save')?`You can take it as soon as ${d?`your ${P0} is finished`:'it is up to date'}.`:`${skillFiles().length} files: a router, a guide for each kind of piece, your theme, your work as examples, and your taste.`}
+ const at=chose&&!$('inside').hidden?$('inside').getBoundingClientRect().top:null;$('inside').hidden=false;$('writing').hidden=true
+ browse();if(ok){drawPieces();$('count').textContent=off&&!jobs.get('save')?`You can take it as soon as ${d?`your ${P0} is finished`:'it is up to date'}.`:`${skillFiles().length} files: a router, a guide for each kind of piece, your theme, your work as examples, and your taste.`}
  $('one').hidden=$('two').hidden=!mcp;$('zip').disabled=$('save').disabled=!downloads||off;$('drive').disabled=$('gdrive').disabled=off
  if(at!==null){const d=$('inside').getBoundingClientRect().top-at;if(Math.abs(d)>2)scrollBy({top:d,behavior:'instant'})}
  const tr=!!jobs.get('trial');$('halt').hidden=!w&&!tr;$('try').disabled=$('repair').disabled=tr||w;$('fix').hidden=!S.trial||tr}
