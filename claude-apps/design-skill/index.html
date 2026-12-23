@@ -89,7 +89,7 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .shot .plan{font-weight:400;font-size:15px;line-height:1.5;text-align:left;max-width:30rem}
 #next{margin-top:clamp(28px,4vw,48px);display:grid;gap:clamp(24px,3vw,40px);grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
-#mixbox,#primary{grid-column:1/-1}#act,#taste{display:grid;gap:1rem}#comment{min-height:6rem}
+#mixbox,#primary{grid-column:1/-1}#act,#taste{display:grid;gap:1rem}
 #taste{background:var(--field);border-radius:20px;padding:1.5rem 1.6rem}
 #taste ul{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
 #taste li{display:flex;gap:.6rem;justify-content:space-between;align-items:center;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);padding:.35rem 0}
@@ -97,22 +97,32 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
 .say{color:var(--bad);font-weight:500}
 
 #skill .in{display:grid;gap:clamp(28px,4vw,52px)}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,4vw,64px);align-items:center}.lead>div:first-child{display:grid;gap:1rem}.lead p{font-size:1.2rem;max-width:36rem}
-#keep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:clamp(20px,3vw,44px)}#keep>div{display:grid;gap:.8rem;align-content:start;border-top:2px solid var(--ink);padding-top:1.1rem}#keep button{justify-self:start}
-#atlas{display:flex;flex-wrap:wrap;gap:1.4rem 3rem;align-items:center;justify-content:space-between;background:var(--field);border-radius:20px;padding:clamp(20px,3vw,36px)}#atlas>div{display:grid;gap:.5rem;max-width:44rem}
-#writing summary{cursor:pointer;min-height:44px;font-weight:500;text-decoration:underline;text-underline-offset:4px}#writing .row{margin-top:.8rem}
+.lead{display:grid;gap:1rem}.lead p{font-size:1.2rem;max-width:44rem}
+#take{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}#pieces{display:grid;gap:2rem}#pieces>div{display:grid;gap:1rem}#pieces .pdf .shot{max-width:460px}
+#bring{display:grid;gap:.9rem;justify-items:start;background:var(--field);border-radius:20px;padding:clamp(20px,2.6vw,34px)}#bring .go,#pieces .go{min-height:56px;padding-inline:1.6rem;font-size:1.1rem;font-weight:600}
+#keep{display:grid;gap:.8rem}#keep p{max-width:46rem}#keep p:empty,#keep p:has(span:empty){display:none}
+#atlas{display:flex;flex-wrap:wrap;gap:1.4rem 3rem;align-items:center;justify-content:space-between;background:var(--go);color:var(--goink);border-radius:20px;padding:clamp(24px,3.4vw,44px)}#atlas>div{display:grid;gap:.6rem;max-width:42rem}#atlas h3{font-size:clamp(1.5rem,2.4vw,2.1rem)}#atlas a.button{background:var(--goink);color:var(--go);min-height:64px;padding-inline:2.4rem;font-size:1.25rem}#atlas .get{justify-items:center}#atlas .get .small{color:inherit}
+#writing{background:var(--field);border-radius:20px;padding:clamp(18px,2.6vw,34px);max-height:62vh;overflow:auto}#writing[hidden]{display:none}#paper{all:unset;display:block}
+#inside{display:grid;gap:1.2rem;scroll-margin-top:16px}#book{display:grid;grid-template-columns:270px minmax(0,1fr);border:1px solid #8885;border-radius:20px;overflow:hidden}
+#tree{background:var(--field);padding:18px 12px;display:grid;gap:14px;align-content:start}#tree>div{display:grid;gap:2px}#tree>div>.small{padding:0 12px}#tree button{border:0;background:none;justify-content:space-between;display:flex;align-items:center;gap:8px;text-align:left;border-radius:10px;min-height:44px;padding:.3rem 12px;width:100%}#tree button[aria-current]{background:var(--bg);font-weight:600}#tree .best{font-size:12px;padding:.15rem .55rem;background:var(--ink);color:var(--bg)}
+#page{height:0;min-height:100%;overflow:auto;padding:clamp(18px,2.4vw,34px)}#page .head{display:flex;gap:16px;justify-content:space-between;align-items:start;padding-bottom:16px;border-bottom:1px solid #8884;margin-bottom:20px}#copy{white-space:nowrap}
+#pageBody,#paper{max-width:760px;font-size:16px;line-height:1.55}:is(#pageBody,#paper)>*+*{margin-top:.8rem}:is(#pageBody,#paper) :is(h4,h5,h6,h7){margin-bottom:0}:is(#pageBody,#paper) h4.h1{font-size:1.7rem}:is(#pageBody,#paper) .h2{font-size:1.2rem;margin-top:1.8rem}:is(#pageBody,#paper) .h3{font-size:1.05rem;margin-top:1.3rem}:is(#pageBody,#paper) ul,:is(#pageBody,#paper) ol{padding-left:1.3rem;display:grid;gap:.4rem}:is(#pageBody,#paper) pre{background:var(--field);padding:14px 16px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}:is(#pageBody,#paper) code{background:var(--field);padding:.1em .35em;border-radius:5px}:is(#pageBody,#paper) .plain{display:inline;min-height:0;padding:0;font:inherit;font-weight:600;text-align:left}:is(#pageBody,#paper) .tb{overflow:auto}:is(#pageBody,#paper) table{border-collapse:collapse;width:100%}:is(#pageBody,#paper) th,:is(#pageBody,#paper) td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid #8884;vertical-align:top}:is(#pageBody,#paper) .shot{max-width:640px}
+#steps{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}#steps[hidden]{display:none}#steps ol{margin:0!important}#steps a{color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+#steerHome{position:sticky;bottom:14px;z-index:5;margin-top:1.8rem}#steer{background:var(--bg);border:1px solid #8886;border-radius:22px;padding:10px;box-shadow:0 14px 44px #0003;display:grid;gap:8px}#steer[hidden]{display:none}#steer .line{display:flex;gap:8px;align-items:center}#comment{flex:1;min-width:0;border:0!important;background:none;min-height:48px;padding:0 14px!important;box-shadow:none;font-size:17px}#steer button{white-space:nowrap;min-height:48px}
+#part{display:flex;gap:12px;align-items:center;background:var(--field);border-radius:12px;padding:4px 14px;justify-content:space-between}#part[hidden]{display:none}#partName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+#full{grid-template-rows:auto minmax(0,1fr) auto}#fullSteer{padding:10px 14px}#fullSteer:empty{display:none}#stage{position:relative}#stage .sheet{position:absolute;top:0;cursor:pointer;overflow:hidden}.mark{position:absolute;box-shadow:0 0 0 3px #2563eb,0 0 0 5px #fff;border-radius:6px;pointer-events:none}.mark[hidden]{display:none}.mark.kept{background:#2563eb22}
 #fix{display:grid;gap:.8rem}
-#paper{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 ui-monospace,Menlo,monospace;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.5rem;height:min(66vh,720px);overflow:auto;margin:0}
+
 #proof{display:grid;gap:1rem;max-width:760px}
 
-#full{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;grid-template-rows:auto 1fr;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;color:inherit}
+#full{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;color:inherit}
 #full:not([open]){display:none}
 #full header{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding:.6rem max(16px,2vw);border-bottom:1px solid var(--line)}
-#stage{position:relative;overflow:hidden;background:var(--field)}
+#stage{position:relative;overflow:auto;background:var(--field)}
 #stage iframe{position:absolute;top:0;border:0;background:#fff;transform-origin:0 0}
 @media(max-width:700px){#heard li{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){#start .in,#next,#mixbox,.lead{grid-template-columns:minmax(0,1fr)}#looks,#looks.layout,#looks.layout.pdf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){#steps button{padding-inline:.6rem}#steps ol{gap:0}#work .top .row{margin-left:-.4rem}#looks,#looks.pair,#looks.layout,#looks.layout.pdf{grid-template-columns:minmax(0,1fr)}#looks.pair{gap:14px;max-width:330px;margin-inline:auto}}
+@media(max-width:900px){#start .in,#next,#mixbox,#take,#book{grid-template-columns:minmax(0,1fr)}#looks,#looks.layout,#looks.layout.pdf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#steer .line{flex-wrap:wrap}#comment{flex-basis:100%}#point{flex:1}#page{height:auto;max-height:80vh;min-height:0}#tree{max-height:300px;overflow:auto}#page .head{flex-wrap:wrap}#steps button{padding-inline:.6rem}#steps ol{gap:0}#work .top .row{margin-left:-.4rem}#looks,#looks.pair,#looks.layout,#looks.layout.pdf{grid-template-columns:minmax(0,1fr)}#looks.pair{gap:14px;max-width:330px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -120,8 +130,8 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
 <section id="start">
   <div class="band"><div class="in">
     <form id="form">
-      <h1>A design skill made from your taste</h1>
-      <p>Tell Claude what you do, who comes and what you need. Find your theme, pick a layout, and Claude designs it. Your choices become a skill you keep.</p>
+      <h1>Design it here. Keep the skill.</h1>
+      <p>Tell Claude what you do, who comes and what you need. Find your theme, pick a layout, and Claude designs it. Comment as you go. You leave with the finished piece and a design skill that knows your taste.</p>
       <label for="brief" class="small" hidden>About you and your business</label>
       <textarea id="brief" aria-label="About you and your business" placeholder="We make payroll software for small companies. Founders find us through search and want to know what it costs and how to start. It should look clean and trustworthy, with a bit of warmth."></textarea>
       <div><button type="button" class="plain" id="addPics" hidden>Add screenshots of your website, a logo or a look you love</button>
@@ -139,7 +149,7 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
   </div></div>
 </section>
 
-<nav id="steps" aria-label="Steps" hidden><ol></ol></nav>
+<nav id="steps" aria-label="Steps" hidden><ol></ol><a class="small" href="https://console.bladelabs.io/atlas" target="_blank" rel="noopener">Get Atlas, by Blade Labs</a></nav>
 <section id="work" hidden><div class="band"><div class="in">
   <div class="top"><div><h2 id="ask" tabindex="-1"></h2><p class="soft" id="about" aria-live="polite"></p></div>
     <div class="row"><button class="plain" id="back">Back</button><button class="plain" id="stop" hidden>Stop</button></div></div>
@@ -150,24 +160,27 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
   <div id="next">
     <div id="mixbox"><div id="mixed" hidden></div><div id="mix"></div></div>
     <div class="row" id="primary"></div>
-    <div id="act">
-      <h3 id="actTitle"></h3>
-      <textarea id="comment" aria-labelledby="actTitle"></textarea>
-      <div class="row" id="buttons"></div>
-    </div>
-    <div id="taste"><h3>Your taste so far</h3><p class="small soft">Remove anything that is wrong.</p><ul id="notes"></ul></div>
+    <div id="act"><div class="row" id="buttons"></div>
+    <div id="taste"><h3>Your taste so far</h3><p class="small soft">Remove anything that is wrong.</p><ul id="notes"></ul></div></div>
+    <p class="small" id="pieceSay" role="status"></p>
   </div>
+  <div id="steerHome"><form id="steer" hidden><div id="part" hidden><span id="partName"></span><button type="button" class="plain" id="partOff">Remove</button></div><div class="line"><input type="text" id="comment" aria-label="Tell Claude what to change" autocomplete="off"><button type="button" id="point" hidden>Point at a part</button><button type="submit" class="go">Send</button></div></form></div>
 </div></div></section>
 
 <section id="skill" hidden><div class="band"><div class="in">
-  <div class="lead"><div><h2 id="skillTitle" tabindex="-1">Keep your skill</h2><p id="skillAbout"></p></div><div id="themeShot" hidden></div></div>
-  <div id="keep" hidden>
-    <div id="one"><h3>Save it to your OneDrive</h3><p>In a folder named My Atlas. Every app like this one adds to the same folder. Nothing already there is changed.</p><button class="go" id="drive">Save to OneDrive</button><p class="small" id="driveSay" role="status"></p></div>
-    <div><h3>Put it in Google Drive</h3><p>Or on your computer. You get the same folder, My Atlas, as a download.</p><button id="zip">Download the folder</button><p class="small" id="zipSay" role="status"></p></div>
-    <div><h3>Use it in Claude</h3><p>Add the skill once. Then ask for a page, a deck or a post, and it comes out in your taste.</p><button id="save">Download the skill</button><p class="small" id="saveSay" role="status"></p></div>
+  <div class="lead"><h2 id="skillTitle" tabindex="-1"></h2><p id="skillAbout"></p></div>
+  <div id="writing"><div id="paper"></div></div>
+  <div id="take" hidden>
+    <div id="pieces"></div>
+    <div id="bring"><h3>Your design skill</h3><p id="count"></p><button class="go" id="save">Download the skill</button><p class="small" id="saveSay" role="status">In Claude, open Customize, then Skills, and add the file. Then just ask: make me a deck.</p></div>
   </div>
-  <div id="atlas" hidden><div><h3>Your folder is the start of your Atlas</h3><p>Atlas is a desktop app from Blade Labs. Open My Atlas in it, and the AI apps you connect can search what you have saved there, not only Claude.</p></div><a class="button" href="https://console.bladelabs.io/atlas" target="_blank" rel="noopener">Get Atlas</a></div>
-  <details id="writing"><summary>Read the skill</summary><pre id="paper" tabindex="0" aria-label="Your SKILL.md"></pre><div class="row"><button id="copy">Copy it</button></div></details>
+  <div id="keep" hidden>
+    <h3>Or save everything in one folder</h3><p>Your work and your skill, in a folder named My Atlas. Every app like this one adds to it. Nothing already there is changed.</p>
+    <div class="row"><button id="drive">Save to OneDrive</button><button id="gdrive">Save to Google Drive</button><button id="zip">Download the folder</button></div>
+    <p class="small" id="one"><span id="driveSay" role="status"></span></p><p class="small" id="two"><span id="gdriveSay" role="status"></span></p><p class="small" id="zipSay" role="status"></p>
+  </div>
+  <div id="atlas" hidden><div><h3>Give all your AI apps this folder</h3><p>Atlas is a desktop app. Open My Atlas in it, and the AI apps you connect can search what you have saved there, not only Claude.</p></div><div class="get"><a class="button" href="https://console.bladelabs.io/atlas" target="_blank" rel="noopener">Get Atlas</a><a class="small" href="https://bladelabs.io" target="_blank" rel="noopener">by Blade Labs</a></div></div>
+  <div id="inside" hidden><h3>Look inside your skill</h3><div id="book"><nav id="tree" aria-label="Files in your skill"></nav><div id="page" tabindex="0"><div class="head"><div><b id="pageName"></b><p class="small soft" id="pageAbout"></p></div><button id="copy">Copy this file</button></div><div id="pageBody"></div></div></div></div>
   <button class="plain" id="halt" hidden style="justify-self:start">Stop</button>
   <p class="say" id="skillSay" role="status"></p>
   <div id="proof" hidden>
@@ -184,9 +197,10 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
   </div>
 </div></div></section>
 </main>
-<dialog id="full"><header><strong id="fullName"></strong><button id="close">Close</button></header><div id="stage"></div></dialog>
+<dialog id="full"><header><strong id="fullName"></strong><span class="small soft" id="hint">Press any part to talk about it</span><button id="close">Close</button></header><div id="stage"></div><div id="fullSteer"></div></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="snap.js"></script>
 <script type="module">
 const $=id=>document.getElementById(id)
@@ -195,8 +209,8 @@ const KEY='design-skill-2'
 const FORMATS={
  landing:{name:'website',w:1280,h:1500,rules:`A WEB PAGE, complete from navigation to footer, with the sections the visitor needs and no more. Responsive: beautiful at 1280 and at 390 wide, with one @media (max-width:700px) block and no sideways scroll. The first screen (1280x800) already does the visitor's job.`},
  deck:{name:'deck',w:1280,h:1440,rules:`A DECK of 5 slides. Each slide is <section class="slide"> exactly 1280px wide and 720px high with overflow hidden, stacked vertically with no gap. Body margin 0. One point per slide, said in its title as a full plain sentence, text at least 24px, and nothing on it that another slide already says. It looks like the deck of a well-funded company: a strict grid, generous space, large figures, clean charts and real product pictures. The chosen layout says what is on each slide. Every slide stays calm, the cover most of all: the name, what the company does, and one strong thing to look at. Nothing may be cut off or overlap. A deck is presented, not clicked: no buttons, links or menus on any slide, and no blanks in brackets; leave out what the client did not say.`},
- pdf:{name:'one-page PDF',w:794,h:1123,rules:`A ONE-PAGE PRINTED DOCUMENT (A4). One <main> exactly 794px wide and 1123px high with overflow hidden. Body margin 0. Add @page{size:A4;margin:0}. It is something this business would really hand over: an offer, a menu, a one-page introduction. It is as clear and finished as the product sheets of the best companies: what it is, for whom, what they get, how to reach you, on a strict grid with one strong picture of the product or result. Margins of at least 48px for text and nothing cut off. Text at least 13px.`},
- tile:{w:640,h:456},sheet:{w:900,h:930},board:{w:1280,h:800},story:{w:1280,h:862}}
+ pdf:{name:'one-page PDF',w:794,h:1123,rules:`A ONE-PAGE PRINTED DOCUMENT (A4). One <main> exactly 794px wide and 1123px high with overflow hidden. Body margin 0. Add @page{size:A4;margin:0}. It is something this business would really hand over: an offer, a menu, a one-page introduction. It is as clear and finished as the product sheets of the best companies: what it is, for whom, what they get, how to reach you, on a strict grid with one strong picture of the product or result. Margins of at least 48px for text and nothing cut off. Text at least 13px. Paper cannot be pressed: nothing on it looks like a button, and where the client gave no address or phone number leave a short marked blank to fill in.`},
+ tile:{w:640,h:456},sheet:{w:900,h:930},slide:{w:1280,h:720},board:{w:1280,h:800},story:{w:1280,h:862}}
 const KINDS=['landing','deck','pdf']
 const CRAFT=`You are the lead designer of a first-class product studio. The client must look at this and think: I want this for my company, today. Aim for the finish of the best product websites of today: calm, precise, rich in detail, trustworthy.
 
@@ -229,13 +243,14 @@ function drawWall(){
 
 
 /* ---------- What is kept ---------- */
-const fresh=()=>({view:'start',brief:'',format:'landing',about:'',job:'',site:'',refs:'',heard:[],notes:[],card:null,themes:[],pick:null,theme:null,themesOut:[],list:[],seen:[],hist:[],lean:[],own:null,pairing:false,pair:null,rounds:0,layouts:{},layout:{},html:{},before:{},asked:[],skill:'',task:'',trial:''})
+const fresh=()=>({view:'start',brief:'',format:'landing',about:'',job:'',site:'',refs:'',heard:[],notes:[],card:null,themes:[],pick:null,theme:null,themesOut:[],list:[],seen:[],hist:[],lean:[],own:null,told:[],pairing:false,pair:null,rounds:0,layouts:{},layout:{},html:{},before:{},asked:[],skill:'',task:'',trial:''})
 let S=fresh(),pics=[],lim=null,sample=null,downloads=null,mcp=null,ctl=null
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 try{const old=JSON.parse(localStorage.getItem(KEY));if(old?.themes)S={...fresh(),...old}}catch{}
 if(S.view==='theme'&&!S.themes.length&&!S.pairing)S.view='start'
 if(S.view==='design'&&!S.html[S.format])S.view=S.layouts[S.format]?.some(l=>l.html)?'layout':'theme'
 if(S.view==='layout'&&!S.layouts[S.format]?.some(l=>l.html))S.view='theme'
+if(S.skill&&!/^=== brand\.md/m.test(S.skill))S.skill=''
 if(S.view==='skill'&&!S.skill)S.view=S.html[S.format]?'design':'start'
 for(const l of Object.values(S.layouts).flat())l.busy=false
 
@@ -439,7 +454,7 @@ const clean=t=>{const i=t.search(/<!doctype html|<html/i);return i<0?'':t.slice(
 const sizes=new ResizeObserver(list=>{for(const {target} of list)scale(target)})
 function scale(box){const f=FORMATS[box.dataset.format],s=box.clientWidth/f.w;if(s)for(const i of box.querySelectorAll('iframe')){i.style.transform=`scale(${s})`;i.style.height=Math.ceil(box.clientHeight/s)+'px'}}
 // Designs are Claude's own HTML: they run with no scripts and no access to this page.
-function frame(html,w,h){const i=el('iframe',{title:'Design',tabIndex:-1});i.setAttribute('sandbox','');i.style.width=w+'px';i.style.height=h+'px';i.srcdoc=html.replace(/<head[^>]*>/i,m=>m+'<base target="_blank">');return i}
+function frame(html,w,h,read){const i=el('iframe',{title:'Design',tabIndex:-1});i.setAttribute('sandbox',read?'allow-same-origin':'');i.style.width=w+'px';i.style.height=h+'px';i.srcdoc=html.replace(/<head[^>]*>/i,m=>m+'<base target="_blank">');return i}
 function paint(box,html){
  const f=FORMATS[box.dataset.format],next=frame(html,f.w,f.h);next.style.visibility='hidden'
  next.onload=()=>{next.style.visibility='';for(const o of box.querySelectorAll('iframe'))if(o!==next&&o.dataset.n<next.dataset.n)o.remove()}
@@ -468,14 +483,23 @@ function live(box,follow){
   follow(f){post({f})},top(){post({f:false,top:true})}}}
 const waiting=text=>el('span',{className:'wait'},el('span',{textContent:text}),el('span',{className:'bar'},el('i')))
 let openAt=null
-function open(format,name,html){
+function open(format,name,html,talk){
  if(!html)return
- openAt=[format,html];$('fullName').textContent=name;if(!$('full').open)$('full').showModal();fit()}
+ openAt=[format,html,talk];$('hint').hidden=!talk;$('fullName').textContent=name;if(!$('full').open)$('full').showModal();drawSteer();fit()}
 function fit(){
  if(!openAt)return
- const [format,html]=openAt,f=FORMATS[format],W=$('stage').clientWidth,H=$('stage').clientHeight
- const flow=format==='landing',s=flow?1:Math.min(1.25,W/f.w),i=frame(html,flow?W:f.w,H/s)
- i.style.transform=`scale(${s})`;i.style.left=Math.max(0,(W-(flow?W:f.w*s))/2)+'px';$('stage').replaceChildren(i)}
+ const [format,html,talk]=openAt,f=FORMATS[format],W=$('stage').clientWidth,H=$('stage').clientHeight
+ const flow=format==='landing',s=flow?1:Math.min(1.25,W/f.w),i=frame(html,flow?W:f.w,H/s,talk)
+ i.style.transform=`scale(${s})`;i.style.left=Math.max(0,(W-(flow?W:f.w*s))/2)+'px';$('stage').replaceChildren(i);if(talk)i.onload=()=>pointing(i,s)}
+// The design is laid out in full under a clear sheet. Pressing the sheet finds the part beneath. The design itself still runs no scripts.
+function pointing(i,s){
+ const d=i.contentDocument;if(!d?.body)return
+ const w=i.offsetWidth,h=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight),left=i.style.left;i.style.height=h+'px'
+ const sheet=el('div',{className:'sheet'}),mark=el('span',{className:'mark'}),kept=el('span',{className:'mark kept'});sheet.style.cssText=`left:${left};width:${w*s}px;height:${h*s}px`;mark.hidden=kept.hidden=true;sheet.append(kept,mark);$('stage').append(sheet)
+ const at=e=>{const b=sheet.getBoundingClientRect();let x=d.elementFromPoint((e.clientX-b.left)/s,(e.clientY-b.top)/s);if(!x||x===d.body||x===d.documentElement)return null;x=x.closest('svg')||x;while(x.parentElement&&x.parentElement!==d.body&&x.offsetHeight<26&&x.offsetWidth<60)x=x.parentElement;return x}
+ const put=(m,x)=>{const b=x.getBoundingClientRect();m.hidden=false;m.style.cssText=`left:${b.left*s-4}px;top:${b.top*s-4}px;width:${b.width*s+8}px;height:${b.height*s+8}px`}
+ sheet.onpointermove=e=>{if(e.pointerType==='touch')return;const x=at(e);x?put(mark,x):mark.hidden=true};sheet.onpointerleave=()=>mark.hidden=true
+ sheet.onclick=e=>{const x=at(e);if(!x)return;put(kept,x);mark.hidden=true;const t=(x.innerText||x.textContent||'').replace(/\s+/g,' ').trim();part={label:t?(t.length>44?t.slice(0,42)+'…':t):'this picture',html:x.outerHTML.slice(0,900)};drawSteer();$('comment').focus({preventScroll:true})}}
 addEventListener('resize',()=>$('full').open&&fit())
 $('close').onclick=()=>$('full').close();$('full').onclose=()=>{openAt=null;$('stage').replaceChildren()}
 
@@ -505,7 +529,7 @@ async function lookUp(){
  S.heard.push({said:url,means:S.site?'Looked it up: '+S.site.split(/(?<=[.!?])\s/)[0]:pics.length?'Uses your pictures to see it.':'Could not see this site. A screenshot helps a lot: go back and add one.'});draw()}
 
 async function makeThemes(wish){
- const again=!!S.themes.length
+ const again=!!wish||!!S.themes.length
  if(again)putAside(wish)
  S.themes=[];S.list=[];S.pick=null;S.theme=null;S.pairing=false;if(!again)S.hist=[];draw()
  const ask=lines(`You are the brand designer of a first-class studio, meeting a new client.\n\n${facts()}\n\nFirst work out the visitor's job: who opens this ${FORMATS[S.format].name}, what happened just before, what they came to get done, and what they must see first. If they say they do not like their current look, use it for facts only.\n\nThen choose ${again?'EIGHT':'SIXTEEN'} themes from the library below, the best first. A theme is colours, lettering and corners, never a layout. Each was finished by a designer. The client compares them and picks one.\n- The test for each: a well-run company in this business could put it on its website, invoices and app tomorrow, keep it for five years, and nobody would ask why. A theme that belongs to another trade is wrong, even when it is beautiful.\n- First decide whether they sell fun: toys, a festival, sweets, parties. Software, a marketplace of tools, advice, care and trades do not, however playful their words are. If not, choose nothing marked FUN. If so, at least ${again?'three':'six'} marked FUN, then the most cheerful of the rest.\n- Make it a real choice: light and dark${again?'':' (three or four dark, but none for small children)'}, quiet and stronger, different hues, different lettering. At most three with an accent of the same hue.${again?`\n- They have seen other themes and liked none enough.${wish?` They said: "${wish}". Follow that before anything else.`:''}`:''}\n\nThe library, one per line: id | background | accent | strong panel | lettering | corners | suits\n${LIBRARY.filter(t=>!S.seen.includes(t.id)).map(t=>[t.id,t.ground,t.accent,t.panel,t.display,t.radius,t.suits].join(' | ')).join('\n')}\n\nReply with one JSON object per line and nothing else, in this order:
@@ -540,8 +564,8 @@ const SHAPES={
  pdf:'Each layout is a different use of the one sheet: what gets the most space, and the path of the eye from top to bottom. Decide from how the sheet reaches the reader and what they do next.'}
 async function makeLayouts(wish){
  const f=S.format,old=(S.layouts[f]||[]).map(l=>l.name);if(wish)S.asked.push('Layout: '+wish)
- const L=S.layouts[f]=[];delete S.layout[f];draw();const jobs=[]
- await lines(`You are the lead designer. The theme is chosen. Now plan the layout of a ${FORMATS[f].name}.\n\n${facts()}\n\nReason from the visitor's job to THREE or FOUR layouts that would each do it well, and that a client can tell apart at a glance. ${SHAPES[f]}\nUse forms people already know. No metaphors, no theme, no riddles. They have no photos to give you: every layout must be complete and good with words, lists, prices, real interface and colour alone, with no empty places for photos.${old.length?`\nThey have seen these and want others: ${old.join(', ')}.${wish?` They said: "${wish}".`:''}`:''}\n\nReply with one JSON object per line and nothing else, one line per layout:\n{"name":"two to four plain words for the arrangement","idea":"when it is the best choice, at most 14 words, starting with Best","best":true only for the one you would choose,"spec":"for the designer, 70 to 110 words: what stands where on the first screen with rough sizes, what each part holds, and what follows below"}\nWrite name and idea in their language.`,{modelTier:'complex'},o=>{
+ const was=(S.layouts[f]||[]).map(l=>`"${l.name}": ${l.spec}`);const L=S.layouts[f]=[];delete S.layout[f];draw();const jobs=[]
+ await lines(`You are the lead designer. The theme is chosen. Now plan the layout of a ${FORMATS[f].name}.\n\n${facts()}\n\nReason from the visitor's job to THREE or FOUR layouts that would each do it well, and that a client can tell apart at a glance. ${SHAPES[f]}\nUse forms people already know. No metaphors, no theme, no riddles. They have no photos to give you: every layout must be complete and good with words, lists, prices, real interface and colour alone, with no empty places for photos.${old.length?`\nThey have seen these:\n${was.join('\n')}\n${wish?`They said: "${wish}". Follow it exactly. If they like one of these, or parts of two, start from that.`:'They want others.'}`:''}\n\nReply with one JSON object per line and nothing else, one line per layout:\n{"name":"two to four plain words for the arrangement","idea":"when it is the best choice, at most 14 words, starting with Best","best":true only for the one you would choose,"spec":"for the designer, 70 to 110 words: what stands where on the first screen with rough sizes, what each part holds, and what follows below"}\nWrite name and idea in their language.`,{modelTier:'complex'},o=>{
   if(o.name&&o.spec&&L.length<4&&!L.some(l=>l.name===String(o.name))){const l={id:'l'+ids++,name:String(o.name),idea:String(o.idea||''),best:o.best===true,spec:String(o.spec),html:'',busy:false};L.push(l);jobs.push(sketch(f,l))}})
  if(!L.length)throw{code:'upstream_error'}
  await Promise.all(jobs)}
@@ -561,6 +585,23 @@ function pen(id,f,follow){let p=null,painted=0
   // Where a page cannot run the live view, show it in steps.
   if(!p.ok&&Date.now()>painted&&h.search(/<body/i)>0){painted=Date.now()+2600;paint(box,themed(h))}}}
 
+// Replaces exact pieces of a design. A piece that is not found exactly once is left alone.
+const swap=(html,o)=>o.find&&typeof o.replace==='string'&&html.split(o.find).length===2?html.replace(o.find,()=>o.replace):null
+// A comment changes the design in place, in seconds. Only a change that touches everything makes it new.
+async function change(say,part){
+ const f=S.format,old=S.html[f],theme=S.theme;let html=old,redo=false,n=0;making={quick:true,seen:[]};S.asked.push(part?`${say} (about: ${part.label})`:say);draw()
+ try{
+  await lines(`You are the lead designer. The client looks at the ${FORMATS[f].name} you made and says:\n"""${say}"""${part?`\nThey pointed at this part of it, "${part.label}":\n${part.html}`:''}\n\n${facts()}\n\n${VARS}\n\nDo what they ask everywhere it matters, and nothing they did not ask. Think of what they mean: if a price should be more visible, also give it the room it needs. Keep everything on the grid, on a phone too. Never invent facts.\n\nReply with one JSON object per line and nothing else:\n{"see":"what you changed, in plain words for the client, at most 12 words","find":"text copied exactly from the HTML, long enough to occur only once","replace":"what to put in its place"}\nUse as many lines as needed, each with a different "find". If they want other colours or another lettering overall, reply with one line {"theme":"id","see":"what you changed"} from this list, and no other line unless needed: ${LIBRARY.map(t=>t.id).join(', ')}. If the change is so large that most of the design must be made again, reply with only {"redo":true}. If they only ask something, or you cannot do it, reply with only {"see":"a short answer"}.\n\nThe HTML:\n${old}`,{modelTier:'complex',cache:false},o=>{
+   if(o.redo)redo=true
+   if(o.theme&&LIB.has(o.theme)){let t=S.themes.find(t=>t.lib===o.theme);if(!t)S.themes.push(t=sound({...LIBRARY[LIB.get(o.theme)],idea:'You asked for this look'}));S.pick=t.id;S.theme={...t};n++}
+   const h=swap(html,o);if(h){html=h;n++;S.html[f]=html}
+   if(o.see&&(h||o.theme||!o.find))making.seen.push(String(o.see))})
+ }catch(e){S.html[f]=old;S.theme=theme;S.asked.pop();making=null;throw e}
+ const told=making.seen;making=null
+ if(redo||!n&&!told.length){S.asked.pop();S.told=[];return makeDesign(part?`${say} (about: ${part.label})`:say)}
+ if(n){S.before[f]=old;S.beforeTheme=theme;S.skill=''}else S.asked.pop()
+ S.told=told}
+
 let making=null
 async function makeDesign(change){
  const f=S.format,l=S.layout[f],old=S.html[f];making={seen:[],step:'draw'};if(change)S.asked.push(change)
@@ -579,8 +620,8 @@ async function check(f,html){
   making.step='check';if(box)paint(box,themed(html));draw()
   const T=themed(html),shots=[...await snap(T,{w:F.w,slice:1000,scale:.8,type:'image/jpeg',maxSlices:3}),...(f==='landing'?await snap(T,{w:390,slice:1100,scale:1,type:'image/jpeg',maxSlices:1}):[])]
   await lines(`You are the art director. The pictures show a design as it really looks: ${f==='landing'?'the page at 1280 wide from the top down, and last the first screen on a phone':'all of it from the top down'}.\n\n${facts()}\n\nLook without thinking of the code. In this order: anything broken, cut off, overlapping or empty; whether the visitor finds what they came for on the first screen; uneven gaps and things that do not line up; weak or unclear pictures and icons; text that is too small or too pale; anything stated as fact that the client did not say.\nRepair the 3 to 8 faults that matter most. The colours and fonts are CSS variables of the theme: use them, write no hex colours. Reply with one JSON object per line and nothing else:\n{"see":"the fault in plain words for the client, at most 12 words","find":"text copied exactly from the HTML, long enough to occur only once, on one line if you can","replace":"what to put in its place"}\nIf nothing needs repair, reply with {}.\n\nThe HTML:\n${html}`,{modelTier:'complex',images:shots.slice(0,4)},o=>{
-   if(!o.find||typeof o.replace!=='string'||html.split(o.find).length!==2)return
-   html=html.replace(o.find,()=>o.replace);if(o.see)making.seen.push(String(o.see))})
+   const h=swap(html,o);if(!h)return
+   html=h;if(o.see)making.seen.push(String(o.see))})
  }catch(e){if(e?.code==='cancelled')throw e}
  return html}
 
@@ -590,11 +631,26 @@ async function run(job){
  if(running)return;running=true;ctl=new AbortController();$('workSay').textContent=$('skillSay').textContent=$('startSay').textContent='';draw()
  try{await job()}catch(e){if(e?.code!=='cancelled')saying().textContent=why(e);return e||{}}
  finally{running=false;keep();draw()}}
-function go(view){S.view=view;$('comment').value='';keep();draw();scrollTo({top:0});$(view==='skill'?'skillTitle':'ask').focus({preventScroll:true})}
+function go(view){S.view=view;S.told=[];part=null;$('pieceSay').textContent='';$('comment').value='';keep();draw();scrollTo({top:0});$(view==='skill'?'skillTitle':'ask').focus({preventScroll:true})}
 const toThemes=async wish=>{const old={list:S.list,seen:[...S.seen],asked:[...S.asked],themes:S.themes,theme:S.theme,pick:S.pick,card:S.card,themesOut:[...S.themesOut]};go('theme');const e=await run(()=>makeThemes(wish));if(e&&!S.themes.length&&S.list.length>=6){S.pairing||six();keep();draw()}
  else if(e&&!S.themes.length){Object.assign(S,old);if(!S.themes.length)S.view='start';keep();draw();if(e.code!=='cancelled')saying().textContent=why(e)}}
 const toLayouts=async wish=>{const f=S.format,old=S.layouts[f],was=S.layout[f];go('layout');const e=await run(()=>makeLayouts(wish));if(e&&!S.layouts[f]?.some(l=>l.html)){if(old)S.layouts[f]=old,S.layout[f]=was;else{delete S.layouts[f];S.view='theme'}keep();draw();if(e.code!=='cancelled')$('workSay').textContent=why(e)}}
 const toDesign=async change=>{go('design');const f=S.format,e=await run(()=>makeDesign(change));if(e&&!S.html[f]){S.view='layout';keep();draw();if(e.code!=='cancelled')$('workSay').textContent=why(e)}}
+let part=null
+async function steer(){
+ const say=$('comment').value.trim(),v=S.view;if(!say)return $('comment').focus();$('comment').value=''
+ if(v==='theme'){S.pairing=false;return toThemes(say)}
+ if(v==='layout')return toLayouts(say)
+ const p=part;part=null;if($('full').open)$('full').close();draw();const e=await run(()=>change(say,p));if(e){$('comment').value=say;if(e.code!=='cancelled')$('workSay').textContent=why(e)}else{scrollTo({top:0,behavior:'smooth'})}}
+$('steer').onsubmit=e=>{e.preventDefault();if(!running)steer()}
+$('partOff').onclick=()=>{part=null;drawSteer()}
+function drawSteer(){
+ const v=S.view,on=['theme','layout','design'].includes(v)&&!running&&(v==='theme'?S.pairing||S.themes.length:v==='layout'?(S.layouts[S.format]||[]).some(l=>l.html):S.html[S.format])
+ $('steer').hidden=!on;if(v!=='design')part=null;$('part').hidden=!part;if(part)$('partName').textContent='About: '+part.label
+ $('comment').placeholder=v==='design'?(part?'What should be different here?':'Say what to change: show the price higher up, a shorter headline, a darker look'):v==='theme'?'Say what you like: calmer, bolder, dark blue, more like a good hotel':'Say what you want: the list from the first with the large preview of the second'
+ $('point').hidden=v!=='design'||$('full').open
+ const box=$('full').open?$('fullSteer'):$('steerHome');if($('steer').parentNode!==box)box.append($('steer'))}
+$('point').onclick=()=>open(S.format,`Your ${FORMATS[S.format].name}`,themed(S.html[S.format]),true)
 function pickTheme(t){S.pick=t.id;S.theme={...t};S.skill='';keep();draw()}
 function useLayout(l){S.layout[S.format]=l;S.skill='';toDesign()}
 // Their own brand colour, put into the theme they picked.
@@ -609,6 +665,7 @@ function borrow(keys,from,what){const base=S.themes.find(t=>t.id===S.pick),t={..
 let shown=''
 const button=(t,f,go)=>el('button',{type:'button',textContent:t,onclick:f,className:go?'go':''})
 function draw(){
+ drawSteer()
  drawWall()
  const work=['theme','layout','design'].includes(S.view)
  $('start').hidden=S.view!=='start';$('work').hidden=!work;$('skill').hidden=S.view!=='skill';$('steps').hidden=S.view==='start'
@@ -622,9 +679,9 @@ function drawSteps(){
 function drawWork(){
  const v=S.view,f=S.format,name=FORMATS[f].name,L=S.layouts[f]||[],pairing=v==='theme'&&S.pairing,reading=v==='theme'&&running&&!S.themes.length&&!pairing
  $('stop').hidden=!running;$('back').hidden=running
- $('ask').textContent=v==='theme'?(pairing?'This or that?':reading?'Getting to know you':'Pick a theme'):v==='layout'?(L.length||!running?'Pick a layout':'Working out the layouts'):running?(making?.step==='check'?'Checking its own work':`Designing your ${name}`):`Your ${name}`
+ $('ask').textContent=v==='theme'?(pairing?'This or that?':reading?'Getting to know you':'Pick a theme'):v==='layout'?(L.length||!running?'Pick a layout':'Working out the layouts'):running?(making?.quick?'Making your change':making?.step==='check'?'Checking its own work':`Designing your ${name}`):`Your ${name}`
  $('about').textContent=pairing?'Press the one you like more. Go with your first feeling.':v==='theme'?(reading?(S.heard.length?'This is what Claude takes from your words.':'Claude is reading what you wrote.'):running?'Claude is still looking up your website.':'Colours, lettering and shapes only. The layout comes next.')
-  :v==='layout'?(running&&!L.length?S.job:'Each does the job in a different way, in your theme.'):running?(making?.step==='check'?(making.seen.at(-1)?'Repairing: '+making.seen.at(-1):'Claude is looking at it with fresh eyes.'):`${S.theme.name}, ${S.layout[f].name.toLowerCase()}. Watch it being made.`):`${S.theme.name}, ${S.layout[f]?.name.toLowerCase()}. Press it to open full size.`
+  :v==='layout'?(running&&!L.length?S.job:'Each does the job in a different way, in your theme.'):running?(making?.quick?(making.seen.at(-1)||'Claude is working on it. You see each change as it lands.'):making?.step==='check'?(making.seen.at(-1)?'Repairing: '+making.seen.at(-1):'Claude is looking at it with fresh eyes.'):`${S.theme.name}, ${S.layout[f].name.toLowerCase()}. Watch it being made.`):`${S.theme.name}, ${S.layout[f]?.name.toLowerCase()}. Press it to open full size.`+(S.told?.length?` Changed: ${S.told.map(x=>x.replace(/[.\s]+$/,'')+'.').join(' ')}`:'')
  // What Claude took from their words
  const H=$('heard');H.hidden=v!=='theme'||!S.heard.length&&!reading
  const rows=()=>S.heard.map(h=>el('li',{className:h.said?'':'gap'},el('q',{textContent:h.said||'You did not say'}),el('span',{textContent:h.means})))
@@ -641,11 +698,11 @@ function drawWork(){
   const c=document.querySelector(`[data-look="${l.id}"]`),box=c.querySelector('.shot'),row=c.lastChild,sel=v==='theme'?S.pick===l.id:v==='layout'&&S.layout[f]?.id===l.id
   c.classList.toggle('on',sel)
   c.querySelector('h3').replaceChildren(l.name||'',...(l.best?[el('span',{className:'best',textContent:l.tag||'Claude would pick this'})]:[]));c.querySelector('.cap p').textContent=l.failed?'This one did not finish.':l.idea||'';c.querySelector('.cap').hidden=!l.name
-  const html=v==='theme'?tile(l):l.html&&!(v==='design'&&running)?themed(l.html):'',mark=html?String(html.length)+(v==='theme'?'':JSON.stringify(S.theme))+html.slice(-1500):''
+  const html=v==='theme'?tile(l):l.html&&!(v==='design'&&running&&!making?.quick)?themed(l.html):'',mark=html?String(html.length)+(v==='theme'?'':JSON.stringify(S.theme))+html.slice(-1500):''
   if(html&&box.dataset.mark!==mark){box.dataset.mark=mark;paint(box,html);box.querySelector('.tag')?.remove();if(v==='design')box.append(el('span',{className:'tag',textContent:'Open full size'}))}
   if(!html){delete box.dataset.mark;box.querySelector('.tag')?.remove();if(!box.querySelector('iframe')&&!box.querySelector('.wait'))box.append(waiting(l.failed?'This one did not finish':'Drawing…'))}
   if(l.failed)box.querySelector('.bar')?.remove()
-  box.onclick=()=>l.side?answer(l.side):v==='theme'?pickTheme(S.themes.find(t=>t.id===l.id)):html&&open(v==='layout'&&f!=='pdf'?BOARD[f]:f,l.name||`Your ${name}`,html)
+  box.onclick=()=>l.side?answer(l.side):v==='theme'?pickTheme(S.themes.find(t=>t.id===l.id)):html&&open(v==='layout'&&f!=='pdf'?BOARD[f]:f,l.name||`Your ${name}`,html,v==='design'&&!running)
   if(l.side)box.setAttribute('aria-label',`I like this one more: ${LIBRARY[S.pair[l.side]].name}`);else if(v==='theme'){box.setAttribute('aria-pressed',sel);box.setAttribute('aria-label','Pick '+l.name)}
   row.replaceChildren(...(v==='layout'&&!running?[l.html?button(sel?'Make it again':'Use this layout',()=>useLayout(l),sel||!S.layout[f]&&l.best):button('Try again',()=>run(()=>sketch(f,l)))]:[]))
   row.hidden=!row.children.length}
@@ -675,105 +732,185 @@ function drawNext(){
  $('taste').hidden=!(S.notes.length+S.lean.length)||v!=='theme'
  $('primary').replaceChildren(...(v==='theme'?(S.theme?[button(S.layout[f]?`See my ${FORMATS[f].name} in this theme`:'Next: pick a layout',()=>S.layout[f]&&S.html[f]?go('design'):S.layouts[f]?go('layout'):toLayouts(),true)]:[button('Choose for me',()=>{pickTheme(S.themes.find(t=>t.best)||S.themes[0]);toLayouts()},true)])
   :v==='layout'?(S.layout[f]?[]:[button('Choose for me',()=>useLayout(L.find(l=>l.best&&l.html)||L.find(l=>l.html)))])
-  :[button('Keep my skill',()=>S.skill?go('skill'):writeSkill(),true),...KINDS.filter(k=>k!==f).map(k=>button(S.html[k]?`Open my ${FORMATS[k].name}`:`Make a ${FORMATS[k].name} too`,()=>{S.format=k;for(const i of document.getElementsByName('format'))i.checked=i.value===k;S.html[k]?go('design'):S.layouts[k]?go('layout'):toLayouts()})),...(S.before[f]?[button('Undo the last change',()=>{S.html[f]=S.before[f];delete S.before[f];S.asked.pop();S.skill='';keep();draw()})]:[])]))
+  :[button('Finish: take it with my skill',()=>S.skill?go('skill'):writeSkill(),true),...pieceButtons(f,$('pieceSay')),...KINDS.filter(k=>k!==f).map(k=>button(S.html[k]?`Open my ${FORMATS[k].name}`:`Make a ${FORMATS[k].name} too`,()=>{S.format=k;for(const i of document.getElementsByName('format'))i.checked=i.value===k;S.html[k]?go('design'):S.layouts[k]?go('layout'):toLayouts()})),...(S.before[f]?[button('Undo the last change',()=>{S.html[f]=S.before[f];delete S.before[f];if(S.beforeTheme)S.theme=S.beforeTheme;delete S.beforeTheme;S.told=[];S.asked.pop();S.skill='';keep();draw()})]:[])]))
  $('primary').hidden=!$('primary').children.length
- $('actTitle').textContent=v==='design'?'What would you change?':v==='theme'?'None of them right?':'Want other layouts?'
- $('comment').placeholder=v==='design'?'Show the price higher up. Make the headline shorter.':v==='theme'?'Calmer. Bolder. More like a good hotel.':'I want people to see all the items straight away.'
- $('buttons').replaceChildren(...(v==='design'?[button('Make this change',()=>{const t=$('comment').value.trim();if(!t)return $('comment').focus();S.skill='';toDesign(t)})]:v==='theme'?[button('Show me others',()=>moreThemes($('comment').value.trim())),button('Compare three more pairs',()=>{pairUp(3);if(S.pairing)S.themes=[];keep();draw();scrollTo({top:0})})]:[button('Show other layouts',()=>toLayouts($('comment').value.trim()))]))
+ $('buttons').replaceChildren(...(v==='design'?[]:v==='theme'?[button('Show me others',()=>moreThemes()),button('Compare three more pairs',()=>{pairUp(3);if(S.pairing)S.themes=[];keep();draw();scrollTo({top:0})})]:[button('Show other layouts',()=>toLayouts())]))
+ $('act').hidden=!$('buttons').children.length&&$('taste').hidden
  $('notes').replaceChildren(...S.notes.map((t,i)=>el('li',{},el('span',{textContent:t}),(()=>{const x=button('×',()=>{S.notes.splice(i,1);keep();draw()});x.setAttribute('aria-label','Remove: '+t);return x})())),...S.lean.map((t,i)=>el('li',{},el('span',{textContent:`Seems to lean to ${t}. A guess from your quick picks.`}),(()=>{const x=button('×',()=>{S.lean.splice(i,1);keep();draw()});x.setAttribute('aria-label','Remove: '+t);return x})())))}
 
-/* ---------- The skill ---------- */
-const FORMATSMD=`# Formats
+/* ---------- The skill: a router, a guide per format, a method, the theme, and their taste ---------- */
+const GUIDES={"formats/app-screen.md": "# App or product screen\n\nFor a tool, a form, a dashboard or a mini app.\n\n## Before you design\n\nName the one task of this screen, and how often it is done. Done every day: dense and fast. Done once: guided, one step at a time.\n\n## Build\n\n- What people need to do the task is visible without opening anything. The rest is one press away.\n- Use the forms people know: list and detail, table, form, steps. Do not invent new controls.\n- Text at least 14 px in tables and 16 px in forms. Labels stand above their fields and stay there.\n- The accent marks what to press and what is selected, nothing else.\n- Buttons say what happens: \"Send invoice\", not \"Submit\".\n\n## Every state\n\nDraw these as well, they are where products feel cheap or careful:\n1. Empty: say what goes here and give the first action.\n2. Loading: keep the shape of the page.\n3. Wrong: say what happened and what to do, next to the place.\n4. Full: long names, a hundred rows, large numbers.\n5. Done: confirm it, and offer what usually comes next.\n\n## Deliver\n\nWorking HTML with real-looking content marked as example. Every control can be reached with the keyboard, and you can see where you are.\n", "formats/deck.md": "# Deck\n\nFor a pitch, an update or a talk. Slides are 1280 x 720.\n\n## Before you design\n\n1. Is it presented aloud, or read alone? Aloud: one idea and few words. Read alone: full sentences that work without a speaker.\n2. Write down the one thing the audience should decide or do at the end.\n3. **Write all the titles first.** Each title is a full sentence that says what the slide shows: \"Revenue tripled in a year\", not \"Revenue\". Read only the titles aloud. If they do not tell the story, fix them before drawing anything.\n\n## Build\n\n- One point per slide, and one thing to look at: a large number, a chart, a product screen, a short comparison.\n- Text at least 24 px. Titles 40 to 60 px, in the same place on every slide.\n- Same margins on every slide, at least 64 px. Everything stands on one grid.\n- Vary the arrangement: never the same one three times in a row. The cover is the calmest slide.\n- Charts: label the bars or lines directly, mark the one that matters in the accent, leave out grid lines nobody reads. Say where the numbers come from.\n- No buttons or menus. A slide is not a web page.\n\n## Usual order for a pitch\n\nWhat we do, the problem, how it works, proof, the market, the team, what we ask for. Leave out what you have nothing true to say about.\n\n## Deliver\n\nOne HTML file with a section of exactly 1280 x 720 per slide, and a PDF made from it. Look at every slide at full size, then at all of them together, small.\n", "formats/document.md": "# Document\n\nFor a proposal, a report or a guide of two to twelve pages, A4.\n\n## Before you design\n\n- Page one stands alone: the answer, the price or the decision, and what happens next. Many readers stop there.\n- Give every page one task, and write it down. A page without a task goes.\n\n## Build\n\n- One main column, 60 to 75 characters wide. Notes and small facts may stand in the margin.\n- Text 10 to 11 pt, line height about 1.5. Headings that say something: \"You pay only for what you use\", not \"Pricing\".\n- The same place on every page for the title, the page number and the name.\n- Break up long text with what helps: a table, a worked example, a short list, a diagram. Never a box around a normal paragraph.\n- Tables: text to the left, numbers to the right, thin lines between rows only.\n- The strong panel of the theme is for the cover or for the key figure, not for every heading.\n\n## Page breaks\n\nNo heading alone at the foot of a page. No single line alone at the top. Tables repeat their head on the next page. A signature never stands on a page of its own.\n\n## Deliver\n\nA PDF with text that can be selected, and the source file. Look at every page.\n", "formats/email.md": "# Email\n\nFor a newsletter, an announcement or an invitation.\n\n## Build\n\n- One reason to write, one action. Subject at most 45 characters. The first line continues the subject and does not repeat it.\n- One column, 600 px wide. Text 16 px. The button at least 44 px high.\n- Many mail apps drop web fonts, and some drop CSS. Set a fallback font, put styles on the elements, and use tables for columns.\n- It must work with pictures off: no words inside pictures, alt text on every picture.\n- Test it in dark mode: logos need their own ground.\n- Colours: page ground, one accent for the button. The strong panel at most once, for the main message.\n\n## Deliver\n\nHTML with the styles on the elements, a plain text version, and three subject lines to choose from. An unsubscribe link and a postal address belong in every newsletter.\n", "formats/one-pager.md": "# One-page PDF\n\nFor a product sheet, an offer, a menu, a flyer or a leave-behind. One sheet of A4, 210 x 297 mm (794 x 1123 px).\n\n## Before you design\n\nFinish this sentence: \"When they put it down, the reader knows ___ and does ___.\" If it needs a second \"and\", it is two sheets.\n\nAsk how it arrives. Handed over: it must be understood from arm's length. Attached to an email: it is opened on a phone first, so the top third must say it all.\n\n## Build\n\n- One path for the eye: what it is, why it matters to them, the proof, what to do.\n- One element is clearly the largest: a number, a sentence, a product screen or a price.\n- Text at least 9.5 pt (13 px). Margins at least 14 mm. Nothing important within 5 mm of the edge.\n- Paper cannot be pressed: write the address, phone or web address out in full. Never \"click here\".\n- Every number has its source or date in small type.\n- Colour: the ground stays light if it will be printed on an office printer. Check that it still reads in black and white.\n\n## Deliver\n\nA PDF of exactly one page. Add @page{size:A4;margin:0} to the HTML. Then check: page count is one, nothing cut off, no blanks left by accident.\n", "formats/social-post.md": "# Social post\n\n## Sizes\n\n| Where | Size |\n|---|---|\n| Feed, square | 1080 x 1080 |\n| Feed, tall | 1080 x 1350 |\n| Story | 1080 x 1920, keep 250 px free at the top and bottom |\n| Link preview, LinkedIn | 1200 x 627 |\n\n## Build\n\n- One message, at most 12 words on the picture. The rest goes in the caption.\n- It must read at the size of a stamp. Shrink it to 150 px wide and look.\n- Text at least 40 px on a 1080 px picture. Strong contrast.\n- Use the theme's strong panel or accent as the ground. A quiet page colour disappears in a feed.\n- The name is small, always in the same corner.\n- A series: same grid, same type, only the message and one colour change.\n\n## Deliver\n\nPNG at the exact size, and the caption as text. Write alt text: what the picture shows, in one sentence.\n", "formats/website.md": "# Website\n\nFor a home page, a landing page, a shop or a catalogue.\n\n## Before you design\n\n1. Decide with [method/reader.md](../method/reader.md) who opens it and what they came to do.\n2. Say which kind of page it is:\n   - **About one thing** (a product, a service, an event). The visitor must first understand it. Lead with what it is, for whom, and the real thing shown at work.\n   - **A place with many things** (a shop, a marketplace, a directory). The visitor came for the things. Show them on the first screen, with a search or filters. No large opening above them.\n3. Choose the layout with [method/layout.md](../method/layout.md).\n\n## Build\n\n- The first screen, 1280 x 800, already does the visitor's job. So does the first screen on a phone, 390 x 844.\n- One main action, in the same words at the top and at the end. A second action is a plain link.\n- Every section answers a question the visitor has, in the order they would ask. Stop when they are answered.\n- Show the real thing: the product's screen, a price list, a booking panel, a filled-in example. Label an example as an example.\n- Things that are equal to the visitor look equal: same card, same size, same facts in the same place.\n- Use the strong panel of the theme once or twice, where it matters most.\n- Body text 16 to 18 px, lines of 45 to 75 characters. Headings in clear steps, at most three sizes.\n- Phone: one column, no sideways scroll, buttons at least 44 px high, text at least 16 px.\n\n## Deliver\n\nOne HTML file with the CSS inside. Links work or are marked. Alt text on pictures. Tell the person what is still blank: prices, address, legal pages, a privacy link.\n", "method/check.md": "# Check before you show it\n\nLook at a picture of the piece, not at the code. Look at it at full size, part by part, and once small. If you can, let someone who did not make it do this.\n\n## In this order\n\n1. **Broken?** Cut off, overlapping, empty, sideways scroll on a phone.\n2. **The job.** In five seconds: what is this, is it for me, what do I do next?\n3. **Taste.** Go through [taste.md](../taste.md) line by line. Does it follow each one?\n4. **True.** Every fact, number and name came from the person. Take out what did not.\n5. **Order.** Is the most important thing the largest? Is there one clear path?\n6. **Finish.** Edges line up, gaps are even, text has contrast of at least 4.5 to 1.\n\nFix the worst fault fully, then look again. Stop when a round finds nothing real.\n\n## Signs that nobody chose\n\nTake these out unless there is a reason for this reader:\n\n- a centred headline with two equal buttons\n- three equal boxes with an icon each\n- a small capital label above every heading\n- text with a colour gradient, glass panels, a glow\n- an icon beside every line, a shadow on every box\n- a fake browser window, a row of logos that proves nothing\n- stock phrases: \"seamless\", \"unlock\", \"elevate\", \"not just X, but Y\"\n- praise with no name, numbers with no source\n\nThen tell the person what you checked, and what you could not check.\n", "method/layout.md": "# Choose the layout\n\nThere is no fixed layout per kind of piece. The layout follows from what the reader came to do.\n\n1. Think of three places, on screen or in real life, where people already do this job well. What comes first there, and why does it work?\n2. Write down three truly different layouts in one line each: what stands first, how much room each thing gets, what follows.\n3. Walk through each one as the reader. Where would they hesitate? What stands between them and what they came for?\n4. Keep the one that gets the job done soonest. Say why in one sentence. If the sentence would fit any business, think again.\n\nWhen the choice is really open, show the person two or three as quick previews in their theme and let them pick.\n\n- What matters most is the largest thing. Decide what is seen first, second and third, and make the difference plain.\n- Use forms people know. Be original in the care, not in the way it works.\n- It must still work with twice as much content, and with half.\n- No photos? Then design something that is complete without them. Never leave grey boxes.\n", "method/reader.md": "# Who is it for\n\nDo this first. It takes two minutes and decides most of the design.\n\n1. **Who opens this, and what happened just before?** A search, a friend's link, a sheet put in their hand?\n2. **What did they come to get done?** \"When ___, I want to ___, so that I can ___.\" Take it from their life, not from the company's wishes.\n3. **What must they know before they say yes?** Three to five questions in their words, in the order they would ask.\n4. **What is the one action,** and what makes them hesitate?\n5. **How is it used?** Read or scanned, once or every week, on a phone, printed, passed on?\n\nWrite the answers in five lines and show them to the person before you design.\n\nIf you do not know something, ask one short question. Never fill the gap with an invented fact: no made-up prices, customers, ratings, dates or numbers. Leave a clearly marked blank instead.\n"}
+const ONCE={"ignore": "# Atlas skips these completely: not indexed, not searchable, not read.\n_input/\n_fleet/\n_tools/\n_build/\n.obsidian/\n.claude/\n\n#! index-only\n# Below this line: indexed and searchable, read only when you or your AI app ask for it.\nsources/saved-skills/\n", "rules": "# Rules for AI apps\n\n## Saving\n- Save new or corrected durable facts and decisions from our conversations automatically unless I say otherwise. Keep a dated note, skip secrets, repeats and transcripts, and tell me what you saved.\n- Queue a source only for the current task or to correct an indexed fact. Respect any request to wait or keep something off the record.\n- Always ask before you replace or delete something already saved, except a contradiction record as the next rule says.\n- Contradictions (atlas_index lists them): when I have said which side is right, or that both hold (different dates, places or scopes), save what I said as a dated note, delete the record and tell me. If I have not, leave it open and ask me when the topic comes up. (Rewrite this line to make your AI ask before deleting.)\n- Ask before you change these rules or a skill, then change it with one atlas_write_instructions call. (Rewrite this line to let your AI change them on its own.)\n"}
+// Claude writes only what is personal. Everything else is the same for everybody.
+const SKILL=`You write the two personal files of a design skill: the files that let any Claude make new things in this person's taste, without seeing this conversation. The skill already has a router, a guide for each format, a working method and the exact theme as CSS. Do not repeat general design advice.
 
-Read only the part for what you are making. The look comes from SKILL.md. This file says how each piece is built.
+Reply in exactly this form and with nothing else:
+{"name":"lowercase words with hyphens, from their business name, ending in -design, at most 40 characters","description":"one sentence under 260 characters: designs anything people will look at for this business, in its owner's taste, and when to use it, naming websites, decks, one-page PDFs, documents, posts, emails and app screens","idea":"two sentences: what every piece must feel like, and to whom"}
+=== taste.md
+# Taste
+A first line that says whose taste this is and that it wins over general advice. Then:
+## What they choose
+Each line: the choice, the reason, and a concrete example from what they picked or said.
+## What they turn down
+The same, from what they passed over or asked to change.
+## What they said, word for word
+Short quotes from their own words and comments. Only real ones.
+## Guesses
+What you inferred and they did not confirm, each starting with "A guess:". A few quick picks between two themes are only a guess.
+## Log
+One line per decision so far, newest last. End with: "Add a line here after every piece: the date, what they chose or changed, and why."
+=== brand.md
+# Brand
+## Who it is for
+The business, its visitors, and what they come to get done.
+## Colours at work
+Which colour does which job and roughly how much of a page it covers, with exact hex. Where the strong panel goes. What never to do with the accent.
+## Type at work
+Which typeface for what, sizes for screen, slide and print.
+## Pictures
+What pictures show here, how they are built, what never to draw.
+## Layout
+The arrangement they chose and why it fits, which they passed over, and when another would be right.
+## Words
+How they sound, with three lines that fit and three that do not.
 
-## Landing page
-- Decide who it is for and the one thing they should do. The action stands in the first screen and again at the end, in the same words.
-- The first screen is one composition with one large picture. Check it at 1440 x 900 and at 390 x 844.
-- Every section shows something: the product at work, a picture, a diagram, or one sentence set very large. Change the shape from section to section.
-- Phone: one column, the picture stays large, nothing scrolls sideways, buttons are at least 44 px high.
-
-## Deck
-- 1280 x 720. One idea per slide, said in the title. Text at least 24 px.
-- Change the composition: cover, statement, picture, comparison, close. Never the same layout three times in a row.
-- It must make sense when someone reads it without the speaker.
-
-## PDF and print
-- A4 is 210 x 297 mm. Text margins at least 14 mm, text at least 9.5 pt.
-- The page has one thing you see from across the room and one path for the eye.
-- Render it and look: no heading alone at the foot of a page, no lines cut off, colours still readable in black and white.
-
-## Social post
-- One picture, one line. It must read at the size of a stamp.
-
-## Anything else
-- Ask where it will be seen, for how long, and from how far away. Set the size of the type from that.
-`
-const JUDGEMD=`# Judge before you show
-
-Look at the rendered piece, never at the code. If you can, let someone who did not make it do this, with only the picture and the taste section.
-
-Score each from 0 to 5. Anything under 3 is fixed before the person sees it.
-1. Theirs: could a competitor use it by changing the name? Then it is a 1.
-2. First second: is there one thing to look at, and is it the right one?
-3. Taste: does it follow every line in the taste section?
-4. Craft: alignment, spacing, type steps, contrast, nothing cut off or overlapping.
-5. Picture: recognisable at once, well drawn, cropped with intent.
-6. Words: short, concrete, true. No invented facts.
-
-Signs that nobody chose: a centred heading with two buttons, three equal cards in a row, a small capital label above every heading, gradients on text, glass panels, icons beside every line, the same rounded corner on everything, a shadow on every block, stock phrases. If you cannot say why it is there for this reader, take it out.
-
-Then say what you checked, and what you could not check.
-`
-
-const SKILL=`Write a SKILL.md: the design skill that lets any Claude make new things in this person's taste, without seeing this conversation. It must stand alone.
-
-Start with YAML frontmatter: name (lowercase words with hyphens, ending in -design, at most 40 characters) and description (one sentence under 300 characters, unquoted and without a colon: what it is for and when to use it, naming landing pages, decks, documents, posts and anything else people will look at).
-Then, in Markdown:
-1. The idea in two sentences: what every piece must feel like, and to whom.
-2. Taste: what they choose and what they refuse, each with the reason and a concrete example from their picks. This is the heart.
-3. Colours: a table with exact hex, the job of each and roughly how much of a page it covers. Which text goes on which ground. Take the values from the theme given below, not from memory.
-4. Type: exact Google Fonts, weights, sizes for screen, slide and print, line height, spacing, and a fallback.
-5. Pictures: what they show, such as the product's real screen, a price list or a preview, how these are built, and what never to draw. Include one small finished piece of HTML from the design as a reference.
-6. Layout: the arrangement they chose and when to use it, which they passed over, how to choose another from the reader's job, and how the first screen, a slide and a printed page are built, with proportions. What to do in a format nobody named.
-7. Words: how they sound, with three lines that fit and three that do not.
-8. A CSS starting block: the theme's variables exactly as given, and the main elements built from them.
-9. Before you hand it over: 6 checks that can fail.
-10. Working method: make variations that are different bets when the choice is open, look at each at desktop and phone size, judge it against the taste section, fix the worst fault, then show it. After the person picks, add one line about why to the taste section, so the skill learns.
-The folder also holds references/theme.css (the exact theme, to paste first), references/formats.md and references/judge.md: say when to read each. If it holds examples/, say to open them first and match their quality.
-Rules: use exact values. Never state facts about the business that the person did not give; say to ask. Mark anything you inferred as "a guess". No filler. At most 14000 characters.
-Reply with only the file, starting with ---.`
+Rules: use exact values from the theme below. Never state facts about the business that the person did not give. No filler. taste.md at most 5000 characters, brand.md at most 6000.`
+const parts=raw=>{const m=/^\s*(?:```\w*\s*)?(\{[^\n]*\})\s*\n=== taste\.md\s*\n([\s\S]*?)\n=== brand\.md\s*\n([\s\S]*)$/.exec(raw||'');if(!m)return null;try{const h=JSON.parse(m[1]);return{name:String(h.name||'my-design').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'my-design',description:line(h.description||'Designs anything people will look at, in this person\'s taste.'),idea:line(h.idea||''),taste:m[2].trim()+'\n',brand:m[3].replace(/\n```\s*$/,'').trim()+'\n'}}catch{return null}}
+const line=s=>String(s).replace(/\s+/g,' ').trim()
 async function writeSkill(change){
  const before=S.skill;S.trial='';if(!change)S.skill='';go('skill')
  const e=await run(async()=>{
-  const {text,truncated}=await sample(`${SKILL}\n\n${facts()}\n\nThe theme, exact values:\n${vars(S.theme)}\nFonts: ${link(S.theme)}\n\n${Object.entries(S.html).filter(([,h])=>h).map(([f,h])=>`Their ${FORMATS[f].name}, layout "${S.layout[f].name}" (${S.layout[f].spec}):\n${h}`).join('\n\n')}${change?`\n\nThe skill as it is now:\n${before}\n\nA fresh Claude used it to make "${S.task}". The person says this is off: "${change}". Change the rules that caused it, keep the rest.`:''}`,{modelTier:'complex',cache:false,signal:ctl.signal,onText:({text})=>{$('paper').textContent=text}})
-  const i=text.indexOf('---');S.skill=text.slice(Math.max(0,i)).replace(/\n```\s*$/,'')
-  if(truncated)$('skillSay').textContent='The end is missing. Correct the skill or write it again.'})
- if(e&&!S.skill){S.skill=before;if(!before){S.view='design'}keep();draw();if(e.code!=='cancelled')saying().textContent=why(e)}}
-const slug=()=>(S.skill.match(/^name:\s*["']?([a-z0-9-]+)/m)?.[1]||'my-design').slice(0,60)
-const FILENAMES={landing:'website',deck:'deck',pdf:'one-page'}
-const skillFiles=(name=slug())=>[['SKILL.md',S.skill.replace(/^name:.*$/m,'name: '+name)],['references/theme.css',`@import url("${link(S.theme)}");\n${vars(S.theme)}\n`],['references/formats.md',FORMATSMD],['references/judge.md',JUDGEMD],...Object.entries(S.html).filter(([,h])=>h).map(([f,h])=>[`examples/${FILENAMES[f]}.html`,themed(h)])]
-const today=()=>new Date().toLocaleDateString('sv')
-const line=s=>String(s).replace(/\s+/g,' ').trim()
-function notesFile(){const d=today(),b=line(S.card?.brand||'My business'),t=S.theme
+  const {text}=await sample(`${SKILL}\n\n${facts()}\n\nThe theme, exact values:\n${vars(S.theme)}\n\n${Object.entries(S.html).filter(([,h])=>h).map(([f,h])=>`Their finished ${FORMATS[f].name}, layout "${S.layout[f].name}" (${S.layout[f].spec}):\n${h}`).join('\n\n')}${change?`\n\nThe two files as they are now:\n${before}\n\nA fresh Claude used the skill to make "${S.task}". The person says this is off: "${change}". Change the rules that caused it, add it to the log, keep the rest.`:''}`,{modelTier:'complex',cache:false,signal:ctl.signal,onText:({text})=>{$('paper').innerHTML=md(text.replace(/^\s*\{[^\n]*(\}\s*|$)/,'').replace(/^=+( .*)?$/gm,'').trimStart()||'Thinking…');$('writing').scrollTop=1e6}})
+  if(!parts(text))throw{code:'upstream_error'}
+  S.skill=text})
+ if(e&&!S.skill){S.skill=before;if(!before)S.view='design'}
+ keep();draw();if(e&&e.code!=='cancelled')saying().textContent=why(e)}
+const slug=()=>parts(S.skill)?.name||'my-design'
+const FILENAMES={landing:'website',deck:'deck',pdf:'one-page'},PIECE={landing:'website',deck:'deck',pdf:'one-page PDF'}
+const brand=()=>line(S.card?.brand||'My business')
+function router(name){const p=parts(S.skill),done=Object.entries(S.html).filter(([,h])=>h).map(([f])=>f)
+ return `---
+name: ${name}
+description: ${JSON.stringify(p.description)}
+---
+
+# ${brand()} design
+
+${p.idea}
+
+This file is the router. Read it first, then open only the files it names for the job in hand.
+
+## Always read
+
+1. [taste.md](taste.md): what this person chooses and refuses. **It wins over everything else here.**
+2. [brand.md](brand.md): who it is for, and how colour, type, pictures, layout and words are used.
+
+## Making X, open Y
+
+| Making | Open |
+|---|---|
+| A website, a landing page, a shop or a catalogue | [formats/website.md](formats/website.md) |
+| A slide deck | [formats/deck.md](formats/deck.md) |
+| One sheet: a product sheet, an offer, a menu, a flyer | [formats/one-pager.md](formats/one-pager.md) |
+| A proposal, a report or a guide of several pages | [formats/document.md](formats/document.md) |
+| A post, a story or a link preview | [formats/social-post.md](formats/social-post.md) |
+| A newsletter, an announcement or an invitation | [formats/email.md](formats/email.md) |
+| A screen of an app, a form or a dashboard | [formats/app-screen.md](formats/app-screen.md) |
+
+For anything else, open the nearest one and ask where the piece will be seen, for how long and from how far away.
+
+## The steps
+
+1. **Who is it for.** Answer the five questions in [method/reader.md](method/reader.md). Ask about what is missing. Never invent facts.
+2. **Look at what exists.** Open ${done.length?`the finished work in \`examples/\` (${done.map(f=>`[${FILENAMES[f]}.html](examples/${FILENAMES[f]}.html)`).join(', ')})`:'`examples/`'} and match its quality.
+3. **Use the theme.** Paste [theme/theme.css](theme/theme.css) first and use its variables for every colour, typeface and corner. [theme/kit.html](theme/kit.html) shows every part. Add no other colours or fonts.
+4. **Choose the layout** with [method/layout.md](method/layout.md) and the format's guide.
+5. **Make it,** complete.
+6. **Look at it and repair it** with [method/check.md](method/check.md) before you show it.
+7. **Learn.** After the person picks or changes something, add one line to the log in taste.md: the date, what, and why. A choice that comes back three times becomes a rule.
+
+## Always
+
+- The person's own words win over this skill.
+- Say what you checked and what you could not check.
+- Mark blanks clearly. A made-up price, customer or number is worse than a gap.
+`}
+const skillFiles=(name=slug())=>{const p=parts(S.skill);return[['SKILL.md',router(name)],['taste.md',p.taste],['brand.md',p.brand],['theme/theme.css',`@import url("${link(S.theme)}");\n${vars(S.theme)}\n`],['theme/kit.html',sheet(S.theme)],...Object.entries(GUIDES),...Object.entries(S.html).filter(([,h])=>h).map(([f,h])=>[`examples/${FILENAMES[f]}.html`,themed(h)])]}
+
+/* ---------- Looking inside the skill ---------- */
+// A small reader for our own Markdown. Everything is escaped first.
+function md(t){
+ const inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(([\w./-]+)\)/g,(m,a,h)=>`<button type="button" class="plain" data-to="${h.replace(/^(\.\.?\/)+/,'')}">${a}</button>`)
+ const out=[];let list='',code=null,table=null;const end=()=>{if(list)out.push(`</${list}>`);list='';if(table){const[h,,...r]=table;out.push('<div class="tb"><table><tr>'+h.map(c=>`<th>${inl(c)}</th>`).join('')+'</tr>'+r.map(x=>'<tr>'+x.map(c=>`<td>${inl(c)}</td>`).join('')+'</tr>').join('')+'</table></div>');table=null}}
+ for(const l of t.split('\n')){let m
+  if(code){if(/^```/.test(l)){out.push(`<pre>${esc(code.slice(1).join('\n'))}</pre>`);code=null}else code.push(l);continue}
+  if(/^```/.test(l)){end();code=[''];continue}
+  if(/^\|/.test(l)){if(!table){end();table=[]}table.push(l.replace(/^\||\|\s*$/g,'').split('|').map(x=>x.trim()));continue}
+  if(m=l.match(/^(#{1,4}) (.*)/)){end();out.push(`<h${Math.min(6,m[1].length+3)} class="h${m[1].length}">${inl(m[2])}</h${Math.min(6,m[1].length+3)}>`);continue}
+  if(m=l.match(/^\s*(?:([-*])|\d+\.) (.*)/)){const k=m[1]?'ul':'ol';if(list!==k){end();list=k;out.push(`<${k}>`)}out.push(`<li>${inl(m[2])}</li>`);continue}
+  if(list&&/^\s+\S/.test(l)){out.push(`<li style="list-style:none">${inl(l.trim())}</li>`);continue}
+  end();if(l.trim())out.push(`<p>${inl(l.replace(/^> /,''))}</p>`)}
+ end();return out.join('')}
+const ABOUT={'SKILL.md':'The router. Claude reads it first and opens only what the job needs.','taste.md':'Only yours: what you choose, what you turn down, and why. It grows with every piece.','brand.md':'Who it is for, and how your colours, type, pictures and words are used.','theme/theme.css':'Your theme with its exact values, ready to paste.','theme/kit.html':'Every part of your theme on one sheet.'}
+let reading='SKILL.md'
+function browse(){
+ const F=skillFiles(),at=F.find(f=>f[0]===reading)||F[0];reading=at[0]
+ const groups=[['',F.filter(f=>!f[0].includes('/'))],...['formats','method','theme','examples'].map(g=>[g,F.filter(f=>f[0].startsWith(g+'/'))])].filter(g=>g[1].length)
+ $('tree').replaceChildren(...groups.map(([g,L])=>el('div',{},...(g?[el('span',{className:'small soft',textContent:g+'/'})]:[]),...L.map(([p])=>{const b=el('button',{type:'button',onclick:()=>{reading=p;browse();if(innerWidth<900)$('page').scrollIntoView({block:'nearest'})}},p.split('/').pop(),...(p==='taste.md'?[el('span',{className:'best',textContent:'Only yours'})]:p==='SKILL.md'?[el('span',{className:'best',textContent:'Router'})]:[]));if(p===reading)b.setAttribute('aria-current','true');return b}))))
+ $('pageName').textContent=reading;$('pageAbout').textContent=ABOUT[reading]||(reading.startsWith('formats/')?'The guide Claude opens for this kind of piece.':reading.startsWith('method/')?'How Claude works, for every kind of piece.':'Your finished piece, as the example to match.')
+ const body=$('pageBody');if(body.dataset.mark===at[1])return;body.dataset.mark=at[1]
+ if(reading.endsWith('.html')){const k=reading==='theme/kit.html'?'sheet':Object.keys(FILENAMES).find(f=>reading.includes('/'+FILENAMES[f]+'.')),b=shot(k,reading);b.onclick=()=>open(k,reading,at[1]);body.replaceChildren(b);paint(b,at[1])}
+ else if(reading.endsWith('.css'))body.replaceChildren(el('pre',{textContent:at[1]}))
+ else{const front=/^---\n([\s\S]*?)\n---\n/.exec(at[1]);body.innerHTML=(front?`<pre>${esc(front[1])}</pre>`:'')+md(front?at[1].slice(front[0].length):at[1])
+  for(const b of body.querySelectorAll('[data-to]'))b.onclick=()=>{const to=b.dataset.to,dir=reading.includes('/')?reading.split('/')[0]+'/':'',hit=F.find(f=>f[0]===to)||F.find(f=>f[0]===dir+to);if(hit){reading=hit[0];browse();$('inside').scrollIntoView({block:'start'})}}}
+ $('page').scrollTop=0}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(skillFiles().find(f=>f[0]===reading)[1]);$('copy').textContent='Copied'}catch{const s=getSelection();s.selectAllChildren($('pageBody'));$('copy').textContent='Selected, now press copy'}setTimeout(()=>$('copy').textContent='Copy this file',2500)}
+
+/* ---------- The finished piece as a file ---------- */
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'my'
+const pieceName=f=>`${plain(brand())}-${FILENAMES[f]}`
+// Slides and sheets become a real PDF: a sharp picture of each page.
+const pdfs=new Map()
+async function pdfOf(f,max=9e6){
+ const html=themed(S.html[f]),had=pdfs.get(f);if(had?.html===html&&had.blob.size<=max)return had.blob
+ if(!globalThis.snap||!globalThis.jspdf)return null
+ const F=FORMATS[f],H=f==='deck'?720:F.h
+ for(const scale of f==='deck'?[2,1.5,1.2,1]:[2.6,2,1.5,1]){
+  const shots=await snap(html,{w:F.w,slice:H,scale,type:'image/jpeg',maxSlices:f==='deck'?20:1}),size=[F.w*.75,H*.75],doc=new jspdf.jsPDF({unit:'pt',format:size,orientation:F.w>H?'landscape':'portrait',compress:true})
+  let n=0;for(const b of shots){if(shots.length>1&&n&&n*H>=shots.height-20)break;if(n)doc.addPage(size,F.w>H?'landscape':'portrait');doc.addImage(new Uint8Array(await b.arrayBuffer()),'JPEG',0,0,...size);n++}
+  doc.setProperties({title:`${brand()} ${PIECE[f]}`});const blob=doc.output('blob');if(blob.size<=max){pdfs.set(f,{html,blob});return blob}}
+ return null}
+async function savePiece(f,kind,say){
+ say.className='small';say.textContent='Preparing the file…'
+ try{let blob,ext=kind;if(kind==='pdf'){blob=await pdfOf(f).catch(()=>null);if(!blob)ext='html'}
+  blob=blob||new Blob([themed(S.html[f])],{type:'text/html'})
+  await downloads.save({filename:`${pieceName(f)}.${ext}`,data:blob})
+  say.textContent=kind==='pdf'&&ext==='html'?'The PDF could not be made here, so this is the web version. Open it and choose Print, then Save as PDF.':ext==='html'&&f==='landing'?'Downloaded. Open it in any browser, or give it to whoever runs your website.':'Downloaded.'
+ }catch{say.className='small say';say.textContent='It was not saved. Press again to try once more.'}}
+const pieceButtons=(f,say,first)=>(f==='landing'?[['html','Download my website']]:[['pdf',`Download my ${f==='deck'?'deck':'one-page'} (PDF)`],['html','As a web page']]).map(([k,t],i)=>{const b=button(t,()=>savePiece(f,k,say),first&&!i);b.disabled=!downloads||running;return b})
+function drawPieces(){
+ const done=KINDS.filter(f=>S.html[f]).sort((a,b)=>(b===S.format)-(a===S.format)),key=done.map(f=>f+S.html[f].length).join()+JSON.stringify(S.theme)+!!downloads+running
+ if($('pieces').dataset.key===key)return;$('pieces').dataset.key=key
+ $('pieces').replaceChildren(...done.map((f,i)=>{const b=shot({pdf:'pdf',deck:'slide'}[f]||'board',`your ${PIECE[f]}`),h=themed(S.html[f]),say=el('p',{className:'small',role:'status'});b.onclick=()=>open(f,`Your ${PIECE[f]}`,h);setTimeout(()=>paint(b,h));return el('div',{className:f},b,el('div',{className:'row'},...pieceButtons(f,say,!i)),say)}))}
+
+function notesFile(){const d=today(),b=brand(),t=S.theme
  return `---\ntitle: Design choices for ${b.replace(/:/g,'')}\ndate: ${d}\napp: design-skill\n---\n\n# Design choices for ${b}\n\n## What the user said\n\n${S.brief.trim().split('\n').map(x=>'> '+x).join('\n')}\n${S.notes.length?'\n'+S.notes.map(n=>`- ${line(n)} (Claude's note, shown to the user, ${d})`).join('\n')+'\n':''}${S.lean.length?`- Seems to lean to ${S.lean.join(', ')} (a guess from ${S.hist.length} quick picks between two themes, ${d})\n`:''}${S.site||S.refs?`\n## What was found\n\n${S.refs?`- The pictures they added show: ${line(S.refs)}\n`:''}${S.site?`- From a web search, not checked: ${line(S.site)}\n`:''}`:''}\n## What the user chose and rejected\n\n- Theme: ${t.name}${t.mixed?`, mixed from ${t.mixed}`:''}.\n- Colours: ground ${t.ground}, surface ${t.surface}, text ${t.ink}, accent ${t.accent}, strong panel ${t.panel}.\n- Type: ${t.display} for headings, ${t.text} for text. Corners ${t.radius} px.\n${[...S.themesOut,...S.themes.filter(x=>x.id!==S.pick).map(x=>x.name)].map(x=>`- Theme not chosen: ${line(x)}`).join('\n')}\n${Object.entries(S.layout).map(([f,l])=>`- ${FORMATS[f].name[0].toUpperCase()+FORMATS[f].name.slice(1)} layout: ${line(l.name)}. ${line(l.idea).replace(/\.$/,'')}.\n${S.layouts[f].filter(x=>x.id!==l.id).map(x=>`- Layout not chosen: ${line(x.name)}.`).join('\n')}`).join('\n')}\n${S.asked.map(a=>`- Asked for: ${line(a)}`).join('\n')}\n`.replace(/\n{3,}/g,'\n\n')}
+const today=()=>new Date().toLocaleDateString('sv')
 // The folder every app adds to. The names follow what Atlas can open.
-async function folder(name=slug()){
- const [ignore,rules]=await Promise.all(['atlasignore.txt','library-rules.md'].map(async f=>{const r=await fetch('folder/'+f);if(!r.ok)throw 0;return r.text()})),d=today(),n=name.replace(/-design$/,'')||name
- return{once:[['.atlasignore',ignore],['sources/saved-skills/library-rules.md',rules]],notes:[`sources/design/${d}-${n}.md`,notesFile()],skill:['sources/saved-skills',name],work:['outputs/design',`${d}-${n}`]}}
+// A connector takes files up to about one megabyte, so a PDF saved there may be drawn a little less sharp.
+async function folder(name=slug(),max){
+ const d=today(),n=name.replace(/-design(?=-|$)/,'')||name,work=[]
+ for(const f of KINDS)if(S.html[f]){work.push([FILENAMES[f]+'.html',themed(S.html[f])]);if(f!=='landing'){const b=await pdfOf(f,max).catch(()=>null);if(b)work.push([FILENAMES[f]+'.pdf',b])}}
+ return{once:[['.atlasignore',ONCE.ignore],['sources/saved-skills/library-rules.md',ONCE.rules]],notes:[`sources/design/${d}-${n}.md`,notesFile()],skill:['sources/saved-skills',name],work:['outputs/design',`${d}-${n}`],files:work}}
 function drawSkill(){
- const ready=!!S.skill&&!running||!!S.skill
- $('skillTitle').textContent=!S.skill?'Writing down your taste':'Keep your skill'
- $('skillAbout').textContent=!S.skill?'Claude is turning your choices into a skill you can use again.':'With it, any Claude can make new things in your taste. It is yours: your theme, your layouts and what you turned down.'
- if(S.skill&&$('paper').textContent!==S.skill)$('paper').textContent=S.skill
- if(!S.skill&&!running)$('paper').textContent='';if(!S.skill&&running&&!$('paper').textContent)$('paper').textContent='Thinking…'
- $('writing').open=!S.skill||$('writing').dataset.seen==='1'
- for(const id of ['keep','atlas','proof'])$(id).hidden=!S.skill
- $('one').hidden=!mcp;$('zip').disabled=$('save').disabled=!downloads||running;$('copy').hidden=!S.skill;$('one').querySelector('button').disabled=running
- if(S.skill){const box=$('themeShot').querySelector('.shot')||$('themeShot').appendChild(shot('sheet','your theme')),h=sheet(S.theme);if(box.dataset.mark!==h){box.dataset.mark=h;paint(box,h)}box.onclick=()=>open('sheet',S.theme.name,h)}
- $('themeShot').hidden=!S.skill;$('halt').hidden=!running||!!S.saving
- $('try').disabled=$('repair').disabled=running;$('fix').hidden=!S.trial||running}
-$('writing').ontoggle=()=>{if(S.skill)$('writing').dataset.seen=$('writing').open?'1':''}
+ const ok=!!parts(S.skill)
+ $('skillTitle').textContent=ok?`Your ${PIECE[S.format]} and your skill`:'Writing down your taste'
+ $('skillAbout').textContent=ok?'Take both with you. The skill lets any Claude make the next piece in your taste: a page, a deck, a PDF, a post.':'Claude turns your choices and comments into the personal part of your skill.'
+ for(const id of ['keep','atlas','proof','inside','take'])$(id).hidden=!ok
+ $('writing').hidden=ok;if(!ok&&!running)$('paper').textContent='';if(!ok&&running&&!$('paper').textContent)$('paper').textContent='Thinking…'
+ if(ok){browse();drawPieces();$('count').textContent=`${skillFiles().length} files: a router, a guide for each kind of piece, your theme, your work as examples, and your taste.`}
+ $('one').hidden=$('two').hidden=!mcp;$('zip').disabled=$('save').disabled=!downloads||running;$('drive').disabled=$('gdrive').disabled=running
+ $('halt').hidden=!running||!!S.saving;$('try').disabled=$('repair').disabled=running;$('fix').hidden=!S.trial||running}
 
 /* ---------- Keeping it: OneDrive, a folder to download, or Claude ---------- */
 const M='Microsoft 365'
@@ -796,33 +933,57 @@ async function toOneDrive(tell){
  const made=[],kids=new Map(),dirs=new Map()
  const dir=async path=>{if(!path)return kids.root??=await sub(own,'','My Atlas');if(dirs.has(path))return dirs.get(path);const a=path.split('/'),n=a.pop(),id=await sub(own,await dir(a.join('/')),n);dirs.set(path,id);return id}
  const list=async path=>{if(!kids.has(path))kids.set(path,await inside(own,await dir(path)));return kids.get(path)}
- const put=async(path,content)=>{const a=path.split('/'),filename=a.pop();tell(`Saving ${filename}…`);await mcp.callTool(M,'sharepoint_upload_file',{driveId:own,filename,content,parentItemId:await dir(a.join('/')),conflictBehavior:'fail'});made.push(path)}
+ const put=async(path,content)=>{const a=path.split('/'),filename=a.pop();tell(`Saving ${filename}…`);await mcp.callTool(M,'sharepoint_upload_file',{driveId:own,filename,...(content instanceof Blob?{contentBase64:await b64(content)}:{content}),parentItemId:await dir(a.join('/')),conflictBehavior:'fail'});made.push(path)}
  // Nothing that is already there is changed. A name that is taken gets a number.
  const free=async(path,name)=>{const has=(await list(path)).map(x=>x.name.toLowerCase());let n=name,i=2;const dot=name.lastIndexOf('.md');while(has.includes(n.toLowerCase()))n=dot>0?`${name.slice(0,dot)}-${i++}.md`:`${name}-${i++}`;return n}
  try{
-  let F=await folder();const name=await free(F.skill[0],F.skill[1]);if(name!==F.skill[1])F=await folder(name)
+  let F=await folder(undefined,7e5);const name=await free(F.skill[0],F.skill[1]);if(name!==F.skill[1])F=await folder(name,7e5)
   for(const [p,c] of F.once){const a=p.split('/'),n=a.pop();if(!(await list(a.join('/'))).some(x=>x.name===n))await put(p,c)}
   const np=F.notes[0].split('/'),nn=np.pop();await put(np.join('/')+'/'+await free(np.join('/'),nn),F.notes[1])
   for(const [p,c] of skillFiles(name))await put(`${F.skill[0]}/${name}/${p}`,c)
-  const w=await free(F.work[0],F.work[1]);for(const [f,h] of Object.entries(S.html))if(h)await put(`${F.work[0]}/${w}/${FILENAMES[f]}.html`,themed(h))
+  const w=await free(F.work[0],F.work[1]);for(const [p,c] of F.files)await put(`${F.work[0]}/${w}/${p}`,c)
   return made
  }catch(e){throw Object.assign({code:e?.code,message:e?.message},{made})}}
-const DRIVE={needs_reauth:'Microsoft 365 needs you to sign in again: open Settings, then Connectors, in Claude.',server_not_connected:'Microsoft 365 is not connected yet: open Settings, then Connectors, in Claude, and connect it. Or download the folder.',selection_required:'You have more than one Microsoft 365 connector. Choose one in Claude and press again.',approval_required:'Saving needs your approval in Claude. Press again to be asked.',not_in_manifest:'This page was not allowed to use Microsoft 365. Reload it to be asked again, or download the folder.',blocked_by_policy:'Your account does not allow saving to OneDrive from here. Download the folder.',server_unavailable:'Microsoft 365 did not answer.'}
-$('drive').onclick=()=>run(async()=>{S.saving=true;draw();const say=$('driveSay');say.className='small'
- try{const made=await toOneDrive(t=>say.textContent=t);say.textContent=`Saved ${made.length} files in the folder My Atlas in your OneDrive.`;$('drive').textContent='Save another copy'}
- catch(e){say.className='small say';say.textContent=(DRIVE[e.code]||'OneDrive could not save it'+(e.message?': '+line(e.message).slice(0,160):'')+'.')+(e.made?.length?` ${e.made.length} files were saved before it stopped. Pressing again saves a second copy next to them.`:'')}
+const DRIVE={needs_reauth:'{where} needs you to sign in again: open Settings, then Connectors, in Claude.',server_not_connected:'{where} is not connected yet: open Settings, then Connectors, in Claude, and connect it.',selection_required:'You have more than one {where} connector. Choose one in Claude and press again.',approval_required:'Saving needs your approval in Claude. Press again to be asked.',not_in_manifest:'This page was not allowed to use {where}. Reload it to be asked again.',blocked_by_policy:'Your account does not allow saving to {where} from here.',server_unavailable:'{where} did not answer.'}
+/* Google Drive. Its connector is asked for its own form first, and nothing is written if the form is not understood. */
+const G='Google Drive'
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=no;r.readAsDataURL(blob)})
+const MIME={md:'text/markdown',html:'text/html',css:'text/css',pdf:'application/pdf',atlasignore:'text/plain'},DIR='application/vnd.google-apps.folder'
+function found(r){const out=[],eat=v=>{if(Array.isArray(v))v.forEach(eat);else if(v&&typeof v==='object'){if(v.id&&(v.title||v.name))out.push({id:String(v.id),name:String(v.title||v.name),type:String(v.mimeType||''),parent:v.parentId??v.parents?.[0]});else Object.values(v).forEach(eat)}}
+ for(const x of [r.structuredContent??r.payload,...(r.content||[]).filter(b=>b.type==='text').map(b=>{try{return JSON.parse(b.text)}catch{return null}})]){eat(x);if(out.length)break}return out}
+async function toGoogle(tell){
+ tell('Asking Google Drive…');const made=[],unknown={code:'unknown_form'}
+ const look=async name=>found(await mcp.callTool(G,'search_files',{query:`title = '${name.replace(/['\\]/g,'')}'`},{cache:false})).filter(x=>x.name===name&&x.type===DIR)
+ let roots;try{roots=await look('My Atlas')}catch(e){if(!['tool_error','bad_request'].includes(e?.code))throw e;throw unknown}
+ const d=await mcp.describeTool(G,'create_file').catch(()=>null),P=d?.inputSchema?.properties||{},key=re=>Object.keys(P).find(k=>re.test(k))
+ const K={name:key(/^(title|name|file_?name)$/i),mime:key(/mime/i),data:key(/base64/i),parent:key(/parent/i),raw:key(/disable.*conver/i)};if(!K.name||!K.mime||!K.data||!K.parent)throw unknown
+ const make=async(name,type,data,parent)=>{const r=await mcp.callTool(G,'create_file',{[K.name]:name,[K.mime]:type,...(data!=null?{[K.data]:data}:{}),...(parent?{[K.parent]:parent}:{}),...(K.raw?{[K.raw]:true}:{})});return found(r)[0]?.id}
+ const dirs=new Map(),dir=async path=>{if(dirs.has(path))return dirs.get(path);const a=path.split('/'),name=a.pop(),up=a.length?await dir(a.join('/')):null
+  let hit=path==='My Atlas'?roots[0]:null;if(up&&!fresh_.has(up)){const L=await look(name);if(L.length&&!L.some(x=>x.parent))throw unknown;hit=L.find(x=>x.parent===up)}
+  let id=hit?.id;if(!id){id=await make(name,DIR,null,up);if(!id)throw unknown;fresh_.add(id)}dirs.set(path,id);return id},fresh_=new Set()
+ const put=async(path,c)=>{const a=path.split('/'),name=a.pop(),ext=name.split('.').pop(),up=await dir(a.join('/'));tell(`Saving ${name}…`);await make(name,!K.raw&&ext!=='pdf'?'application/octet-stream':MIME[ext]||'text/plain',await b64(c instanceof Blob?c:new Blob([c])),up);made.push(path)}
+ try{
+  const R='My Atlas/',stamp=new Date().toTimeString().slice(0,5).replace(':',''),again=async(p,n)=>{const up=await dir(p);return !fresh_.has(up)&&(await look(n)).some(x=>x.parent===up)?`${n}-${stamp}`:n}
+  const base=await folder(undefined,7e5),name=await again(R+base.skill[0],base.skill[1]),F=name===base.skill[1]?base:await folder(name,7e5)
+  const was=roots.length>0;if(!was)for(const [p,c] of F.once)await put(R+p,c)
+  await put(R+F.notes[0],F.notes[1]);for(const [p,c] of skillFiles(name))await put(`${R}${F.skill[0]}/${name}/${p}`,c)
+  const w=await again(R+F.work[0],F.work[1]);for(const [p,c] of F.files)await put(`${R}${F.work[0]}/${w}/${p}`,c);return made
+ }catch(e){throw Object.assign({code:e?.code,message:e?.message},{made})}}
+const saveTo=(btn,say,job,where)=>$(btn).onclick=()=>run(async()=>{S.saving=true;draw();const p=$(say);p.className='small'
+ try{const made=await job(t=>p.textContent=t);p.textContent=`Saved ${made.length} files in the folder My Atlas in your ${where}: your work and your skill.`;$(btn).textContent=`Save to ${where} again`}
+ catch(e){p.className='small say';p.textContent=(e.code==='unknown_form'?`${where} works differently here than this page expects, so nothing more was written.`:(DRIVE[e.code]||`{where} could not save it${e.message?': '+line(e.message).slice(0,160):''}.`).replaceAll('{where}',where==='OneDrive'&&['needs_reauth','server_not_connected','selection_required'].includes(e.code)?'Microsoft 365':where))+(e.made?.length?` ${e.made.length} files were saved before it stopped.`:'')+' You can download the folder instead.'}
  finally{delete S.saving}})
-const give=async(filename,fill,say,text)=>{try{const z=new JSZip();await fill(z);await downloads.save({filename,data:await z.generateAsync({type:'blob'})});say.className='small';say.textContent=text}catch{say.className='small say';say.textContent='It was not saved. Try again, or copy the skill below.'}}
-$('zip').onclick=()=>give('My Atlas.zip',async z=>{const F=await folder(),d=z.folder('My Atlas');for(const [p,c] of [...F.once,F.notes])d.file(p,c);for(const [p,c] of skillFiles())d.file(`${F.skill.join('/')}/${p}`,c);for(const [f,h] of Object.entries(S.html))if(h)d.file(`${F.work.join('/')}/${FILENAMES[f]}.html`,themed(h))},$('zipSay'),'Downloaded. Unzip it and move the folder My Atlas to your Drive. If you have one already, move what is inside into it.')
+saveTo('drive','driveSay',toOneDrive,'OneDrive');saveTo('gdrive','gdriveSay',toGoogle,'Google Drive')
+const give=async(filename,fill,say,text)=>{try{const z=new JSZip();await fill(z);await downloads.save({filename,data:await z.generateAsync({type:'blob'})});say.className='small';say.textContent=text}catch{say.className='small say';say.textContent='It was not saved. Press again to try once more.'}}
+$('zip').onclick=()=>give('My Atlas.zip',async z=>{const F=await folder(),d=z.folder('My Atlas');for(const [p,c] of [...F.once,F.notes])d.file(p,c);for(const [p,c] of skillFiles())d.file(`${F.skill.join('/')}/${p}`,c);for(const [p,c] of F.files)d.file(`${F.work.join('/')}/${p}`,c)},$('zipSay'),'Downloaded. Unzip it. If you already have a folder My Atlas, move what is inside into it.')
 $('save').onclick=()=>give(slug()+'.zip',z=>{const d=z.folder(slug());for(const [p,c] of skillFiles())d.file(p,c)},$('saveSay'),'Downloaded. In Claude, open Customize, then Skills, and add this file.')
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(S.skill);$('skillSay').textContent='Copied.'}catch{const s=getSelection();s.selectAllChildren($('paper'));$('skillSay').textContent='Selected. Press copy on your keyboard.'}}
 
 const IDEAS=['A price list to hang on the wall','An Instagram post','A thank-you card','An invoice']
 $('ideas').append(...IDEAS.map(t=>el('button',{textContent:t,onclick:()=>{$('task').value=t}})))
 const trialBox=html=>{const b=el('button',{className:'shot',type:'button'});b.dataset.format='pdf';b.style.aspectRatio='794/1123';b.setAttribute('aria-label','Open it full size');sizes.observe(b);b.onclick=()=>open('pdf',S.task,html());return b}
 $('try').onclick=()=>run(async()=>{
  S.task=$('task').value.trim()||IDEAS[0];S.trial='';const b=trialBox(()=>S.trial);b.append(waiting('A fresh Claude is reading your skill'));$('trial').replaceChildren(b);let painted=0
- const {text}=await sample(`${S.skill}\n\n---\nYou have only the skill above. Follow it to make this: ${S.task}\nDeliver it as one complete HTML document on a sheet exactly 794px wide and 1123px high: if the piece has another shape, centre it on a plain ground of the sheet. No JavaScript, no images from the web, links are href="#". Where a fact is missing leave a clear blank line or a word in square brackets, never invent it. Under 14000 characters. Reply with only the HTML, starting with <!DOCTYPE html>.`,{modelTier:'complex',cache:false,signal:ctl.signal,onText:({text})=>{const h=clean(text),i=h.search(/<body/i);if(i<0||h.length-i<900||Date.now()-painted<2600)return;painted=Date.now();paint(b,h)}})
+ const {text}=await sample(`${skillFiles().filter(([p])=>!/^examples|kit\.html$/.test(p)).map(([p,c])=>`=== ${p}\n${c}`).join('\n\n')}\n\n---\nYou have only the skill above, all its files. Start with SKILL.md, the router. Follow it to make this: ${S.task}\nDeliver it as one complete HTML document on a sheet exactly 794px wide and 1123px high: if the piece has another shape, centre it on a plain ground of the sheet. No JavaScript, no images from the web, links are href="#". Where a fact is missing leave a clear blank line or a word in square brackets, never invent it. Under 14000 characters. Reply with only the HTML, starting with <!DOCTYPE html>.`,{modelTier:'complex',cache:false,signal:ctl.signal,onText:({text})=>{const h=clean(text),i=h.search(/<body/i);if(i<0||h.length-i<900||Date.now()-painted<2600)return;painted=Date.now();paint(b,h)}})
  S.trial=clean(text);if(!S.trial)throw{code:'upstream_error'};paint(b,S.trial);b.append(el('span',{className:'tag',textContent:'Open full size'}))})
 $('repair').onclick=()=>{const t=$('wrong').value.trim();if(!t)return $('wrong').focus();S.asked.push('Skill: '+t);$('wrong').value='';$('trial').replaceChildren();writeSkill(t)}
 
