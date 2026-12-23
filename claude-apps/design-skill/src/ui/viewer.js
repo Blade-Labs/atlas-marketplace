@@ -44,6 +44,8 @@ export function setUpViewer() {
   dialog().onclose = () => {
     shown = null;
     byId("viewer-stage").replaceChildren();
+    // The line for a comment stood in here and goes back to its step.
+    emit("viewer");
   };
 }
 
