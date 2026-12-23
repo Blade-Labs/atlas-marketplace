@@ -35,7 +35,7 @@ Tell the user in a few lines what they do, what the visitor comes to do, what th
 
 All three do the same job for the visitor. Clear beats clever. A stranger must know in two seconds what this is, and the user must think: I want this for my company.
 
-If the page is about one thing, make three directions the user would seriously choose between. In each the headline says plainly what it is and for whom, and one large, superbly finished picture shows the thing itself: the product's real screen, the object, or the result the customer gets. They differ in layout, picture, type and colour, for example light and airy, dark and confident, warm and colourful. No riddles, puns, posters with giant words, or metaphors that need explaining.
+If the page is about one thing, make three directions the user would seriously choose between. In each the headline says plainly what it is and for whom, and one large, superbly finished picture shows the thing itself: the product's real screen, the object, or the result the customer gets. They differ in layout, picture, type and colour, for example light and precise, dark and confident, quiet and editorial. No riddles, puns, posters with giant words, or metaphors that need explaining.
 
 If the page is a place to find, compare or do something, offer no themes. Make three excellent versions of the form people know, which differ in how visitors find things, how much each item shows, and the mood: type, colour, light or dark, dense or airy.
 

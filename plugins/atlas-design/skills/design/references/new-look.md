@@ -18,9 +18,9 @@ If the site is vague, your first job is a clearer promise. Keep the facts, impro
 Take each from who the customers are and what would make them trust this company: calm and precise, bold and confident, warm and friendly, or another mood that fits. Aim for the finish of the best product websites of today. The brand lives in the type, the colours, the logo and the care, not in a theme.
 
 Then force them apart. No two may share any of these:
-- **ground**: one light, one dark, one a strong colour that fills the screen;
+- **ground**: quiet in all three: white, a barely tinted neutral, one deep dark tone. A sweet or loud colour fills a page only if it is their own brand colour;
 - **type**: three different families with three different characters, chosen for this subject;
-- **what things are made of**: three different materials or kinds of picture.
+- **what things are made of**: three different things shown, such as the screen, the price list or the result; never a drawn scene.
 
 ## Refuse the automatic answer
 

@@ -6,7 +6,7 @@ The thing people came for, shown as well as it can be. If the page is about one 
 
 Spend most of your effort on what the visitor looks at longest. That may be one picture, a set of cards, a table of dates or a sentence. Make it so good that somebody would want to keep it, and keep everything around it quiet.
 
-Pictures: a good photograph of theirs is best. Otherwise show the real product with true content, let type be the picture, draw a diagram that explains something, or make a real object with material, light and shadow, in three.js or careful layered shading. Do not draw people, animals, food or places in code: they look amateur. Give objects highlights, shaded sides, small true details and a shadow where they touch something. If it looks like clip art or a template, it is not finished.
+Pictures: a good photograph of theirs is best. Otherwise show the real thing the visitor uses, with true content, built as finished interface: a screen, a booking panel, a price list, a document, a chart. Let type and space do the rest. Do not draw rooms, buildings, landscapes, people, animals or food in code: they look like a toy world. A real 3D object is worth it only when the object is the product.
 
 Things that are equal to the visitor look equal, so that they can be compared. Giving one of them more room is the owner's decision, not yours. Things that differ get their own picture, and no picture is used twice.
 
