@@ -52,7 +52,7 @@ function appCard(app, pictureAddress) {
     .join('')
   const keeps = app.keeps.map((thing) => `<span class="keeps">${escapeHtml(thing)}</span>`).join('')
   return `<li class="card app ${app.size}">
-<a href="${escapeHtml(app.address)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(app.name)} in Claude">
+<a href="${escapeHtml(app.address)}" data-umami-event="atlas-marketplace-open" data-umami-event-app="${escapeHtml(app.id)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(app.name)} in Claude">
 <div class="art ${app.colour} shows-${app.pictures.length}" aria-hidden="true">${pictures}</div>
 <div class="body"><div><h2>${escapeHtml(app.name)}</h2><p>${escapeHtml(app.summary)}</p>
 <div class="foot">${keeps}${makerOf(app)}</div></div>
