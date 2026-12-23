@@ -1055,7 +1055,7 @@ const queue=[];let calls=0,previews=0
 function pump(){queue.sort((a,b)=>a.rank-b.rank);for(let i=0;i<queue.length&&calls<3;){const w=queue[i];if(w.rank===1&&previews>1){i++;continue}queue.splice(i,1);calls++;if(w.rank===1)previews++;w.ok()}}
 const inTurn=raw=>Object.assign(async(input,{rank=0,...o}={})=>{
  await new Promise((ok,no)=>{const w={rank,ok};queue.push(w);o.signal?.addEventListener('abort',()=>{const i=queue.indexOf(w);if(i>=0){queue.splice(i,1);no({code:'cancelled'})}},{once:true});pump()})
- try{return await raw(input,o)}finally{calls--;if(rank===1)previews--;pump()}},{limits:()=>raw.limits()})
+ try{return await raw(input,o)}catch(e){throw o.signal?.aborted?{code:'cancelled'}:e}finally{calls--;if(rank===1)previews--;pump()}},{limits:()=>raw.limits()})
 let part=null
 async function steer(){
  const say=$('comment').value.trim(),v=S.view;if(!say)return $('comment').focus();$('comment').value=''
