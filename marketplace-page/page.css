@@ -39,3 +39,4 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .by b{font:700 25px/1 var(--q);letter-spacing:-.045em;margin-left:-3px}@media(max-width:620px){.by b{font-size:21px}.by .lock{height:26px}nav a:first-child{display:none}}
 @media(min-width:621px){.grid[data-f=design] .p1{width:43%;left:4%;top:9%}.grid[data-f=design] .p2{width:30%;left:auto;right:21%;top:38%}.grid[data-f=design] .p3{width:18%;right:3%;top:8%}}
+.free{display:inline-block;background:#c9f757;color:#001910;border:2px solid #001910;border-radius:9px;box-shadow:2px 3px 0 var(--edge);padding:1px 10px;margin-right:4px;font:700 17px/1.45 var(--q);rotate:-2deg}
