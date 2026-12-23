@@ -1,6 +1,6 @@
 # Build something people pass around
 
-One idea, carried by the thing people came for. The best ideas are a rule that makes a new picture every time, such as "one egg is one hour", and not one object shown again and again. Leave things out.
+The thing people came for, shown as well as it can be. If the page is about one thing, one idea carries it. If it is a place with many things, there is no theme: the frame is calm and each item is itself. Leave things out.
 
 ## Care
 

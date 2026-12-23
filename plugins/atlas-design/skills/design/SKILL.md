@@ -33,7 +33,9 @@ Tell the user in a few lines what they do, what the visitor comes to do, what th
 
 ## 3. Three ideas
 
-All three do the same job for the visitor. Think of twelve ideas, one sentence each, drop those that get in the way of the job, and keep the best three. An idea is the one thing a visitor would still remember tomorrow. It lives in the thing they came for, not in front of it.
+All three do the same job for the visitor. If the page is about one thing, think of twelve ideas, one sentence each, drop those that get in the way of the job, and keep the best three. An idea is the one thing a visitor would still remember tomorrow.
+
+If the page is a place to find, compare or do something, offer no themes. Make three excellent versions of the form people know, which differ in how visitors find things, how much each item shows, and the mood: type, colour, light or dark, dense or airy.
 
 When you keep the look, all three belong unmistakably to this company. With a new look, each is its own complete world. People came for something they can use tomorrow, not for three posters.
 

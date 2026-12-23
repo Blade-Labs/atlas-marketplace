@@ -15,6 +15,8 @@ If the site is vague, your first job is a clearer promise. Keep the facts, impro
 
 ## Find three worlds
 
+This is for a page about one thing. For a marketplace, shop, library or tool, take from this section only the ground and the type: the brand lives in the frame, the logo, the colours and the lettering, and the items stay themselves.
+
 Each idea starts from a different place:
 1. the thing itself: an object, tool, mark or material at the heart of the work;
 2. the moment it changes something for the user, seen large;

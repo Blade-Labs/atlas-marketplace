@@ -18,12 +18,23 @@ Write down, before any idea:
 
 An opening headline with a picture and a button is one possible answer, right when people first need to understand something new. It is not where you start.
 
+## Does this page need an idea, or does it need to be excellent?
+
+Decide this honestly.
+
+- **The page is about one thing** the visitor must first understand or want: a product, a show, a service, a place. Then one memorable idea helps.
+- **The page is a place to find, compare or do something**: a marketplace, a shop, a library, a directory, a dashboard. Then the visitor already knows how such pages work, and that is a gift. Use the form they know: a plain title, search, useful groups or filters, and items with a name, a category, a short description and the facts they choose by. It becomes beautiful through craft: spacing, type, colour, small details. A clever theme laid over it gets in the way.
+
+In a collection **every item is its own thing**, often made by somebody else, for another purpose. Show each as what it is: its own icon or a real preview of it, its own category, its own words. Never dress all of them up as the same metaphor, and never force them all to show the same kind of data. What they share is the frame around them, not the content.
+
+Ask also what happens when there are 12 now and 200 next year. The design must still work.
+
 ## Find the layout
 
 1. Think of the three or four best places, on screen or in real life, where people already do this job well, in any trade. What do they put first, and why does that work?
 2. Sketch at least four truly different layouts in a few words each: what is on the first screen, how much room each thing gets, what comes next.
 3. Walk through each one as the visitor. Count what stands between them and what they came for. Look for the place where they would hesitate or leave.
-4. Keep the layout that gets the job done soonest and leaves room for something worth remembering. Say why in one sentence. If your reason would fit any business, think again.
+4. Keep the layout that gets the job done soonest and fits what this page is. Say why in one sentence. If your reason would fit any business, think again.
 
 The three ideas may share that layout or use different ones, as long as each does the job.
 
