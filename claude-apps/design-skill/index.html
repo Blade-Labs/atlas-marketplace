@@ -287,7 +287,7 @@ button.go svg{stroke:light-dark(#c9f757,#001910)}
 /* the last screen */
 #side #bring{background:var(--card)!important;border:2.5px solid var(--edge);border-radius:18px;box-shadow:var(--hard)}.soon,#book nav,#tree{background:var(--field)}.soon{border-radius:18px}#pieces .shot{border-radius:14px;box-shadow:0 0 0 2.5px var(--edge),5px 6px 0 2px var(--edge)!important}
 #atlas{background:#002b1d;color:#f9f6eb;border-radius:24px}#atlas .lock .word{fill:#f9f6eb!important}#atlas a.button{background:#c9f757;color:#001910;box-shadow:none}
-@media(min-width:901px){#start .band{min-height:calc(100dvh - 72px)!important;padding-block:clamp(8px,1.6vh,28px) clamp(14px,2.6vh,40px)!important}#wall{width:min(53vw,calc((100dvh - clamp(32px,6vh,88px) - 134px)/var(--k)))!important}#seen{width:min(45vw,calc((100dvh - 290px)*1.333))!important}#looks .look .best{left:auto!important;right:14px!important;top:-9px!important}}
+@media(min-width:901px){#start .band{min-height:calc(100dvh - 72px)!important;padding-block:clamp(8px,1.6vh,28px) clamp(14px,2.6vh,40px)!important}#wall{width:min(53vw,calc((100dvh - clamp(32px,6vh,88px) - 92px)/var(--k)))!important}#seen{width:min(45vw,calc((100dvh - 290px)*1.333))!important}#looks .look .best{left:auto!important;right:14px!important;top:-9px!important}}
 @media(max-width:620px){#steps ol{grid-template-columns:repeat(5,1fr)!important}#steps button{font-size:13px!important;padding:6px 0!important;gap:8px!important}#steps button small{font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){#steps .busy .state::after{animation-duration:3s}}
 #steps button[data-v=start]{--c:#fbe290;--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5'/%3E%3C/svg%3E")}
@@ -309,8 +309,8 @@ button.go svg{stroke:light-dark(#c9f757,#001910)}
 <section id="start">
   <div class="band"><div class="in">
     <form id="form">
-      <h1>Design it here. Keep the skill.</h1>
-      <p>Tell Claude about your business, find your theme, pick a layout and steer as you go. You leave with the finished piece and a skill that knows your taste.</p>
+      <h1>Teach Claude your design taste.</h1>
+      <p>Design a website, deck or PDF together. Claude turns your choices into a skill, so the next design starts from your taste.</p>
       <label for="brief" class="small" hidden>About you and your business</label>
       <textarea id="brief" aria-label="About you and your business" placeholder="We make payroll software for small companies. Founders find us through search and want to know what it costs and how to start. It should look clean and trustworthy, with a bit of warmth."></textarea>
       <div id="bringin"><div id="siteRow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17c-5-5-5-12 0-17"/></svg><input id="site" type="text" autocomplete="url" spellcheck="false" aria-label="Your website or business name" placeholder="Your website or business name"><button type="button" id="with" aria-haspopup="dialog"><i class="ri"></i><span>Connect</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><button type="button" id="look">Look it up</button></div><p id="webSay" role="status" hidden></p><div id="drop"><button type="button" id="addFiles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v3.5A1.5 1.5 0 0 0 5.500 20h13a1.500 1.500 0 0 0 1.500-1.500V15"/><path class="up" d="M12 15.500V4M7.500 8.500 12 4l4.500 4.500"/></svg><span><b>Drop your logo and screenshots here</b><small>Or choose files. Pasting works too.</small></span></button><div id="pics" aria-live="polite"></div><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" multiple hidden><input type="file" id="logoFile" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden></div></div>
@@ -416,7 +416,7 @@ let wall=''
 function drawWall(){
  if(wall===S.format)return;wall=S.format
  const w=WALL[wall];$('wall').className=wall;$('wall').style.setProperty('--r',w.r)
- $('wall').replaceChildren(...w.pics.map(([f,alt])=>el('img',{src:`examples/${f}.jpg`,alt})),el('p',{className:'small soft',textContent:w.say}))}
+ $('wall').replaceChildren(...w.pics.map(([f,alt])=>el('img',{src:`examples/${f}.jpg`,alt:'Example for an invented company. '+alt,title:'Example for an invented company'})))}
 
 
 /* ---------- What is kept ---------- */
