@@ -10,6 +10,8 @@
 <meta property="og:description" content="Free apps that run in your own Claude. Each one leaves you with finished work and a skill or file you keep.">
 <meta property="og:url" content="https://bladelabs.io/atlas/marketplace/">
 <link rel="icon" href="brand/seal-forest.svg" type="image/svg+xml">
+<!-- Before the first paint, so the page does not flash. The choice is shared with the rest of bladelabs.io. -->
+<script src="theme.js"></script>
 <link rel="stylesheet" href="page.css">
 <script type="module" src="page.js"></script>
 </head>
@@ -20,6 +22,10 @@
 <a href="https://bladelabs.io/atlas/guide/">Guide</a>
 <a href="https://github.com/Blade-Labs/atlas-marketplace/tree/main/claude-apps">Add your app</a>
 <a class="button lime" href="https://console.bladelabs.io/atlas" data-umami-event="atlas-marketplace-get-atlas">Get Atlas</a>
+<button class="theme" id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Light or dark" hidden>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M18.500 5.500l-1.700 1.700M7.200 16.800l-1.700 1.700"/></svg>
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8.300 8.300 0 0 1 9.800 4 8.300 8.300 0 1 0 20 14.200z"/></svg>
+</button>
 </nav>
 </header>
 <main>
