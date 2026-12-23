@@ -1,36 +1,31 @@
 # Atlas Marketplace
 
-Local private pilot. Build a guided file in a browser and keep the Markdown. A connected AI host can optionally read selected evidence and save an approved version through existing Atlas tools. No model or Atlas account is required for the browser workflow.
+Free apps that run in your own Claude. Each one leaves you with finished work and a skill or file you keep.
 
-## Start here
+By [Blade Labs](https://bladelabs.io). The marketplace is new: the first app is Design, and more are on the way.
 
-Use Node 22.23 or later in the Node 22 series and Chrome. From the repository root on the shared Linux host run
+| App | What you leave with |
+| --- | --- |
+| [Design](claude-apps/design-skill/) | A website, deck or one-page PDF, and a design skill made from your taste |
 
-```sh
-npm ci --ignore-scripts --no-audit --no-fund
-capbuild node publisher/build.mjs
-slot --name atlas-catalog --port 43319 node scripts/preview.mjs
-```
+## How it works
 
-Open the loopback preview on port 43319 on the same host, or use a private port forward to that port. The server reads only verified files and holds an immutable snapshot. Stop this slot with `slot stop atlas-catalog` and start it again after rebuilding. On another machine without the shared wrappers, run the Node commands directly. Opening a standalone file from dist/artifacts also works offline. Embedded transfers require HTTP.
+1. **Make something real.** You choose, Claude does the work.
+2. **Keep what it learned.** Download it, or save it to a "My Atlas" folder in your Google Drive or OneDrive.
+3. **Add the next one.** Every app adds to the same folder.
 
-Run `bash scripts/check.sh` for unit tests, a two-contributor Git rehearsal, the static build and the complete local browser suite. The script uses the shared browser lease where present. Optional focused checks are `bash scripts/browser.sh design` and `bash scripts/browser.sh --regressions`. The latter runs source, stale-edit, skill and recovery regression cases. All test inputs are fictional.
+[Atlas](https://console.bladelabs.io/atlas) is our desktop app that lets your AI apps use what is in that folder. You do not need it to use these apps.
 
-## Add a listing
+## Add your app
 
-Follow [CONTRIBUTING.md](CONTRIBUTING.md). Every listing occupies one directory. A trusted build emits the website, catalog, file digests, standalone HTML, ZIP and examples. There is no shared index for contributors to edit. The main branch contains ten migrated listings. The separate local branch `demo/project-handoff` is the proposed eleventh listing.
+Anyone may propose one. Start with [the guide](claude-apps/README.md).
 
-To review that branch from a clean main checkout, use the actual local object IDs.
+## What is in this repository
 
-```sh
-capbuild node publisher/review.mjs "$(git rev-parse HEAD)" "$(git rev-parse demo/project-handoff)" kolesarp1 22074084
-bash scripts/browser.sh project-handoff
-```
+- `claude-apps/`: the apps that run in Claude.
+- `marketplace-page/`: the page that lists them. `python3 build.py` writes `index.html`.
+- `apps/`, `publisher/`, `web/` and `tests/`: an older kind of app that runs in the browser without Claude. See [the older browser apps](docs/older-apps.md).
 
-Read report.md and open the preview at `#app/project-handoff`. Rebuild main with `capbuild node publisher/build.mjs` afterwards. Local arguments model the authenticated GitHub event. They grant no approval. Do not copy the repository or the private Site to a public host.
+## Licence
 
-## Delivery
-
-The delivery target is GitHub Pages with a dedicated Blade Labs origin. The proposed address is `marketplace.bladelabs.io`. Domain control, approval, DNS and publication are pending. Nothing here assumes the domain is provisioned. [CI and recovery](docs/CI.md) covers trust bootstrap, Actions, the seven-day preview and deployment. The owner-private planning Site is separate.
-
-Read the [engineering review](docs/architecture.md), [verification notes](verification/README.md), [Atlas reproduction](verification/atlas/README.md) and [reporting policy](SECURITY.md). Only dist/ is a candidate for publication after review. Project source, internal docs, tests, fixtures for review, credentials and execution records stay off the website.
+The code is under the [Apache License 2.0](LICENSE). Names, logos and fonts are not part of that: see [NOTICE](NOTICE). To report a security problem, see [SECURITY.md](SECURITY.md).

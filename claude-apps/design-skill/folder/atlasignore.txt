@@ -1,0 +1,11 @@
+# Atlas skips these completely: not indexed, not searchable, not read.
+_input/
+_fleet/
+_tools/
+_build/
+.obsidian/
+.claude/
+
+#! index-only
+# Below this line: indexed and searchable, read only when you or your AI app ask for it.
+sources/saved-skills/

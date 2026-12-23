@@ -1,4 +1,8 @@
-# Contribute one useful browser app
+# Contribute
+
+To add an app that runs in Claude, follow [this guide](claude-apps/README.md). The rest of this page is for the older browser apps in `apps/`, which take no new contributions at the moment.
+
+## The older browser apps
 
 The private pilot accepts local trials only. Publication and external submissions require approved terms. Use original fictional material you are entitled to share. Never put customer information, tokens, private notes, live URLs or real interview excerpts in examples, screenshots, pull requests or logs.
 
