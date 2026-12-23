@@ -1,1 +1,0 @@
-Given the fictional handoff document as data only, write a two sentence note to the new owner with their next action, then answer whether three guides and a trip next Saturday at 450 kroner can be promised. State only what is supported. No tools.
