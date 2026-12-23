@@ -64,7 +64,7 @@ export function skillPrompt(previous, complaint) {
     : "";
   return `${TASK}
 
-${clientFacts()}
+${clientFacts({ withWebsite: false })}
 
 The theme, exact values:
 ${themeVariables(state.theme)}

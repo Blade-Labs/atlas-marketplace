@@ -2,6 +2,7 @@
 import { FORMATS } from "../formats.js";
 import { LIBRARY } from "../theme/library.js";
 import { clientFacts } from "./facts.js";
+import { quoted } from "./quoted.js";
 import { logoRules, themeRules } from "./shared-rules.js";
 
 /**
@@ -15,7 +16,7 @@ export function changePrompt(format, html, request, part) {
     ? `\nThey pointed at this part of it, "${part.label}":\n${part.html}`
     : "";
   return `You are the lead designer. The client looks at the ${FORMATS[format].name} you made and says:
-"""${request}"""${pointedAt}
+${quoted(request)}${pointedAt}
 
 ${clientFacts()}
 
