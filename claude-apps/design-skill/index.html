@@ -52,7 +52,10 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:.5rem;font-w
 
 #work .top{display:flex;justify-content:space-between;gap:1.5rem;align-items:end;flex-wrap:wrap;margin-bottom:1.6rem}
 #looks{display:grid;gap:clamp(18px,2.2vw,30px);grid-template-columns:repeat(3,minmax(0,1fr))}
-#looks.layout{grid-template-columns:repeat(2,minmax(0,1fr))}#looks.layout.pdf{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+#looks.layout,#looks.pair{grid-template-columns:repeat(2,minmax(0,1fr))}#looks.pair .cap{display:none}
+#duel{display:grid;justify-items:center;gap:1rem;margin-top:1.8rem}#duel[hidden]{display:none}#duel .row{justify-content:center}.count{font-weight:600}
+.own{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--rule,#8884);cursor:pointer}.own.on{box-shadow:0 0 0 3px var(--ink)}.own input{width:30px;height:28px;padding:0;border:0;background:none;cursor:pointer}
+#looks.layout.pdf{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 #looks.design{grid-template-columns:minmax(0,1fr)}#looks.design.pdf{max-width:760px}#looks.design.landing .shot,#looks.design.deck .shot{height:min(78vh,900px);aspect-ratio:auto!important}
 .look{display:grid;gap:.8rem;align-content:start}
 .cap{display:grid;gap:.3rem}.cap h3{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center}
@@ -109,7 +112,7 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
 #stage iframe{position:absolute;top:0;border:0;background:#fff;transform-origin:0 0}
 @media(max-width:700px){#heard li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){#start .in,#next,#mixbox,.lead{grid-template-columns:minmax(0,1fr)}#looks,#looks.layout,#looks.layout.pdf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){#steps button{padding-inline:.6rem}#steps ol{gap:0}#work .top .row{margin-left:-.4rem}#looks,#looks.layout,#looks.layout.pdf{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#steps button{padding-inline:.6rem}#steps ol{gap:0}#work .top .row{margin-left:-.4rem}#looks,#looks.pair,#looks.layout,#looks.layout.pdf{grid-template-columns:minmax(0,1fr)}#looks.pair{gap:14px;max-width:330px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -118,7 +121,7 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
   <div class="band"><div class="in">
     <form id="form">
       <h1>A design skill made from your taste</h1>
-      <p>Tell Claude what you do, who comes and what you need. Pick a theme, pick a layout, and Claude designs it. Your choices become a skill you keep.</p>
+      <p>Tell Claude what you do, who comes and what you need. Find your theme, pick a layout, and Claude designs it. Your choices become a skill you keep.</p>
       <label for="brief" class="small" hidden>About you and your business</label>
       <textarea id="brief" aria-label="About you and your business" placeholder="We make payroll software for small companies. Founders find us through search and want to know what it costs and how to start. It should look clean and trustworthy, with a bit of warmth."></textarea>
       <div><button type="button" class="plain" id="addPics" hidden>Add screenshots of your website, a logo or a look you love</button>
@@ -128,7 +131,7 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
         <label><input type="radio" name="format" value="deck"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></svg>Deck</span></label>
         <label><input type="radio" name="format" value="pdf"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>PDF</span></label>
       </div></fieldset>
-      <button type="submit" class="go" id="begin"><span id="beginText">Show me six themes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button type="submit" class="go" id="begin"><span id="beginText">Find my theme</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="say" id="startSay" role="status"></p>
       <p class="small soft" id="cost">Runs on your own Claude and uses your limits.</p>
     </form>
@@ -141,6 +144,7 @@ a.button{display:inline-flex;align-items:center;min-height:56px;padding:.5rem 1.
   <div class="top"><div><h2 id="ask" tabindex="-1"></h2><p class="soft" id="about" aria-live="polite"></p></div>
     <div class="row"><button class="plain" id="back">Back</button><button class="plain" id="stop" hidden>Stop</button></div></div>
   <div id="looks"></div>
+  <div id="duel" hidden></div>
   <p class="say" id="workSay" role="status"></p>
   <div id="heard" aria-live="polite"></div>
   <div id="next">
@@ -225,11 +229,11 @@ function drawWall(){
 
 
 /* ---------- What is kept ---------- */
-const fresh=()=>({view:'start',brief:'',format:'landing',about:'',job:'',site:'',refs:'',heard:[],notes:[],card:null,themes:[],pick:null,theme:null,themesOut:[],layouts:{},layout:{},html:{},before:{},asked:[],skill:'',task:'',trial:''})
+const fresh=()=>({view:'start',brief:'',format:'landing',about:'',job:'',site:'',refs:'',heard:[],notes:[],card:null,themes:[],pick:null,theme:null,themesOut:[],list:[],seen:[],hist:[],lean:[],own:null,pairing:false,pair:null,rounds:0,layouts:{},layout:{},html:{},before:{},asked:[],skill:'',task:'',trial:''})
 let S=fresh(),pics=[],lim=null,sample=null,downloads=null,mcp=null,ctl=null
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 try{const old=JSON.parse(localStorage.getItem(KEY));if(old?.themes)S={...fresh(),...old}}catch{}
-if(S.view==='theme'&&!S.themes.length)S.view='start'
+if(S.view==='theme'&&!S.themes.length&&!S.pairing)S.view='start'
 if(S.view==='design'&&!S.html[S.format])S.view=S.layouts[S.format]?.some(l=>l.html)?'layout':'theme'
 if(S.view==='layout'&&!S.layouts[S.format]?.some(l=>l.html))S.view='theme'
 if(S.view==='skill'&&!S.skill)S.view=S.html[S.format]?'design':'start'
@@ -239,7 +243,7 @@ const WHY={rate_limited:'You have reached a limit in Claude for now. Your work i
 const why=e=>WHY[e?.code]||'Something went wrong on the way. Try again.'
 
 /* ---------- A theme is a small set of values. Every layout and design draws from it. ---------- */
-const FONTS={'Archivo':800,'Barlow Condensed':800,'Bowlby One':400,'Bricolage Grotesque':800,'DM Sans':800,'Figtree':800,'Fraunces':800,'Geist':800,'Instrument Sans':700,'Instrument Serif':400,'Inter':800,'JetBrains Mono':800,'Manrope':800,'Newsreader':800,'Onest':800,'Outfit':800,'Playfair Display':800,'Schibsted Grotesk':800,'Sora':800,'Source Serif 4':800,'Space Grotesk':700,'Young Serif':400}
+const FONTS={'Archivo':800,'Barlow Condensed':800,'Bricolage Grotesque':800,'DM Sans':800,'Figtree':800,'Fraunces':800,'Geist':800,'Instrument Sans':700,'Instrument Serif':400,'Inter':800,'JetBrains Mono':800,'Manrope':800,'Newsreader':800,'Onest':800,'Outfit':800,'Playfair Display':800,'Schibsted Grotesk':800,'Sora':800,'Source Serif 4':800,'Space Grotesk':700,'Young Serif':400}
 const SERIF=/Serif|Fraunces|Newsreader|Playfair/
 const stack=f=>`"${f}", ${SERIF.test(f)?'Georgia, serif':f==='JetBrains Mono'?'monospace':'system-ui, sans-serif'}`
 const link=t=>'https://fonts.googleapis.com/css2?'+[...new Set([t.display,t.text])].map(f=>'family='+f.replace(/ /g,'+')+(FONTS[f]>400?':wght@'+[400,500,600,700,800].filter(w=>w<=FONTS[f]).join(';'):'')).join('&')+'&display=swap'
@@ -248,22 +252,96 @@ const hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')
 const light=h=>{const [r,g,b]=rgb(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b}
 const contrast=(a,b)=>{const [x,y]=[light(a),light(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)}
 const mix=(a,b,k)=>{const x=rgb(a),y=rgb(b);return hex(x.map((v,i)=>v+(y[i]-v)*k))}
-const readable=(c,grounds,need)=>{const end=light(grounds[0])>.4?'#000000':'#ffffff';for(let k=0;k<=1;k+=.08){const m=mix(c,end,k);if(grounds.every(g=>contrast(m,g)>=need))return m}return end}
-const COLOURS=['ground','surface','ink','muted','line','accent','onAccent'],TYPE=['display','text','weight','tracking'],SHAPE=['radius','edge']
-// Claude proposes, this makes sure that every text can be read.
-function sound(o){
- const ok=v=>/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v||'');if(!COLOURS.every(k=>ok(o[k]))||!FONTS[o.display]||!FONTS[o.text])return null
- const t={id:'t'+ids++,name:String(o.name||'Theme').slice(0,40),idea:String(o.idea||''),best:o.best===true}
- for(const k of COLOURS)t[k]=o[k]
- t.display=o.display;t.text=o.text;t.weight=Math.min(FONTS[o.display],Math.max(400,Math.round((+o.weight||600)/100)*100));t.tracking=Math.max(-.05,Math.min(.02,+o.tracking||0))
- t.radius=Math.max(0,Math.min(28,Math.round(+o.radius||0)));t.edge=['line','shadow','flat'].includes(o.edge)?o.edge:'line'
- return fixed(t)}
+const readable=(c,grounds,need)=>{const worst=x=>Math.min(...grounds.map(g=>contrast(x,g))),end=worst('#000000')>=worst('#ffffff')?'#000000':'#ffffff';for(let k=0;k<=1;k+=.08){const m=mix(c,end,k);if(worst(m)>=need)return m}return end}
+const COLOURS=['ground','surface','ink','muted','line','accent','onAccent','panel','panelAccent'],TYPE=['display','text','weight','tracking'],SHAPE=['radius','edge']
+// Finished themes. Claude chooses the ones that suit a business, and never invents colours.
+const LIBRARY=[
+["white-cobalt","White and cobalt","#FFFFFF","#F5F7FA","#0F172A","#56627A","#E1E6EE","#1D4ED8","#FFFFFF","#0F1E45","#8FB4FF","Inter","Inter",700,-0.03,10,"line","software, services; clear and trusted"],
+["white-ink","White and black","#FFFFFF","#F6F6F7","#111113","#63646B","#E4E4E7","#111113","#FFFFFF","#17171A","#FFFFFF","Geist","Geist",600,-0.04,8,"line","shops, catalogues, studios; the content carries the colour"],
+["white-green","White and green","#FFFFFF","#F4F8F6","#10231B","#53675E","#DFE8E3","#0B7A4B","#FFFFFF","#0E3B2A","#A9F0B8","Figtree","Figtree",700,-0.03,12,"line","money, health, food; calm progress"],
+["white-red","White and red","#FFFFFF","#F7F7F8","#17171A","#62626A","#E5E5E8","#D3222F","#FFFFFF","#17171A","#FF5A5F","Schibsted Grotesk","Instrument Sans",700,-0.03,4,"line","shops, media, sport; direct"],
+["white-orange","White and orange","#FFFFFF","#F8F7F5","#1B1917","#67625C","#E8E4DF","#C93F08","#FFFFFF","#1F1D1B","#FF8A4C","Bricolage Grotesque","Instrument Sans",700,-0.03,12,"line","trades, tools, food; practical energy"],
+["white-violet","White and violet","#FFFFFF","#F7F6FB","#1B1630","#615C78","#E6E3F0","#5B3FD6","#FFFFFF","#211A47","#B9A8FF","Onest","Onest",700,-0.03,14,"line","creative tools, learning, AI"],
+["white-berry","White and berry","#FFFFFF","#FAF6F8","#26121C","#6E5963","#ECE1E6","#B4235E","#FFFFFF","#3A1026","#FF9CC0","Outfit","DM Sans",600,-0.02,16,"line","beauty, gifts, events"],
+["white-green-lime","White, deep green and lime","#FFFFFF","#F3F6F1","#0D2B27","#526660","#DCE4DD","#0F4A3C","#FFFFFF","#0D2B27","#B8F27C","Instrument Sans","Instrument Sans",700,-0.03,10,"line","finance, energy, marketplaces; fresh and grown-up"],
+["white-navy-coral","White, navy and coral","#FFFFFF","#F6F7FA","#131C35","#5A637A","#E2E6EE","#E0442E","#FFFFFF","#131C35","#FF7A63","Manrope","Manrope",800,-0.03,12,"line","travel, services, communities; friendly"],
+["mist-blue","Pale blue and navy","#F3F6FB","#FFFFFF","#10203A","#53637D","#DCE4EF","#1F5FE0","#FFFFFF","#12264D","#9CC2FF","Figtree","Figtree",700,-0.03,16,"shadow","service, apps, clinics; friendly"],
+["mist-sage","Pale sage and green","#F1F5F1","#FFFFFF","#15261D","#55675C","#DAE3DB","#1F6B45","#FFFFFF","#17402C","#C5EBB6","Instrument Sans","Instrument Sans",600,-0.02,12,"line","home, nature, health"],
+["mist-aqua","Pale aqua and teal","#F0F7F7","#FFFFFF","#0E2A2E","#50696C","#D6E5E6","#0B7480","#FFFFFF","#0D3A40","#8DE3DF","Manrope","Manrope",700,-0.03,14,"shadow","clinics, care, science only"],
+["grey-blue","Light grey and blue","#F1F3F5","#FFFFFF","#15191E","#59626D","#DBDFE4","#0F62D6","#FFFFFF","#15191E","#7FB6FF","Geist","Geist",600,-0.03,6,"line","large catalogues, technical products"],
+["grey-ink-lime","Light grey, black and lime","#F2F3EF","#FFFFFF","#151713","#5D6158","#DDDFD7","#1A1D17","#FFFFFF","#1A1D17","#CDF564","Space Grotesk","Geist",600,-0.03,10,"line","new products, marketplaces, AI; sharp"],
+["mist-rose","Pale rose and red","#FCF5F5","#FFFFFF","#2A1519","#74595E","#F0E0E1","#BE2F45","#FFFFFF","#4A1524","#FFB3BE","DM Sans","DM Sans",700,-0.03,18,"shadow","family, food, care"],
+["serif-navy","White and navy","#FFFFFF","#F5F6F9","#121C33","#58627A","#DFE3EB","#1E3A74","#FFFFFF","#121C33","#C9D8FF","Source Serif 4","Instrument Sans",600,-0.02,2,"line","law, finance, advice"],
+["serif-burgundy","White and burgundy","#FFFFFF","#F7F5F5","#211417","#6A5A5D","#E7E0E1","#7A1F33","#FFFFFF","#4B1220","#F6D9D3","Newsreader","Instrument Sans",500,-0.02,0,"line","law, heritage, publishing, wine"],
+["serif-forest","Soft white and forest green","#F7F8F6","#FFFFFF","#14241C","#57665D","#DFE4DF","#1D4D3A","#FFFFFF","#15362A","#DCE8C8","Newsreader","Figtree",500,-0.02,4,"line","private advice, estates, hotels"],
+["serif-ink","White and ink","#FFFFFF","#F6F6F5","#171717","#636361","#E3E3E0","#171717","#FFFFFF","#1C1C1C","#FFFFFF","Instrument Serif","Instrument Sans",400,-0.02,0,"line","studios, architects, advice; very quiet"],
+["serif-blue","Pale blue and classic blue","#F6F8FB","#FFFFFF","#14213A","#596580","#DCE2EC","#27509B","#FFFFFF","#16294F","#BBD2FF","Playfair Display","Inter",600,-0.01,6,"line","advice, schools, institutions"],
+["dark-serif-navy-sand","Dark navy and sand","#101A2E","#18243C","#F5F3EE","#AEB6C6","#2D3A54","#E5C08A","#1A1509","#FBFAF7","#101A2E","Newsreader","Instrument Sans",500,-0.02,2,"line","law, private finance, hotels; discreet"],
+["deep-green-lime","Deep green and lime","#0D2B27","#153833","#F1F7F3","#A3BDB4","#2A4E47","#B8F27C","#10261A","#FFFFFF","#0D2B27","Figtree","Figtree",700,-0.03,10,"line","finance, software; confident"],
+["deep-navy-sky","Dark navy and sky blue","#0E1B33","#172845","#F1F5FC","#A4B3CE","#2B3E60","#7CB8FF","#0B1A33","#FFFFFF","#1D4ED8","Inter","Inter",700,-0.03,10,"line","security, data, banking"],
+["graphite-green","Dark grey and green","#121417","#1B1E22","#F2F3F5","#A1A7B0","#30343A","#76D65B","#0F1A0C","#23272C","#76D65B","Geist","Geist",600,-0.03,6,"line","developers, technical catalogues, AI"],
+["graphite-white","Black and white","#131316","#1D1D21","#F5F5F6","#A5A5AD","#33333A","#F5F5F6","#131316","#F5F5F6","#131316","Instrument Sans","Instrument Sans",600,-0.03,10,"line","galleries, catalogues, film; the content carries the colour"],
+["deep-plum-pink","Dark plum and pink","#28132C","#371D3C","#FBF2F9","#C7AAC8","#51315A","#FF9EB8","#2B1020","#FFE3EA","#7A1F4B","Bricolage Grotesque","DM Sans",700,-0.03,16,"flat","music, dining, evening events"],
+["night-aqua","Dark blue and aqua","#0A1F2E","#122C3F","#EFF8FA","#9DB7C4","#254559","#4FE0D0","#06231F","#FFFFFF","#0A1F2E","Sora","Figtree",700,-0.03,12,"line","music, sport, energy"],
+["play-white-blue-yellow","White, blue and yellow","#FFFFFF","#FFF4C7","#14204A","#55608A","#E6E3CF","#2148D8","#FFFFFF","#2148D8","#FFD84A","Bricolage Grotesque","Figtree",800,-0.03,20,"flat","FUN: toys, schools, families"],
+["play-white-red-sky","White, red and sky blue","#FFFFFF","#E4F3FF","#1A2340","#56617F","#D5E5F2","#DB2B2B","#FFFFFF","#CFE9FF","#DB2B2B","Outfit","DM Sans",800,-0.03,22,"flat","FUN: toys, families, sweets"],
+["play-white-green-pink","White, green and pink","#FFFFFF","#FFE6EE","#12322A","#536B63","#EFDDE3","#0F7A52","#FFFFFF","#FFC9DA","#0F5C40","Bricolage Grotesque","Onest",800,-0.03,18,"flat","FUN: crafts, ice cream, gifts"],
+["play-sky-red","Sky blue and red","#CDE8FA","#FFFFFF","#13294A","#41587A","#A9CFE8","#D12A2A","#FFFFFF","#FFFFFF","#D12A2A","Outfit","Figtree",800,-0.03,20,"flat","FUN: toys, children, swimming"],
+["loud-blue-yellow","Bright blue and yellow","#2443E8","#3553F2","#FFFFFF","#D9E0FF","#5B74F7","#FFE14D","#141B4D","#FFE14D","#141B4D","Archivo","Archivo",800,-0.04,8,"flat","FUN: festivals, sport"],
+["loud-green-pink","Green and pink","#0C5A43","#146B51","#FFFFFF","#BFE0D2","#2E8067","#FFB3D1","#3A0A24","#FFB3D1","#0C5A43","Bricolage Grotesque","Instrument Sans",800,-0.03,14,"flat","FUN: festivals, food markets, plants"],
+["loud-black-white-orange","Black and orange","#111111","#1E1E1E","#FFFFFF","#B5B5B5","#363636","#FF5A1F","#1A0800","#FF5A1F","#1A0800","Barlow Condensed","Archivo",800,-0.01,0,"flat","FUN: clubs, concerts, sport"],
+["butter-cobalt","Butter and cobalt","#FFF6D8","#FFFFFF","#1B2145","#575A76","#EFDFAE","#2746D8","#FFFFFF","#2746D8","#FFD84A","Bricolage Grotesque","Figtree",800,-0.03,24,"flat","FUN: toy shop, kids classes, ice cream, play cafe"],
+["candy-pink","Pale pink and raspberry","#FFEFF4","#FFFFFF","#3A1026","#7A4A60","#F6D0DC","#D01B57","#FFFFFF","#D01B57","#FFE1EA","Outfit","Outfit",700,-0.02,28,"flat","FUN: ice cream, party, sweets, kids fashion"],
+["garden-green","Garden green","#F3F7EC","#FFFFFF","#1D2B1A","#54624F","#D7E1CB","#2F6B2F","#FFFFFF","#1F4420","#F2C14E","Young Serif","Figtree",400,-0.015,14,"flat","florist, grocer, garden, farm shop"],
+["cherry-milk","Soft white and cherry","#FFFCFA","#FBECE8","#33141A","#76525A","#EED7D3","#AE1B38","#FFFFFF","#5A1226","#FFC9CF","Fraunces","DM Sans",600,-0.025,16,"flat","bakery, cafe, cake maker, wedding"],
+["stone-orange","Stone and orange","#F1F1EF","#FFFFFF","#1C1C1A","#5C5C58","#D3D3CE","#FF6B1A","#1C1C1A","#1C1C1A","#FF6B1A","Barlow Condensed","Archivo",700,0,2,"line","builder, bike shop, gym, workshop"],
+["olive-linen","Olive and linen","#F2F0E8","#FBFAF6","#23261E","#5C5F52","#D8D4C6","#4A5233","#FFFFFF","#33391F","#E6E0C4","Instrument Serif","Instrument Sans",400,-0.02,0,"line","hotel, skincare, spa, interior design"],
+["deep-green-gold","Deep green and gold","#14241E","#1E332B","#F2F0E7","#B0BCB1","#334B40","#DCC48F","#14241E","#F2F0E7","#14241E","Playfair Display","Figtree",500,-0.015,2,"line","restaurant, hotel, jeweller, members club"],
+["burgundy-rose","Dark burgundy and rose","#2B0F18","#3D1A25","#FCEEEA","#D6AFB1","#5A2B38","#F6AFA3","#2B0F18","#FCEEEA","#7A1F35","Fraunces","Onest",500,-0.025,18,"flat","wine bar, theatre, restaurant, record shop"],
+["white-sunflower","White, black and yellow","#FFFFFF","#F4F6F7","#1A1C1E","#595F64","#DDE1E4","#FFC629","#1A1C1E","#1A1C1E","#FFC629","Schibsted Grotesk","Schibsted Grotesk",800,-0.02,4,"flat","charity, taxi, energy, school"],
+["lilac-leaf","Pale lilac and green","#EFEAF9","#FFFFFF","#1C2A25","#56605F","#D8CFEA","#1F5B45","#FFFFFF","#1F5B45","#FFC2AB","DM Sans","DM Sans",700,-0.03,20,"flat","therapy, beauty, education, music school"],
+["blush-plum","Blush and plum","#FAF1EF","#FFFFFF","#35152A","#74566A","#EAD6D3","#6B2145","#FFFFFF","#4A1530","#F3BDB0","Playfair Display","DM Sans",600,-0.02,28,"flat","beauty, wedding, fashion, florist"],
+["poster-red-sky","Pale blue and poster red","#DDEBF8","#FFFFFF","#1A1730","#524F68","#1A1730","#CF2A1A","#FFFFFF","#1A1730","#FF6A55","Archivo","Archivo",800,-0.025,0,"line","FUN: festival, gallery, magazine, cinema"],
+["white-lime","White, black and lime","#FFFFFF","#F4F3EF","#171717","#5C5B57","#DFDDD6","#D9F03F","#171717","#171717","#D9F03F","Inter","Inter",600,-0.035,8,"flat","finance, software, electric bikes, gym"],
+["mono-magenta","Light grey and magenta","#F7F7F8","#FFFFFF","#1B1A1E","#5D5A63","#DAD9DF","#B0206A","#FFFFFF","#1B1A1E","#FF7DBB","JetBrains Mono","Geist",600,-0.04,4,"line","developer tool, data, hardware, research"],
+["peach-teal","Pale peach and teal","#FFEFE4","#FFFFFF","#17302F","#526462","#F3D6C4","#0E5C5C","#FFFFFF","#0E4B4B","#FFA37C","Outfit","Figtree",600,-0.025,18,"flat","family cafe, kids classes, food, community"],
+["midnight-mint","Dark teal and mint","#0D1F24","#162D34","#E9F4F2","#9FB7B8","#274249","#8FE0C4","#0D1F24","#E9F4F2","#0F5146","Manrope","Manrope",600,-0.03,20,"flat","sleep, wellbeing app, audio, energy"],
+["white-forest","White and dark green","#FFFFFF","#EEF3EC","#14241A","#536158","#D5DED3","#17502F","#FFFFFF","#17402A","#F6A45F","Archivo","Instrument Sans",700,-0.02,6,"flat","outdoor gear, garden, charity, energy"],
+["mist-violet-blue","Soft white and violet-blue","#F6F6FB","#FFFFFF","#16163A","#5A5A78","#DCDCEC","#3D3AE0","#FFFFFF","#16163A","#A9A7FF","Space Grotesk","DM Sans",700,-0.035,14,"shadow","marketplace, software, education, jobs"],
+["soft-sky","Pale sky and blue","#EAF3FC","#FFFFFF","#14283F","#4C6078","#CADCEE","#1662B8","#FFFFFF","#12356B","#FFD15C","Figtree","Figtree",700,-0.025,22,"flat","childcare, clinic, school, travel"]
+].map(([id,name,...v])=>({id,name,...Object.fromEntries([...COLOURS,'display','text','weight','tracking','radius','edge','suits'].map((k,i)=>[k,v[i]]))}))
+const LIB=new Map(LIBRARY.map((t,i)=>[t.id,i]))
+const _rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),_lin=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,_gam=v=>v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055
+function toLch(h){const[r,g,b]=_rgb(h).map(_lin),l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b)
+ const L=.2104542553*l+.793617785*m-.0040720468*s,a=1.9779984951*l-2.428592205*m+.4505937099*s,B=.0259040371*l+.7827717662*m-.808675766*s;return[L,Math.hypot(a,B),(Math.atan2(B,a)*180/Math.PI+360)%360]}
+function toHex(L,C,H){for(;;C*=.96){const a=C*Math.cos(H*Math.PI/180),b=C*Math.sin(H*Math.PI/180),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3
+ const v=[4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];if(C<.001||v.every(x=>x>=-.001&&x<=1.001))return'#'+v.map(x=>Math.round(_gam(Math.min(1,Math.max(0,x)))*255).toString(16).padStart(2,'0')).join('')}}
+const _lum=h=>{const[r,g,b]=_rgb(h).map(_lin);return .2126*r+.7152*g+.0722*b},_con=(a,b)=>{const[x,y]=[_lum(a),_lum(b)].sort((p,q)=>q-p);return(x+.05)/(y+.05)}
+function withBrand(t,brand){const o={...t},[L,C,H]=toLch(brand),dark=toLch(t.ground)[0]<.5
+ // The brand colour is kept exactly, except on a dark ground where it would disappear.
+ o.accent=brand;if(dark)for(let l=L;_con(o.accent,t.ground)<3&&l<.95;l+=.02)o.accent=toHex(l,C,H)
+ // Tinted neutrals follow the brand hue at the theme's own lightness, but weakly: a strong tint of a loud colour looks like a stain.
+ // Yellow to olive hues turn to mud on dark grounds, so there they are nearly grey.
+ const cap=dark?(H>40&&H<135?.008:.035):(H>60&&H<110?.03:.016)
+ for(const k of['ground','surface','line','muted','ink']){const[l,c]=toLch(t[k]);if(c>.004)o[k]=toHex(l,Math.min(c,cap,C*.2),H)}
+ o.onAccent=_con('#FFFFFF',o.accent)>=4.5?'#FFFFFF':_con(o.ink,o.accent)>=4.5?o.ink:_con(o.ground,o.accent)>=4.5?o.ground:'#111111'
+ if(t.accent2){const d=Math.abs(((toLch(t.accent2)[2]-H+540)%360)-180);if(d<40)delete o.accent2}
+ return o}
+// Their own colour in a finished theme, with a strong panel of the same hue.
+function branded(t,hex){const o=withBrand(t,hex),[,C,H]=toLch(hex),dark=light(o.ground)<.2;delete o.accentText
+ o.panel=dark?t.panel:toHex(.27,Math.min(C,.07),H);o.panelAccent=dark?t.panelAccent:toHex(.86,Math.min(C,.11),H);return o}
+function sound(o){const t={...o,id:'t'+ids++,lib:o.id};t.weight=Math.min(FONTS[t.display],t.weight);return fixed(t)}
 function fixed(t){t={...t};t.ink=readable(t.ink,[t.ground,t.surface],7);t.muted=readable(t.muted,[t.ground,t.surface],4.6)
  if(contrast(t.onAccent,t.accent)<4.5)t.onAccent=contrast('#ffffff',t.accent)>=4.5?'#ffffff':'#111111'
- t.accentText=readable(t.accent,[t.ground,t.surface],4.6);return t}
+ // A pale accent such as yellow is for filling. As text it would turn to mud, so there the text colour is used.
+ t.accentText=contrast(t.accent,t.ground)<2.2?t.ink:readable(t.accent,[t.ground,t.surface],4.6)
+ if(!t.panel||!t.panelAccent){t.panel=light(t.ground)<.2?'#ffffff':t.ink;t.panelAccent=t.ground}
+ t.panelInk=contrast('#ffffff',t.panel)>=4.5?'#ffffff':'#141414';t.panelMuted=readable(mix(t.panelInk,t.panel,.35),[t.panel],4.6);t.panelLine=mix(t.panel,t.panelInk,.18)
+ t.onPanelAccent=['#ffffff',t.panel,'#111111'].sort((a,b)=>contrast(b,t.panelAccent)-contrast(a,t.panelAccent))[0];return t}
 const vars=t=>`:root{
  --ground:${t.ground}; --surface:${t.surface}; --ink:${t.ink}; --muted:${t.muted}; --line:${t.line};
  --accent:${t.accent}; --on-accent:${t.onAccent}; --accent-text:${t.accentText};
+ --panel:${t.panel}; --panel-ink:${t.panelInk}; --panel-muted:${t.panelMuted}; --panel-line:${t.panelLine}; --panel-accent:${t.panelAccent}; --on-panel-accent:${t.onPanelAccent};
  --display:${stack(t.display)}; --text:${stack(t.text)}; --display-weight:${t.weight}; --display-tracking:${t.tracking}em;
  --radius:${t.radius}px; --radius-small:${Math.round(t.radius*.6)}px;
  --edge:${t.edge==='line'?'1px solid var(--line)':t.edge==='shadow'?'1px solid transparent':'0 solid transparent'};
@@ -271,6 +349,52 @@ const vars=t=>`:root{
 }`
 const themed=(html,t=S.theme)=>t?html.replace(/<head[^>]*>/i,m=>`${m}<link rel="stylesheet" href="${link(t)}"><style id="theme">${vars(t)}</style>`):html
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+
+/* ---------- This or that ---------- */
+// What a theme is, in seven numbers read from its own values.
+const rgb8=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),chroma=h=>{const c=rgb8(h);return Math.max(...c)-Math.min(...c)},warm=h=>{const[r,,b]=rgb8(h);return r-b}
+const FEATURES=[
+ [t=>light(t.ground)<.2?1:0,'dark backgrounds','light backgrounds'],
+ [t=>Math.min(1,chroma(t.ground)*(light(t.ground)<.05?1:3)),'coloured backgrounds','plain backgrounds'],
+ [t=>warm(t.accent)*.5+warm(t.ground),'warm colours','cool colours'],
+ [t=>chroma(t.accent),'a strong accent colour','a quiet accent colour'],
+ [t=>/Serif|Fraunces|Newsreader|Playfair/.test(t.display)?1:0,'classic lettering','plain, modern lettering'],
+ [t=>/Archivo|Barlow/.test(t.display)?1:/Bricolage/.test(t.display)||t.weight>=800?.5:0,'heavy headings','lighter headings'],
+ [t=>t.radius/26,'round corners','square corners']]
+const X=(()=>{const R=LIBRARY.map(t=>FEATURES.map(f=>f[0](t))),n=R.length,m=FEATURES.map((_,j)=>R.reduce((s,r)=>s+r[j],0)/n),d=m.map((v,j)=>Math.sqrt(R.reduce((s,r)=>s+(r[j]-v)**2,0)/n)||1);return R.map(r=>r.map((v,j)=>(v-m[j])/d[j]))})()
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const gauss=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.2832*r()),sig=x=>1/(1+Math.exp(-x))
+const even=u=>{const m=u.reduce((a,b)=>a+b)/u.length,d=Math.sqrt(u.reduce((s,v)=>s+(v-m)**2,0)/u.length)||1;return u.map(v=>(v-m)/d)}
+// Imagine 500 people with different tastes. After each answer, trust those who would have answered the same.
+const PEOPLE=(()=>{const r=rng(7),out=[];for(let k=0;k<500;k++){const care=FEATURES.map(()=>-Math.log(1-r())*(r()<.6?1:.2)),fav=FEATURES.map((_,j)=>X[Math.floor(r()*X.length)][j])
+ out.push(even(even(X.map(x=>-x.reduce((s,v,j)=>s+care[j]*Math.abs(v-fav[j]),0))).map(v=>v+.7*gauss(r))))}return out})()
+const fits=(u,{a,b,r})=>r==='a'?sig(2.2*(u[a]-u[b])):r==='b'?sig(2.2*(u[b]-u[a])):r==='both'?sig(2.2*(u[a]-.3))*sig(2.2*(u[b]-.3)):sig(-2.2*(u[a]+.2))*sig(-2.2*(u[b]+.2))
+const belief=()=>{const w=PEOPLE.map(u=>S.hist.reduce((p,h)=>p*fits(u,h),1)),s=w.reduce((a,b)=>a+b)||1;return w.map(v=>v/s)}
+const open_=()=>S.list.map(x=>LIB.get(x.id)).filter(i=>!S.seen.includes(LIBRARY[i].id))
+const apart=(a,b)=>X[a].reduce((s,v,j)=>s+(v-X[b][j])**2,0)
+// The next two are favourites of people still trusted. In the first three rounds they must also look clearly different.
+function nextPair(){
+ const w=belief(),may=open_(),H=S.hist,last=H.at(-1),times=i=>H.filter(h=>h.a===i||h.b===i).length,met=(a,b)=>H.some(h=>h.a===a&&h.b===b||h.b===a&&h.a===b)
+ const draw=not=>{let z=Math.random(),k=0;while(k<w.length-1&&(z-=w[k])>0)k++;let at=-1;for(const i of may)if(i!==not&&times(i)<2&&!(last&&(last.a===i||last.b===i))&&!met(i,not)&&(at<0||PEOPLE[k][i]>PEOPLE[k][at]))at=i;return at}
+ const a=draw(-1),near=a<0?[]:Array.from({length:H.length<3?18:3},()=>draw(a)).filter(i=>i>=0)
+ return near.length?{a,b:near.sort((x,y)=>apart(a,y)-apart(a,x))[0]}:null}
+// Six to choose from: the best guess, then the ones most likely to be liked if that guess is wrong. Claude's order counts a little.
+function finalists(n){
+ const w=belief(),may=open_(),got=[],top=w.map(()=>-9),lift=new Map(may.map((i,k)=>[i,(S.hist.length?.35:3)*(1-k/may.length)]))
+ while(got.length<Math.min(n,may.length)){let best=-1e9,at=-1;for(const i of may){if(got.includes(i))continue;let s=lift.get(i)*(S.hist.length?.3:1);for(let k=0;k<w.length;k++)s+=w[k]*Math.max(top[k],PEOPLE[k][i]);if(s>best){best=s;at=i}}
+  got.push(at);for(let k=0;k<w.length;k++)top[k]=Math.max(top[k],PEOPLE[k][at])}return got}
+// Only what they showed more than once, and only as a guess.
+const leanings=()=>FEATURES.flatMap(([,hi,lo],j)=>{let n=0,up=0;for(const{a,b,r}of S.hist){if(r!=='a'&&r!=='b')continue;const d=X[a][j]-X[b][j];if(Math.abs(d)<1.2)continue;n++;if((d>0)===(r==='a'))up++}const k=Math.max(up,n-up);return n>=3&&k/n>=.75?[up>=n-up?hi:lo]:[]})
+const ROUNDS=5
+function pairUp(more){S.rounds=S.hist.length+more;S.pair=nextPair();S.pairing=!!S.pair;if(!S.pair)six()}
+function answer(r){if(!S.pairing)return;S.hist.push({...S.pair,r});S.pair=S.hist.length<S.rounds?nextPair():null;if(!S.pair)six();keep();draw();if(!S.pairing)$('ask').focus({preventScroll:true})}
+function six(){
+ S.pairing=false;S.pair=null;const picks=finalists(S.own&&!S.themes.length&&!S.seen.length?5:6),told=S.hist.some(h=>h.r!=='none')
+ S.themes=picks.map((i,k)=>{const x=S.list.find(x=>x.id===LIBRARY[i].id);return sound({...LIBRARY[i],name:x.name||LIBRARY[i].name,idea:x.idea,best:told?k===0:x.best,tag:told?'Closest to your picks':'Claude would pick this'})})
+ if(!S.themes.some(t=>t.best)&&S.themes[0])Object.assign(S.themes[0],{best:true})
+ if(S.own&&!S.seen.length)S.themes.unshift(sound({...branded(LIBRARY[LIB.get(S.own.base)??0],S.own.hex),name:'Your own colour',idea:'Your brand colour, in a clean and complete theme'}))
+ S.lean=leanings();S.pick=null;S.theme=null}
+
 // A theme is shown as a kit of parts, never as a page: a page would already be a layout.
 const PARTS=`*{box-sizing:border-box;margin:0}body{background:var(--ground);color:var(--ink);font:16px/1.45 var(--text);overflow:hidden}
 .d{font-family:var(--display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking);line-height:1.05}
@@ -289,25 +413,26 @@ const words=()=>{const c=S.card||{};return{brand:esc(c.brand||'Your name'),butto
 const doc=(css,body,t)=>themed(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>${PARTS}${css}</style></head><body>${body}</body></html>`,t)
 function tile(t){const w=words()
  return doc(`body{width:640px;height:456px;padding:26px;display:grid;gap:18px;align-content:start}
-.a{display:grid;grid-template-columns:200px 1fr;gap:18px;height:184px}.aa{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);padding:14px 20px;display:flex;flex-direction:column;justify-content:space-between}.aa b{font-size:104px;line-height:1}.aa span{font-size:15px;white-space:nowrap}
-.pal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1.5fr 1fr;gap:10px}.pal i{border-radius:var(--radius);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}.pal i:nth-child(1){grid-column:span 2}.pal i:nth-child(6){grid-column:span 2}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.it{display:flex;gap:14px;align-items:center;padding:14px 16px;height:84px}.it b{display:block;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it div:last-child{min-width:0}`,
- `<div class="a"><div class="aa"><b class="d">Aa</b><span>${esc(t.display)}</span></div><div class="pal">${['var(--accent)','var(--ink)','var(--surface)','var(--muted)','color-mix(in srgb,var(--accent) 45%,var(--surface))','color-mix(in srgb,var(--accent) 16%,var(--surface))'].map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>
-<div class="f" style="flex-wrap:nowrap"><span class="b p">${w.button}</span><span class="b o">${w.second}</span><span class="sw"><i></i></span><span class="sw n"><i></i></span><span class="ck">${TICK}</span><span class="rd"><i></i></span></div>
+.a{display:grid;grid-template-columns:230px 1fr;gap:12px;height:180px}.aa{background:var(--panel);color:var(--panel-ink);border-radius:var(--radius);padding:12px 20px 16px;display:flex;flex-direction:column;justify-content:space-between}.aa b{font-size:100px;line-height:1.05}.aa span{font-size:15px;white-space:nowrap;color:var(--panel-muted)}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1.5fr 1fr;gap:12px}.pal i{border-radius:var(--radius);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}.pal i:nth-child(1),.pal i:nth-child(4){grid-column:span 2}
+.i{background:var(--panel)}.i svg{stroke:var(--panel-accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.it{display:flex;gap:14px;align-items:center;padding:14px 16px;height:84px}.it b{display:block;font-size:19px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it div:last-child{min-width:0}`,
+ `<div class="a"><div class="aa"><b class="d">Aa</b><span>${esc(t.display)}</span></div><div class="pal">${(same=>['accent','ink','surface',...(same?[]:['panel-accent']),'muted','line'].map((c,k)=>`<i style="background:var(--${c});${same?(k?'grid-column:auto':'grid-row:span 2'):''}"></i>`).join(''))([t.accent,t.ground,t.surface].some(c=>c.toLowerCase()===t.panelAccent.toLowerCase()))}</div></div>
+<div class="f" style="flex-wrap:nowrap"><span class="b p">${w.button}</span><span class="b o">${w.second}</span><span class="sw" style="margin-left:auto"><i></i></span><span class="sw n"><i></i></span><span class="ck">${TICK}</span></div>
 <div class="f" style="flex-wrap:nowrap;overflow:hidden">${w.chips.map((x,k)=>`<span class="chip${k?'':' s'}">${x}</span>`).join('')}<span class="sl" style="margin:0 12px"><i></i></span></div>
 <div class="two"><div class="c it"><div class="i">${STAR}</div><div><b class="d">${w.title}</b><span class="m">${esc(t.text)}</span></div></div><div style="align-self:center"><div class="in on">${w.field}</div></div></div>`,t)}
 // The whole kit, for the theme they picked.
 function sheet(t){const w=words(),sec=(n,b,s='')=>`<section style="${s}"><h2>${n}</h2>${b}</section>`
  return doc(`body{width:900px;height:930px;padding:36px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 44px;align-content:start}h2{font:600 15px/1 var(--text);color:var(--muted);margin-bottom:16px}
-.pal{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.pal div{font-size:14px;line-height:1.35}.pal i{display:block;height:76px;border-radius:var(--radius);margin-bottom:9px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}.pal span{color:var(--muted)}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}.pal div{font-size:14px;line-height:1.35}.pal i{display:block;height:76px;border-radius:var(--radius);margin-bottom:9px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}.pal span{color:var(--muted)}
 .r{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:20px;padding:11px 0;border-top:1px solid var(--line)}.r span:last-child{font-size:14px;color:var(--muted)}.s{display:grid;gap:14px}`,
- sec('Colours',`<div class="pal">${[['Ground',t.ground],['Surface',t.surface],['Text',t.ink],['Quiet text',t.muted],['Lines',t.line],['Accent',t.accent],['On accent',t.onAccent]].map(([n,c])=>`<div><i style="background:${c}"></i>${n}<br><span>${c.toUpperCase()}</span></div>`).join('')}</div>`,'grid-column:1/-1')
+ sec('Colours',`<div class="pal">${[['Ground',t.ground],['Surface',t.surface],['Text',t.ink],['Quiet text',t.muted],['Lines',t.line],['Accent',t.accent],['Panel',t.panel],['On panel',t.panelAccent]].map(([n,c])=>`<div><i style="background:${c}"></i>${n}<br><span>${c.toUpperCase()}</span></div>`).join('')}</div>`,'grid-column:1/-1')
  +sec('Lettering',`<div class="r"><span class="d" style="font-size:${w.brand.length>12?34:48}px">${w.brand}</span><span>${esc(t.display)}</span></div><div class="r"><span class="d" style="font-size:30px">${w.title}</span><span>Heading</span></div><div class="r"><span style="font-size:18px">${w.line}</span><span>${esc(t.text)}</span></div><div class="r"><span style="font-size:15px" class="m">0123456789 € £ $ %</span><span>Small</span></div>`)
  +sec('Buttons',`<div class="s"><div class="f"><span class="b p">${w.button}</span><span class="b o">${w.second}</span></div><div class="f"><span class="b q">${w.second}</span><span class="b g">${w.second}</span><span class="i">${STAR}</span></div></div>`)
  +sec('Choices',`<div class="s"><div class="f">${w.chips.map((x,k)=>`<span class="chip${k?'':' s'}">${x}</span>`).join('')}</div><div class="f" style="gap:16px"><span class="sw"><i></i></span><span class="sw n"><i></i></span><span class="ck">${TICK}</span><span class="ck n"></span><span class="rd"><i></i></span></div><div style="padding:12px 0"><div class="sl"><i></i></div></div></div>`)
  +sec('Fields',`<div class="s"><div class="in on">${w.field}</div><div class="in">${w.field}</div></div>`)
  +sec('Cards',`<div class="c" style="padding:20px 22px;display:flex;gap:16px;align-items:center"><div class="i">${STAR}</div><div><b class="d" style="font-size:21px;display:block;margin-bottom:4px">${w.title}</b><span class="m">${w.line}</span></div></div>`)
- +sec('Messages',`<div style="padding:18px 22px;border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 20%,var(--ground));display:flex;gap:14px;align-items:center"><span class="ck">${TICK}</span><span>${w.line}</span></div>`),t)}
+ +sec('Strong panel',`<div style="padding:18px 22px;border-radius:var(--radius);background:var(--panel);color:var(--panel-ink);display:flex;gap:16px;align-items:center;justify-content:space-between"><b class="d" style="font-size:21px;letter-spacing:0">${w.title}</b><span class="b" style="background:var(--panel-accent);color:var(--on-panel-accent)">${w.button}</span></div>`),t)}
 
 /* ---------- Showing designs ---------- */
 const clean=t=>{const i=t.search(/<!doctype html|<html/i);return i<0?'':t.slice(i).replace(/\n?```\s*$/,'')}
@@ -358,7 +483,7 @@ $('close').onclick=()=>$('full').close();$('full').onclose=()=>{openAt=null;$('s
 
 /* ---------- Asking Claude ---------- */
 const chosen=()=>[S.themesOut.length?`Themes they passed over: ${S.themesOut.join('; ')}`:'',S.theme?`Theme they chose: ${S.theme.name}, ${S.theme.idea}${S.theme.mixed?` (they mixed it themselves: ${S.theme.mixed})`:''}`:'',...Object.entries(S.layout).map(([f,l])=>`Layout they chose for the ${FORMATS[f].name}: ${l.name}, ${l.idea}. Passed over: ${S.layouts[f].filter(x=>x.name!==l.name).map(x=>x.name).join(', ')}`),...S.asked.map(a=>`They asked for this change: "${a}"`)].filter(Boolean).join('\n')
-const facts=()=>`What the person wrote:\n"""${S.brief.slice(0,12000)}"""${S.refs?`\nThe pictures they added show: ${S.refs}`:''}${S.site?`\nFound by a web search for their website, may be incomplete: ${S.site}`:''}${S.job?`\nThe visitor's job, decided first: ${S.job}`:''}${S.notes.length?`\nTheir taste, as shown to them:\n- ${S.notes.join('\n- ')}`:''}${chosen()?'\n'+chosen():''}`
+const facts=()=>`What the person wrote:\n"""${S.brief.slice(0,12000)}"""${S.refs?`\nThe pictures they added show: ${S.refs}`:''}${S.site?`\nFound by a web search for their website, may be incomplete: ${S.site}`:''}${S.job?`\nThe visitor's job, decided first: ${S.job}`:''}${S.notes.length?`\nTheir taste, as shown to them:\n- ${S.notes.join('\n- ')}`:''}${S.lean.length?`\nOnly a guess from a few quick picks between two themes: seems to lean to ${S.lean.join(', ')}.`:''}${chosen()?'\n'+chosen():''}`
 // Claude answers in lines of JSON, and each line is used as soon as it is there.
 async function lines(prompt,options,use){
  let used=0;const one=t=>{let o;try{o=JSON.parse(t.trim().replace(/^```.*$/,'').replace(/,$/,''))}catch{return}if(o&&typeof o==='object'){use(o);draw()}}
@@ -381,26 +506,33 @@ async function lookUp(){
 
 async function makeThemes(wish){
  const again=!!S.themes.length
- if(again){for(const t of S.themes)S.themesOut.push(t.name+' ('+t.idea+')')
-  if(wish)S.asked.push('Themes: '+wish)}
- S.themes=[];S.pick=null;S.theme=null;draw()
- if(!again)await Promise.all([read(),lookUp()])
- const heard=S.heard.length?`\nHow you read their words, shown to them already:\n${S.heard.map(h=>`- ${h.said?`"${h.said}": `:'Not said: '}${h.means}`).join('\n')}`:''
- await lines(`You are the brand designer of a first-class studio, meeting a new client.\n\n${facts()}${heard}\n\nFirst work out the visitor's job: who opens this ${FORMATS[S.format].name}, what happened just before, what they came to get done, and what they must see first. If they say they do not like their current look, use it for facts only.\n\nThen propose SIX themes: a theme is colours, typefaces and the shape of corners and edges, nothing else, and never a layout. Each is shown as a kit of parts, as in Storybook or Material You: the palette, the lettering, buttons, switches, chips, a field and a card. They pick one.\n- Each must be right for this business and its customers, and good enough to be the real brand of a well-run company of this kind.\n- They must be easy to tell apart at the size of a playing card: no two share a ground colour, a display typeface or an accent. At least one is dark, at least one is white or nearly white, at least one has clear warmth or colour.\n- Let the business set the volume. A dentist, a bank or payroll software needs calm grounds and one accent. A toy shop, a festival or an ice cream bar deserves strong, joyful colour, also as the ground.\n- If they have a look they like, in words or in the pictures, the first theme is that look, tidied up, with its real colours, and is named "Your look, tidied up".\n- Not what AI makes when nobody chooses: cream with a serif and terracotta or dark green, purple fades, black with one neon colour. At most one of the six may come near any of these.\n- The surface is what cards are made of. It differs a little from the ground, unless edges are lines.${again?`\n- They have seen other themes and liked none enough.${wish?` They said: "${wish}". Follow that.`:' Go somewhere else.'}`:''}\n\nReply with one JSON object per line and nothing else, in this order:
+ if(again)putAside(wish)
+ S.themes=[];S.list=[];S.pick=null;S.theme=null;S.pairing=false;if(!again)S.hist=[];draw()
+ const ask=lines(`You are the brand designer of a first-class studio, meeting a new client.\n\n${facts()}\n\nFirst work out the visitor's job: who opens this ${FORMATS[S.format].name}, what happened just before, what they came to get done, and what they must see first. If they say they do not like their current look, use it for facts only.\n\nThen choose ${again?'EIGHT':'SIXTEEN'} themes from the library below, the best first. A theme is colours, lettering and corners, never a layout. Each was finished by a designer. The client compares them and picks one.\n- The test for each: a well-run company in this business could put it on its website, invoices and app tomorrow, keep it for five years, and nobody would ask why. A theme that belongs to another trade is wrong, even when it is beautiful.\n- First decide whether they sell fun: toys, a festival, sweets, parties. Software, a marketplace of tools, advice, care and trades do not, however playful their words are. If not, choose nothing marked FUN. If so, at least ${again?'three':'six'} marked FUN, then the most cheerful of the rest.\n- Make it a real choice: light and dark${again?'':' (three or four dark, but none for small children)'}, quiet and stronger, different hues, different lettering. At most three with an accent of the same hue.${again?`\n- They have seen other themes and liked none enough.${wish?` They said: "${wish}". Follow that before anything else.`:''}`:''}\n\nThe library, one per line: id | background | accent | strong panel | lettering | corners | suits\n${LIBRARY.filter(t=>!S.seen.includes(t.id)).map(t=>[t.id,t.ground,t.accent,t.panel,t.display,t.radius,t.suits].join(' | ')).join('\n')}\n\nReply with one JSON object per line and nothing else, in this order:
 {"about":"one sentence, at most 14 words, that shows you understood their business","job":"at most 60 words: who comes, what they came to get done, and what the first screen therefore shows"${pics.length&&!S.refs?',"refs":"what the attached pictures show. For a screenshot of their website: every item name, description, headline and menu label you can read, word for word, then its colours as hex and its type. For other pictures: colours, type, shapes and mood"':''}}
 {"taste":["2 to 6 short notes on what they like and avoid, only from what they said or showed, each at most 12 words"]}
-{"brand":"their name, or a plain word for the business if they gave none","button":"what visitors do, 1 or 2 words","second":"a less important action, 1 or 2 words","chips":["three","short","words visitors would filter or choose by, at most 12 letters each"],"title":"a real item, service or topic of theirs, at most 16 letters","line":"one true sentence about it, at most 9 words","field":"what a visitor would type in a field, 1 to 3 words"}
-then six lines:
-{"name":"two or three plain words for how it looks","idea":"who would feel at home in it, at most 12 words","best":true only for the one you would choose,"ground":"#hex","surface":"#hex","ink":"#hex","muted":"#hex","line":"#hex","accent":"#hex","onAccent":"#hex","display":"typeface","text":"typeface","weight":400 to 800,"tracking":-0.04 to 0.01,"radius":0 to 28,"edge":"line, shadow or flat"}
-Typefaces only from this list: ${Object.keys(FONTS).join(', ')}. These words use only facts they gave: never invent prices, dates, names, numbers or ratings. Write to them in their own language.`,{modelTier:'complex',...(pics.length&&!S.refs?{images:pics}:{})},o=>{
+{"brand":"their name, or a plain word for the business if they gave none","button":"what visitors do, 1 or 2 words","second":"a less important action, 1 or 2 words","chips":["three","short","words visitors would filter or choose by, at most 12 letters each"],"title":"a real item, service or topic of theirs, at most 16 letters","line":"one true sentence about it, at most 9 words","field":"what a visitor would type in a field, 1 to 3 words"}${again?'':`\n{"own":"#hex","base":"id of the library theme it fits best"} only if they name a brand colour of their own, or show one, and do not say they dislike their look. Otherwise leave this line out`}
+then ${again?'eight':'sixteen'} lines:
+{"id":"from the library","idea":"what this look does for this business, at most 9 plain words, never a type of person"}\nThese words use only facts they gave: never invent prices, dates, names, numbers or ratings. Write to them in their own language${''}, and if that is not English, add "name" to each theme: its colours in two or three plain words.`,{modelTier:'complex',...(pics.length&&!S.refs?{images:pics}:{})},o=>{
   if(o.about){S.about=String(o.about);if(o.job)S.job=String(o.job);if(o.refs)S.refs=String(o.refs)}
   if(Array.isArray(o.taste)&&!again)S.notes=o.taste.map(String).slice(0,8)
-  if(o.brand&&(!S.card||again))S.card=o
-  if(o.ground&&S.themes.length<6){const t=sound(o);if(t&&!S.themes.some(x=>x.name===t.name||(x.ground===t.ground&&x.display===t.display)))S.themes.push(t)}})
- if(!S.themes.length)throw{code:'upstream_error'}}
+  if(o.brand&&!S.card)S.card=o
+  if(/^#[0-9a-f]{6}$/i.test(o.own||'')&&!again)S.own={hex:o.own,base:String(o.base)}
+  if(LIB.has(o.id)&&!S.seen.includes(o.id)&&!S.list.some(x=>x.id===o.id)){S.list.push({id:o.id,name:o.name?String(o.name).slice(0,40):'',idea:String(o.idea||''),best:!S.list.length})
+   if(!again&&S.list.length===12&&!S.pairing&&!S.themes.length)pairUp(ROUNDS)}})
+ await (again?ask:Promise.all([ask,read(),lookUp()]))
+ if(S.list.length<3)throw{code:'upstream_error'}
+ if(!S.pairing&&!S.themes.length){if(again||S.list.length<8)six();else pairUp(ROUNDS)}}
+function putAside(wish){for(const t of S.themes){S.themesOut.push(t.name);if(t.lib)S.seen.push(t.lib)}if(wish)S.asked.push('Themes: '+wish)}
+// Six more. Without a wish the rest of Claude's choice is shown at once.
+function moreThemes(wish){
+ const left=S.list.filter(x=>!S.seen.includes(x.id)&&!S.themes.some(t=>t.lib===x.id))
+ if(wish||left.length<4){if(LIBRARY.length-S.seen.length<14)S.seen=[];return toThemes(wish)}
+ putAside();S.themes=[];six();keep();draw();scrollTo({top:0});$('ask').focus({preventScroll:true})}
 
 const VARS=`The colours, typefaces and corners are decided. The page already has them as CSS variables on :root, and the fonts are loaded. Use them for everything and define no others:
 --ground (page), --surface (cards and panels), --ink, --muted (secondary text), --line (hairlines), --accent (what to press, and the one thing to notice), --on-accent (text on accent), --accent-text (accent used as text), --display and --text (font-family values), --display-weight, --display-tracking (letter-spacing), --radius, --radius-small, --edge (the border of a card), --shadow (the shadow of a card).
+--panel is the one strong contrast of this theme. Use it once or twice for a large area that matters, such as the panel around the product, the closing call to action or a cover. On it use only --panel-ink, --panel-muted, --panel-line, --panel-accent (the button there) and --on-panel-accent. Never use it for the header, a menu bar or the background of a repeated card. The rest of the page stays on --ground and --surface.
 Write no hex colour, no font name and no @import. For a tint use color-mix(in srgb, var(--accent) 12%, var(--surface)). Only a colour that carries meaning, such as an error or a category, may be mixed in the same way from another hue. The theme may be changed later, light to dark, and everything must still be readable.`
 const SHAPES={
  landing:'Each layout is a different way to do the visitor\'s job. If it is about one thing, layouts differ in what fills the first screen and what comes next. If it is a place to find, compare or do something, they differ in how visitors find things: a grid with filters at the side, a dense list with a large preview, groups, and so on. A place with many things has no hero.',
@@ -409,7 +541,7 @@ const SHAPES={
 async function makeLayouts(wish){
  const f=S.format,old=(S.layouts[f]||[]).map(l=>l.name);if(wish)S.asked.push('Layout: '+wish)
  const L=S.layouts[f]=[];delete S.layout[f];draw();const jobs=[]
- await lines(`You are the lead designer. The theme is chosen. Now plan the layout of a ${FORMATS[f].name}.\n\n${facts()}\n\nReason from the visitor's job to THREE or FOUR layouts that would each do it well, and that a client can tell apart at a glance. ${SHAPES[f]}\nUse forms people already know. No metaphors, no theme, no riddles.${old.length?`\nThey have seen these and want others: ${old.join(', ')}.${wish?` They said: "${wish}".`:''}`:''}\n\nReply with one JSON object per line and nothing else, one line per layout:\n{"name":"two to four plain words for the arrangement","idea":"when it is the best choice, at most 14 words, starting with Best","best":true only for the one you would choose,"spec":"for the designer, 70 to 110 words: what stands where on the first screen with rough sizes, what each part holds, and what follows below"}\nWrite name and idea in their language.`,{modelTier:'complex'},o=>{
+ await lines(`You are the lead designer. The theme is chosen. Now plan the layout of a ${FORMATS[f].name}.\n\n${facts()}\n\nReason from the visitor's job to THREE or FOUR layouts that would each do it well, and that a client can tell apart at a glance. ${SHAPES[f]}\nUse forms people already know. No metaphors, no theme, no riddles. They have no photos to give you: every layout must be complete and good with words, lists, prices, real interface and colour alone, with no empty places for photos.${old.length?`\nThey have seen these and want others: ${old.join(', ')}.${wish?` They said: "${wish}".`:''}`:''}\n\nReply with one JSON object per line and nothing else, one line per layout:\n{"name":"two to four plain words for the arrangement","idea":"when it is the best choice, at most 14 words, starting with Best","best":true only for the one you would choose,"spec":"for the designer, 70 to 110 words: what stands where on the first screen with rough sizes, what each part holds, and what follows below"}\nWrite name and idea in their language.`,{modelTier:'complex'},o=>{
   if(o.name&&o.spec&&L.length<4&&!L.some(l=>l.name===String(o.name))){const l={id:'l'+ids++,name:String(o.name),idea:String(o.idea||''),best:o.best===true,spec:String(o.spec),html:'',busy:false};L.push(l);jobs.push(sketch(f,l))}})
  if(!L.length)throw{code:'upstream_error'}
  await Promise.all(jobs)}
@@ -459,13 +591,18 @@ async function run(job){
  try{await job()}catch(e){if(e?.code!=='cancelled')saying().textContent=why(e);return e||{}}
  finally{running=false;keep();draw()}}
 function go(view){S.view=view;$('comment').value='';keep();draw();scrollTo({top:0});$(view==='skill'?'skillTitle':'ask').focus({preventScroll:true})}
-const toThemes=async wish=>{const old={themes:S.themes,theme:S.theme,pick:S.pick,card:S.card,themesOut:[...S.themesOut]};go('theme');const e=await run(()=>makeThemes(wish));if(e&&!S.themes.length){Object.assign(S,old);if(!S.themes.length)S.view='start';keep();draw();if(e.code!=='cancelled')saying().textContent=why(e)}}
+const toThemes=async wish=>{const old={list:S.list,seen:[...S.seen],asked:[...S.asked],themes:S.themes,theme:S.theme,pick:S.pick,card:S.card,themesOut:[...S.themesOut]};go('theme');const e=await run(()=>makeThemes(wish));if(e&&!S.themes.length&&S.list.length>=6){S.pairing||six();keep();draw()}
+ else if(e&&!S.themes.length){Object.assign(S,old);if(!S.themes.length)S.view='start';keep();draw();if(e.code!=='cancelled')saying().textContent=why(e)}}
 const toLayouts=async wish=>{const f=S.format,old=S.layouts[f],was=S.layout[f];go('layout');const e=await run(()=>makeLayouts(wish));if(e&&!S.layouts[f]?.some(l=>l.html)){if(old)S.layouts[f]=old,S.layout[f]=was;else{delete S.layouts[f];S.view='theme'}keep();draw();if(e.code!=='cancelled')$('workSay').textContent=why(e)}}
 const toDesign=async change=>{go('design');const f=S.format,e=await run(()=>makeDesign(change));if(e&&!S.html[f]){S.view='layout';keep();draw();if(e.code!=='cancelled')$('workSay').textContent=why(e)}}
 function pickTheme(t){S.pick=t.id;S.theme={...t};S.skill='';keep();draw()}
 function useLayout(l){S.layout[S.format]=l;S.skill='';toDesign()}
-function borrow(keys,from,what){const base=S.themes.find(t=>t.id===S.pick),t={...S.theme};for(const k of keys)t[k]=from[k];if(keys===COLOURS)t.from=from.id;else t.typeFrom=from.id
- const c=S.themes.find(x=>x.id===(t.from||S.pick)),y=S.themes.find(x=>x.id===(t.typeFrom||S.pick));t.mixed=c===base&&y===base?'':`the colours of ${c.name} with the type of ${y.name}`
+// Their own brand colour, put into the theme they picked.
+function ownColour(t){
+ const base=S.themes.find(x=>x.id===(t.from||S.pick)),i=el('input',{type:'color',value:t.own||t.accent}),b=el('label',{className:'chip own'},i,'My own colour');if(t.own)b.classList.add('on')
+ i.onchange=()=>{const n=branded(base,i.value),o={...S.theme};for(const k of COLOURS)o[k]=n[k];o.own=i.value;o.mixed=`${base.name} with their own colour ${i.value}`;S.theme=fixed(o);S.skill='';keep();draw()};return b}
+function borrow(keys,from,what){const base=S.themes.find(t=>t.id===S.pick),t={...S.theme};for(const k of keys)t[k]=from[k];if(keys===COLOURS){t.from=from.id;delete t.own}else t.typeFrom=from.id
+ const c=S.themes.find(x=>x.id===(t.from||S.pick)),y=S.themes.find(x=>x.id===(t.typeFrom||S.pick));t.mixed=(c===base&&y===base?'':`the colours of ${c.name} with the type of ${y.name}`)+(t.own?` with their own colour ${t.own}`:'')
  S.theme=fixed(t);S.skill='';keep();draw()}
 
 /* ---------- Drawing the page ---------- */
@@ -483,10 +620,10 @@ function drawSteps(){
   const can=!running&&v!==S.view&&(v==='theme'?S.themes.length:v==='layout'?S.layouts[f]?.length:done[v]),b=el('button',{type:'button',textContent:t,disabled:!can&&v!==S.view,onclick:()=>v!==S.view&&go(v)})
   if(v===S.view)b.setAttribute('aria-current','step');return el('li',{className:v===S.view?'now':done[v]?'done':''},b)}))}
 function drawWork(){
- const v=S.view,f=S.format,name=FORMATS[f].name,L=S.layouts[f]||[],reading=v==='theme'&&running&&!S.themes.length
+ const v=S.view,f=S.format,name=FORMATS[f].name,L=S.layouts[f]||[],pairing=v==='theme'&&S.pairing,reading=v==='theme'&&running&&!S.themes.length&&!pairing
  $('stop').hidden=!running;$('back').hidden=running
- $('ask').textContent=v==='theme'?(reading?'Getting to know you':'Pick a theme'):v==='layout'?(L.length||!running?'Pick a layout':'Working out the layouts'):running?(making?.step==='check'?'Checking its own work':`Designing your ${name}`):`Your ${name}`
- $('about').textContent=v==='theme'?(reading?(S.heard.length?'This is what Claude takes from your words.':'Claude is reading what you wrote.'):running?'More are coming.':'Colours, lettering and shapes only. The layout comes next.')
+ $('ask').textContent=v==='theme'?(pairing?'This or that?':reading?'Getting to know you':'Pick a theme'):v==='layout'?(L.length||!running?'Pick a layout':'Working out the layouts'):running?(making?.step==='check'?'Checking its own work':`Designing your ${name}`):`Your ${name}`
+ $('about').textContent=pairing?'Press the one you like more. Go with your first feeling.':v==='theme'?(reading?(S.heard.length?'This is what Claude takes from your words.':'Claude is reading what you wrote.'):running?'Claude is still looking up your website.':'Colours, lettering and shapes only. The layout comes next.')
   :v==='layout'?(running&&!L.length?S.job:'Each does the job in a different way, in your theme.'):running?(making?.step==='check'?(making.seen.at(-1)?'Repairing: '+making.seen.at(-1):'Claude is looking at it with fresh eyes.'):`${S.theme.name}, ${S.layout[f].name.toLowerCase()}. Watch it being made.`):`${S.theme.name}, ${S.layout[f]?.name.toLowerCase()}. Press it to open full size.`
  // What Claude took from their words
  const H=$('heard');H.hidden=v!=='theme'||!S.heard.length&&!reading
@@ -494,32 +631,40 @@ function drawWork(){
  if(reading){if(!H.querySelector('.live'))H.replaceChildren(el('ul',{className:'live'}),el('span',{className:'bar',style:'display:block;margin:1.4rem 0 0'},el('i')));const u=H.querySelector('.live');u.append(...rows().slice(u.children.length));$('looks').after(H)}
  else if(!H.hidden&&H.dataset.n!==String(S.heard.length)||H.querySelector('.live')){H.dataset.n=S.heard.length;H.replaceChildren(el('details',{},el('summary',{textContent:'What Claude took from your words'}),el('ul',{},...rows())));$('next').after(H)}
  // The choices themselves
- const items=v==='theme'?S.themes.map(t=>({...t,html:'x'})):v==='layout'?L:[{id:'final',name:'',idea:'',html:S.html[f]}]
+ const items=pairing?['a','b'].map(k=>({...fixed(LIBRARY[S.pair[k]]),id:k+S.hist.length,side:k,name:'',idea:''})):v==='theme'?S.themes.map(t=>({...t,html:'x'})):v==='layout'?L:[{id:'final',name:'',idea:'',html:S.html[f]}]
  const kind=v==='theme'?'tile':v==='layout'&&f!=='pdf'?BOARD[f]:f,key=v+f+items.map(l=>l.id).join()
- $('looks').className=v+' '+f;$('looks').hidden=!items.length;$('looks').style.setProperty('--n',items.length)
+ $('looks').className=v+' '+f+(pairing?' pair':'');drawPair(pairing);$('looks').hidden=!items.length;$('looks').style.setProperty('--n',items.length)
  if(shown!==key){const old=new Map([...$('looks').children].map(c=>[c.dataset.look,c]));shown=key
   $('looks').replaceChildren(...items.map(l=>{const had=v!=='design'&&old.get(l.id);if(had&&had.dataset.kind===kind)return had
    const box=shot(kind,l.name||`your ${name}`),c=el('article',{className:'look'},box,el('div',{className:'cap'},el('h3'),el('p')),el('div',{className:'row'}));c.dataset.look=l.id;c.dataset.kind=kind;return c}))}
  for(const l of items){
   const c=document.querySelector(`[data-look="${l.id}"]`),box=c.querySelector('.shot'),row=c.lastChild,sel=v==='theme'?S.pick===l.id:v==='layout'&&S.layout[f]?.id===l.id
   c.classList.toggle('on',sel)
-  c.querySelector('h3').replaceChildren(l.name||'',...(l.best?[el('span',{className:'best',textContent:'Claude would pick this'})]:[]));c.querySelector('.cap p').textContent=l.failed?'This one did not finish.':l.idea||'';c.querySelector('.cap').hidden=!l.name
+  c.querySelector('h3').replaceChildren(l.name||'',...(l.best?[el('span',{className:'best',textContent:l.tag||'Claude would pick this'})]:[]));c.querySelector('.cap p').textContent=l.failed?'This one did not finish.':l.idea||'';c.querySelector('.cap').hidden=!l.name
   const html=v==='theme'?tile(l):l.html&&!(v==='design'&&running)?themed(l.html):'',mark=html?String(html.length)+(v==='theme'?'':JSON.stringify(S.theme))+html.slice(-1500):''
   if(html&&box.dataset.mark!==mark){box.dataset.mark=mark;paint(box,html);box.querySelector('.tag')?.remove();if(v==='design')box.append(el('span',{className:'tag',textContent:'Open full size'}))}
   if(!html){delete box.dataset.mark;box.querySelector('.tag')?.remove();if(!box.querySelector('iframe')&&!box.querySelector('.wait'))box.append(waiting(l.failed?'This one did not finish':'Drawing…'))}
   if(l.failed)box.querySelector('.bar')?.remove()
-  box.onclick=()=>v==='theme'?pickTheme(S.themes.find(t=>t.id===l.id)):html&&open(v==='layout'&&f!=='pdf'?BOARD[f]:f,l.name||`Your ${name}`,html)
-  if(v==='theme'){box.setAttribute('aria-pressed',sel);box.setAttribute('aria-label','Pick '+l.name)}
+  box.onclick=()=>l.side?answer(l.side):v==='theme'?pickTheme(S.themes.find(t=>t.id===l.id)):html&&open(v==='layout'&&f!=='pdf'?BOARD[f]:f,l.name||`Your ${name}`,html)
+  if(l.side)box.setAttribute('aria-label',`I like this one more: ${LIBRARY[S.pair[l.side]].name}`);else if(v==='theme'){box.setAttribute('aria-pressed',sel);box.setAttribute('aria-label','Pick '+l.name)}
   row.replaceChildren(...(v==='layout'&&!running?[l.html?button(sel?'Make it again':'Use this layout',()=>useLayout(l),sel||!S.layout[f]&&l.best):button('Try again',()=>run(()=>sketch(f,l)))]:[]))
   row.hidden=!row.children.length}
  drawMix();drawNext()}
+function drawPair(on){
+ const D=$('duel');D.hidden=!on;if(!on)return D.replaceChildren()
+ const n=S.hist.length,key=n+'/'+S.rounds;if(D.dataset.key===key&&D.children.length)return;D.dataset.key=key
+ const had=D.contains(document.activeElement)&&document.activeElement.textContent,undo=button('Back one',()=>{const h=S.hist.pop();S.pair={a:h.a,b:h.b};keep();draw()});undo.disabled=!n
+ const skip=button('Skip to the themes',()=>{six();keep();draw();scrollTo({top:0})});skip.className='plain'
+ D.replaceChildren(el('p',{className:'count',textContent:`${n+1} of ${S.rounds}`}),el('div',{className:'row'},button('Neither',()=>answer('none')),button('I like both',()=>answer('both')),undo),skip)
+ if(had)[...D.querySelectorAll('button')].find(b=>b.textContent===had&&!b.disabled)?.focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(S.view!=='theme'||!S.pairing||e.altKey||e.ctrlKey||e.metaKey)return;const r={ArrowLeft:'a',ArrowRight:'b'}[e.key];if(r){e.preventDefault();answer(r)}})
 // Mixing costs nothing: the values change and the samples are drawn again.
 function drawMix(){
  const on=!!S.theme&&(S.view==='theme'||S.view==='design')&&!running;$('mix').hidden=!on;if(!on)return
  const t=S.theme,row=(title,...kids)=>el('div',{className:'opt'},el('span',{textContent:title}),el('div',{className:'row'},...kids)),chip=(label,sel,f,...kids)=>{const b=el('button',{type:'button',className:'chip',onclick:f},...kids);b.setAttribute('aria-pressed',sel);b.setAttribute('aria-label',label);return b}
  for(const x of S.themes)if(!document.querySelector(`link[href="${link(x)}"]`))document.head.append(el('link',{rel:'stylesheet',href:link(x)}))
  $('mix').replaceChildren(el('h3',{textContent:S.view==='theme'?'Mix it':'Change the theme'}),
-  row('Colours',...S.themes.map(x=>chip('Colours of '+x.name,(t.from||S.pick)===x.id,()=>borrow(COLOURS,x),el('span',{className:'dots'},...['ground','ink','accent'].map(k=>{const i=el('i');i.style.background=x[k];return i}))))),
+  row('Colours',...S.themes.map(x=>chip('Colours of '+x.name,!t.own&&(t.from||S.pick)===x.id,()=>borrow(COLOURS,x),el('span',{className:'dots'},...['ground','panel','accent'].map(k=>{const i=el('i');i.style.background=x[k];return i})))),ownColour(t)),
   row('Lettering',...S.themes.filter((x,i,a)=>a.findIndex(y=>y.display===x.display)===i).map(x=>{const b=chip('Type of '+x.name+': '+x.display,t.display===x.display,()=>borrow(TYPE,x),x.display);b.style.fontFamily=stack(x.display);b.style.fontWeight=x.weight;return b})),
   row('Corners',...[['Square',0],['Soft',10],['Round',22]].map(([n,r])=>chip(n+' corners',[0,10,22].reduce((a,b)=>Math.abs(b-t.radius)<Math.abs(a-t.radius)?b:a)===r,()=>{S.theme={...t,radius:r};S.skill='';keep();draw()},n))))
  if(S.view==='theme'){const b=$('mixed');b.hidden=false;const html=sheet(t),box=b.querySelector('.shot')||b.appendChild(shot('sheet','your theme'));if(box.dataset.mark!==html){box.dataset.mark=html;paint(box,html)}box.onclick=()=>open('sheet','Your theme',html)}else $('mixed').hidden=true}
@@ -527,15 +672,15 @@ function drawNext(){
  const v=S.view,f=S.format,L=S.layouts[f]||[],ready=!running&&(v==='theme'?S.themes.length:v==='layout'?L.some(l=>l.html):S.html[f])
  $('next').hidden=!ready;$('mixbox').hidden=!ready||$('mix').hidden;$('mixbox').className=v
  if(!ready)return
- $('taste').hidden=!S.notes.length||v!=='theme'
+ $('taste').hidden=!(S.notes.length+S.lean.length)||v!=='theme'
  $('primary').replaceChildren(...(v==='theme'?(S.theme?[button(S.layout[f]?`See my ${FORMATS[f].name} in this theme`:'Next: pick a layout',()=>S.layout[f]&&S.html[f]?go('design'):S.layouts[f]?go('layout'):toLayouts(),true)]:[button('Choose for me',()=>{pickTheme(S.themes.find(t=>t.best)||S.themes[0]);toLayouts()},true)])
   :v==='layout'?(S.layout[f]?[]:[button('Choose for me',()=>useLayout(L.find(l=>l.best&&l.html)||L.find(l=>l.html)))])
   :[button('Keep my skill',()=>S.skill?go('skill'):writeSkill(),true),...KINDS.filter(k=>k!==f).map(k=>button(S.html[k]?`Open my ${FORMATS[k].name}`:`Make a ${FORMATS[k].name} too`,()=>{S.format=k;for(const i of document.getElementsByName('format'))i.checked=i.value===k;S.html[k]?go('design'):S.layouts[k]?go('layout'):toLayouts()})),...(S.before[f]?[button('Undo the last change',()=>{S.html[f]=S.before[f];delete S.before[f];S.asked.pop();S.skill='';keep();draw()})]:[])]))
  $('primary').hidden=!$('primary').children.length
  $('actTitle').textContent=v==='design'?'What would you change?':v==='theme'?'None of them right?':'Want other layouts?'
  $('comment').placeholder=v==='design'?'Show the price higher up. Make the headline shorter.':v==='theme'?'Calmer. Bolder. More like a good hotel.':'I want people to see all the items straight away.'
- $('buttons').replaceChildren(v==='design'?button('Make this change',()=>{const t=$('comment').value.trim();if(!t)return $('comment').focus();S.skill='';toDesign(t)}):v==='theme'?button('Show six new themes',()=>toThemes($('comment').value.trim())):button('Show other layouts',()=>toLayouts($('comment').value.trim())))
- $('notes').replaceChildren(...S.notes.map((t,i)=>el('li',{},el('span',{textContent:t}),(()=>{const x=button('×',()=>{S.notes.splice(i,1);keep();draw()});x.setAttribute('aria-label','Remove: '+t);return x})())))}
+ $('buttons').replaceChildren(...(v==='design'?[button('Make this change',()=>{const t=$('comment').value.trim();if(!t)return $('comment').focus();S.skill='';toDesign(t)})]:v==='theme'?[button('Show me others',()=>moreThemes($('comment').value.trim())),button('Compare three more pairs',()=>{pairUp(3);if(S.pairing)S.themes=[];keep();draw();scrollTo({top:0})})]:[button('Show other layouts',()=>toLayouts($('comment').value.trim()))]))
+ $('notes').replaceChildren(...S.notes.map((t,i)=>el('li',{},el('span',{textContent:t}),(()=>{const x=button('×',()=>{S.notes.splice(i,1);keep();draw()});x.setAttribute('aria-label','Remove: '+t);return x})())),...S.lean.map((t,i)=>el('li',{},el('span',{textContent:`Seems to lean to ${t}. A guess from your quick picks.`}),(()=>{const x=button('×',()=>{S.lean.splice(i,1);keep();draw()});x.setAttribute('aria-label','Remove: '+t);return x})())))}
 
 /* ---------- The skill ---------- */
 const FORMATSMD=`# Formats
@@ -611,7 +756,7 @@ const skillFiles=(name=slug())=>[['SKILL.md',S.skill.replace(/^name:.*$/m,'name:
 const today=()=>new Date().toLocaleDateString('sv')
 const line=s=>String(s).replace(/\s+/g,' ').trim()
 function notesFile(){const d=today(),b=line(S.card?.brand||'My business'),t=S.theme
- return `---\ntitle: Design choices for ${b.replace(/:/g,'')}\ndate: ${d}\napp: design-skill\n---\n\n# Design choices for ${b}\n\n## What the user said\n\n${S.brief.trim().split('\n').map(x=>'> '+x).join('\n')}\n${S.notes.length?'\n'+S.notes.map(n=>`- ${line(n)} (Claude's note, shown to the user, ${d})`).join('\n')+'\n':''}${S.site||S.refs?`\n## What was found\n\n${S.refs?`- The pictures they added show: ${line(S.refs)}\n`:''}${S.site?`- From a web search, not checked: ${line(S.site)}\n`:''}`:''}\n## What the user chose and rejected\n\n- Theme: ${t.name}${t.mixed?`, mixed from ${t.mixed}`:''}.\n- Colours: ground ${t.ground}, surface ${t.surface}, text ${t.ink}, accent ${t.accent}.\n- Type: ${t.display} for headings, ${t.text} for text. Corners ${t.radius} px.\n${[...S.themesOut,...S.themes.filter(x=>x.id!==S.pick).map(x=>`${x.name} (${x.idea})`)].map(x=>`- Theme not chosen: ${line(x)}`).join('\n')}\n${Object.entries(S.layout).map(([f,l])=>`- ${FORMATS[f].name[0].toUpperCase()+FORMATS[f].name.slice(1)} layout: ${line(l.name)}. ${line(l.idea).replace(/\.$/,'')}.\n${S.layouts[f].filter(x=>x.id!==l.id).map(x=>`- Layout not chosen: ${line(x.name)}.`).join('\n')}`).join('\n')}\n${S.asked.map(a=>`- Asked for: ${line(a)}`).join('\n')}\n`.replace(/\n{3,}/g,'\n\n')}
+ return `---\ntitle: Design choices for ${b.replace(/:/g,'')}\ndate: ${d}\napp: design-skill\n---\n\n# Design choices for ${b}\n\n## What the user said\n\n${S.brief.trim().split('\n').map(x=>'> '+x).join('\n')}\n${S.notes.length?'\n'+S.notes.map(n=>`- ${line(n)} (Claude's note, shown to the user, ${d})`).join('\n')+'\n':''}${S.lean.length?`- Seems to lean to ${S.lean.join(', ')} (a guess from ${S.hist.length} quick picks between two themes, ${d})\n`:''}${S.site||S.refs?`\n## What was found\n\n${S.refs?`- The pictures they added show: ${line(S.refs)}\n`:''}${S.site?`- From a web search, not checked: ${line(S.site)}\n`:''}`:''}\n## What the user chose and rejected\n\n- Theme: ${t.name}${t.mixed?`, mixed from ${t.mixed}`:''}.\n- Colours: ground ${t.ground}, surface ${t.surface}, text ${t.ink}, accent ${t.accent}, strong panel ${t.panel}.\n- Type: ${t.display} for headings, ${t.text} for text. Corners ${t.radius} px.\n${[...S.themesOut,...S.themes.filter(x=>x.id!==S.pick).map(x=>x.name)].map(x=>`- Theme not chosen: ${line(x)}`).join('\n')}\n${Object.entries(S.layout).map(([f,l])=>`- ${FORMATS[f].name[0].toUpperCase()+FORMATS[f].name.slice(1)} layout: ${line(l.name)}. ${line(l.idea).replace(/\.$/,'')}.\n${S.layouts[f].filter(x=>x.id!==l.id).map(x=>`- Layout not chosen: ${line(x.name)}.`).join('\n')}`).join('\n')}\n${S.asked.map(a=>`- Asked for: ${line(a)}`).join('\n')}\n`.replace(/\n{3,}/g,'\n\n')}
 // The folder every app adds to. The names follow what Atlas can open.
 async function folder(name=slug()){
  const [ignore,rules]=await Promise.all(['atlasignore.txt','library-rules.md'].map(async f=>{const r=await fetch('folder/'+f);if(!r.ok)throw 0;return r.text()})),d=today(),n=name.replace(/-design$/,'')||name
