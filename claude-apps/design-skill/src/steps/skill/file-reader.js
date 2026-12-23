@@ -1,6 +1,7 @@
 // "Look inside your skill": a list of the files and the one that is open, also while Claude
 // is still writing.
 import { runningJob } from "../../claude/jobs.js";
+import { guides, LIBRARY_RULES } from "../../export/guides.js";
 import { FILE_NAMES } from "../../formats.js";
 import { currentSkill } from "../../export/skill-text.js";
 import { skillFiles } from "../../export/skill-files.js";
@@ -15,7 +16,15 @@ import { openViewer } from "../../ui/viewer.js";
 
 /** @typedef {import('../../export/guides.js').FileEntry} FileEntry */
 
-const FOLDERS = ["formats", "method", "theme", "examples"];
+/** The groups in the list: the first part of a path, and what stands above the group. */
+const GROUPS = {
+  "": "",
+  formats: "formats/",
+  method: "method/",
+  theme: "theme/",
+  examples: "examples/",
+  sources: "Goes into your folder My Atlas",
+};
 
 const ABOUT_FILE = {
   "SKILL.md":
@@ -24,6 +33,8 @@ const ABOUT_FILE = {
     "Only yours: what you choose, what you turn down, and why. It grows with every piece.",
   "brand.md":
     "Who it is for, and how your colours, type, pictures and words are used.",
+  [LIBRARY_RULES]:
+    "Standing rules for the AI apps that use your folder My Atlas. They are saved there, not in the skill.",
   "theme/theme.css": "Your theme with its exact values, ready to paste.",
   "theme/kit.html": "Every part of your theme on one sheet.",
   "theme/logo.png": "Your logo, on a clear ground.",
@@ -49,7 +60,8 @@ export function drawFileReader() {
   const beingWritten =
     !state.skill && runningJob("skill") ? currentSkill(true).writing : "";
   if (beingWritten && !session.openFileChosen) session.openFile = beingWritten;
-  const files = skillFiles();
+  const isRules = ([path]) => path === LIBRARY_RULES;
+  const files = [...skillFiles(), ...guides.folder.filter(isRules)];
   const open = files.find(([path]) => path === session.openFile) || files[0];
   session.openFile = open[0];
   drawList(
@@ -69,17 +81,17 @@ function drawList(paths, beingWritten) {
   const key = [...paths, session.openFile, beingWritten].join();
   if (drawnList === key) return;
   drawnList = key;
-  const groups = ["", ...FOLDERS].map((folder) => {
+  const groups = Object.entries(GROUPS).map(([folder, label]) => {
     const inside = paths.filter((path) => folderOf(path) === folder);
     if (!inside.length) return "";
     const title = create("span", {
       className: "small soft",
-      textContent: `${folder}/`,
+      textContent: label,
     });
     const buttons = inside.map((path) =>
       fileButton(path, path === beingWritten),
     );
-    return create("div", {}, ...(folder ? [title] : []), ...buttons);
+    return create("div", {}, ...(label ? [title] : []), ...buttons);
   });
   byId("file-tree").replaceChildren(...groups.filter(Boolean));
 }

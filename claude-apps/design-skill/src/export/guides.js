@@ -14,10 +14,13 @@ const GUIDES = [
   "method/reader.md",
 ];
 
+/** Standing rules for the AI apps that use the folder. The user sees them before saving. */
+export const LIBRARY_RULES = "sources/saved-skills/library-rules.md";
+
 /** Files for the user's folder: where they lie here, and where they go. */
 const FOLDER_FILES = {
   "folder/atlasignore.txt": ".atlasignore",
-  "folder/library-rules.md": "sources/saved-skills/library-rules.md",
+  "folder/library-rules.md": LIBRARY_RULES,
 };
 
 /** @typedef {[path: string, content: string | Blob]} FileEntry */

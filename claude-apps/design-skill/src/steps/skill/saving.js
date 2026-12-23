@@ -3,6 +3,7 @@ import { claude } from "../../claude/connection.js";
 import { runJob } from "../../claude/jobs.js";
 import { downloadFolder, downloadSkill } from "../../export/download.js";
 import { saveToGoogleDrive } from "../../export/google-drive.js";
+import { LIBRARY_RULES } from "../../export/guides.js";
 import { saveToOneDrive } from "../../export/onedrive.js";
 import { explainSaveError } from "../../export/save-errors.js";
 import { byId } from "../../ui/dom.js";
@@ -35,7 +36,7 @@ const DOWNLOADS = [
     download: downloadFolder,
     button: "save-zip",
     status: "zip-status",
-    done: "Downloaded. Unzip it. If you already have a folder My Atlas, move what is inside into it.",
+    done: "Downloaded. Unzip it. If you already have a folder My Atlas, move what is inside into it. It also holds library-rules.md, standing rules for your AI apps.",
   },
 ];
 
@@ -73,9 +74,12 @@ async function saveTo(storage) {
   tell(status, "");
   try {
     const saved = await save((message) => tell(status, message));
+    const rules = saved.includes(LIBRARY_RULES)
+      ? " Also library-rules.md, standing rules for your AI apps."
+      : "";
     tell(
       status,
-      `Saved ${saved.length} files in the folder My Atlas in your ${name}: your work and your skill.`,
+      `Saved ${saved.length} files in the folder My Atlas in your ${name}: your work and your skill.${rules}`,
     );
     byId(button).textContent = `Save to ${name} again`;
   } catch (error) {
