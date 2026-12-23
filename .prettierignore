@@ -1,0 +1,20 @@
+# The kinds of app that came before claude-apps/ keep their own style.
+/apps/
+/docs/
+/marketplace-page/
+/publisher/
+/scripts/
+/tests/
+/verification/
+/web/
+/*.md
+/package-lock.json
+/.github/
+
+# These texts are saved with the user's work exactly as they are here.
+claude-apps/*/skill/
+claude-apps/*/folder/
+
+claude-apps/*/brand/
+claude-apps/*/examples/
+claude-apps/*/fonts/
