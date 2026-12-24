@@ -12,6 +12,10 @@ export function splitPath(path) {
   return end < 0 ? ["", path] : [path.slice(0, end), path.slice(end + 1)];
 }
 
+/** "notes.md" becomes "notes-2.md", and "work" becomes "work-2". */
+export const withEnding = (name, ending) =>
+  name.replace(/(\.md)?$/, `-${ending}$1`);
+
 /** @param {Blob} blob @returns {Promise<string>} */
 export const toBase64 = (blob) =>
   new Promise((resolve, reject) => {

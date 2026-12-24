@@ -6,7 +6,7 @@ import { themeVariables } from "../theme/css.js";
 import { fontStylesheet } from "../theme/fonts.js";
 import { themeSheet } from "../theme/kit.js";
 import { dressed } from "../theme/shown.js";
-import { blobFromDataUrl } from "../website/tool-answers.js";
+import { blobFromDataUrl } from "../claude/tool-answers.js";
 import { guides } from "./guides.js";
 import { skillRouter } from "./skill-router.js";
 import { currentSkill } from "./skill-text.js";

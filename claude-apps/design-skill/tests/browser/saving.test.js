@@ -2,22 +2,18 @@ import assert from "node:assert/strict";
 import { posix } from "node:path";
 import { test } from "node:test";
 import { withApp } from "../support/app.js";
+import { googleFiles, oneDriveFiles, savedPaths } from "../support/drives.js";
 import { finishedState } from "../support/saved-state.js";
 
-const FOLDER = "application/vnd.google-apps.folder";
 const state = finishedState();
 
 const driveFiles = (app) => app.page.evaluate(() => standIn.googleDrive);
 
+/** Saves to the folder that the window offers first. */
 async function saveToGoogle(app) {
   await app.$("#save-google").click();
+  await app.$("#folder-save:enabled").click();
   return app.waitForMessage("#google-status", /Saved \d+ files|stopped|not/);
-}
-
-/** Every folder above a file, up to the drive. */
-function foldersAbove(file, files) {
-  const parent = files.find(({ id }) => id === file.parentId);
-  return parent ? [parent, ...foldersAbove(parent, files)] : [];
 }
 
 test("the rules for AI apps can be read before saving and are named after it", () =>
@@ -31,18 +27,6 @@ test("the rules for AI apps can be read before saving and are named after it", (
     },
     { state },
   ));
-
-/** The paths of all files in the drive that hold something. */
-const savedPaths = (files) =>
-  files
-    .filter(({ content }) => content)
-    .map((file) =>
-      [file, ...foldersAbove(file, files)]
-        .map(({ title }) => title)
-        .reverse()
-        .join("/"),
-    )
-    .sort();
 
 test("everything lands where Atlas looks for it", () =>
   withApp(
@@ -92,7 +76,11 @@ test("every link between the files of the skill leads somewhere", () =>
       let links = 0;
       for (const file of files) {
         if (!file.title.endsWith(".md") || !file.content) continue;
-        const [path] = savedPaths([file, ...foldersAbove(file, files)]);
+        const [path] = savedPaths(
+          files.map((other) =>
+            other === file ? other : { ...other, content: "" },
+          ),
+        );
         const text = Buffer.from(file.content, "base64").toString();
         for (const [, target] of text.matchAll(/\]\(([^)#:]+)\)/g)) {
           assert.ok(paths.includes(posix.join(path, "..", target)), target);
@@ -105,41 +93,28 @@ test("every link between the files of the skill leads somewhere", () =>
   ));
 
 /** A folder My Atlas as the first version of the app made it. */
-const oldFolder = (type, ...more) => {
-  const own = { owner: "user@example.com" };
-  const folder = (id, title, parentId) => ({
-    ...own,
-    id,
-    title,
-    parentId,
-    mimeType: type,
-  });
-  const file = (id, title, parentId) => ({
-    ...own,
-    id,
-    title,
-    parentId,
-    content: "b2xk",
-  });
-  return [
-    folder("mine", "My Atlas", "root"),
-    folder("sources", "sources", "mine"),
-    folder("saved", "saved-skills", "sources"),
-    file("rules", "library-rules.md", "saved"),
-    ...Array.from({ length: 12 }, (_, i) => file(`f${i}`, `${i}.md`, "mine")),
-    ...more.map((title, i) => file(`own${i}`, title, "mine")),
-  ];
-};
+const OLD_FOLDER = [
+  "My Atlas/sources/saved-skills/library-rules.md",
+  "My Atlas/sources/saved-skills/hill-bakery-design/SKILL.md",
+  ...Array.from({ length: 12 }, (_, i) => `My Atlas/note-${i}.md`),
+];
+
+const fillGoogle = (app, ...drive) =>
+  app.setStandIn(
+    (standIn, files) => {
+      standIn.googleDrive = files;
+    },
+    googleFiles(...drive),
+  );
 
 test("an older folder keeps all its files and gets the rules it lacks", () =>
   withApp(
     async (app) => {
-      const old = oldFolder(FOLDER, ".atlasignore");
-      await app.setStandIn((standIn, files) => {
-        standIn.googleDrive = files;
-      }, old);
+      const paths = [...OLD_FOLDER, "My Atlas/.atlasignore"];
+      await fillGoogle(app, paths);
       await saveToGoogle(app);
       const files = await driveFiles(app);
+      const old = googleFiles(paths);
       assert.deepEqual(files.slice(0, old.length), old);
       const names = files.map(({ title }) => title);
       assert.equal(names.filter((name) => name === "AGENTS.md").length, 1);
@@ -151,12 +126,7 @@ test("an older folder keeps all its files and gets the rules it lacks", () =>
 test("the user's own rules never get a second file beside them", () =>
   withApp(
     async (app) => {
-      await app.setStandIn(
-        (standIn, files) => {
-          standIn.googleDrive = files;
-        },
-        oldFolder(FOLDER, "AGENTS.md"),
-      );
+      await fillGoogle(app, [...OLD_FOLDER, "My Atlas/AGENTS.md"]);
       const message = await saveToGoogle(app);
       assert.doesNotMatch(message, /AGENTS\.md/);
       const files = await driveFiles(app);
@@ -172,109 +142,85 @@ test("the user's own rules never get a second file beside them", () =>
 test("where Google Drive does not say what is in a folder, no rules are written", () =>
   withApp(
     async (app) => {
-      await app.setStandIn((standIn, files) => {
-        standIn.googleDrive = files;
-        standIn.silentAbout = "mine";
-      }, oldFolder(FOLDER));
+      await fillGoogle(app, OLD_FOLDER);
+      await app.setStandIn((standIn) => {
+        standIn.silentAbout = "id:My Atlas";
+      });
       await saveToGoogle(app);
       const files = await driveFiles(app);
       assert.ok(!files.some(({ title }) => title === "AGENTS.md"));
-      assert.ok(files.some(({ title }) => title === "SKILL.md"));
+      assert.ok(files.some(({ title }) => title === "taste.md"));
     },
     { state },
   ));
 
-test("a folder that somebody else shared is never written to", () =>
+test("a folder of others inside the user's own is never written to", () =>
   withApp(
     async (app) => {
-      await app.setStandIn((standIn, type) => {
-        standIn.googleDrive = [
-          {
-            id: "theirs",
-            title: "My Atlas",
-            mimeType: type,
-            owner: "other@example.com",
-            parentId: "x",
-          },
-          {
-            id: "unclear",
-            title: "My Atlas",
-            mimeType: type,
-            parentId: "root",
-          },
-        ];
-      }, FOLDER);
+      await fillGoogle(app, ["My Atlas/", "sources/"], {
+        others: ["My Atlas/sources"],
+      });
       await saveToGoogle(app);
-      const files = await driveFiles(app);
-      const saved = files.filter(({ content }) => content);
-      assert.ok(saved.length > 15);
-      for (const file of saved) {
-        const ids = foldersAbove(file, files).map(({ id }) => id);
-        assert.ok(
-          !ids.includes("theirs") && !ids.includes("unclear"),
-          file.title,
-        );
-      }
+      const parents = (await driveFiles(app)).map(({ parentId }) => parentId);
+      assert.ok(parents.includes("id:My Atlas"));
+      assert.ok(!parents.includes("id:My Atlas/sources"));
+      assert.ok(!parents.includes("id:sources"));
     },
     { state },
   ));
 
-test("the user's own folder is used again, but not a folder of others in it", () =>
+test("OneDrive: a second save keeps the first, and the user's own rules", () =>
   withApp(
     async (app) => {
-      await app.setStandIn((standIn, type) => {
-        const own = { mimeType: type, owner: "user@example.com" };
-        standIn.googleDrive = [
-          { ...own, id: "mine", title: "My Atlas", parentId: "root" },
-          { ...own, id: "elsewhere", title: "sources", parentId: "root" },
-          {
-            id: "theirs",
-            title: "sources",
-            mimeType: type,
-            owner: "other@example.com",
-            parentId: "mine",
-          },
-        ];
-      }, FOLDER);
-      await saveToGoogle(app);
-      const files = await driveFiles(app);
-      const parents = new Set(files.map(({ parentId }) => parentId));
-      assert.ok(parents.has("mine"));
-      assert.ok(!parents.has("theirs") && !parents.has("elsewhere"));
-      assert.equal(files.filter(({ title }) => title === "My Atlas").length, 1);
-    },
-    { state },
-  ));
-
-test("a second save to OneDrive keeps the first", () =>
-  withApp(
-    async (app) => {
+      await app.setStandIn(
+        (standIn, files) => {
+          standIn.oneDrive = files;
+        },
+        oneDriveFiles(["Work/My Atlas/Agents.md"]),
+      );
+      const files = () => app.page.evaluate(() => standIn.oneDrive);
+      await app.$("#save-onedrive").click();
+      await app.$("#folder-list button").click();
       for (const times of [1, 2]) {
-        await app.$("#save-onedrive:enabled").click();
-        await app.waitForMessage("#onedrive-status", /Saved \d+ files/);
-        const skills = await app.page.evaluate(
-          () =>
-            standIn.oneDrive.filter(
-              ({ name, folder }) => folder && /^hill-bakery-design/.test(name),
-            ).length,
-        );
-        assert.equal(skills, times);
+        await app.button("Add to My Atlas").click();
+        const message = await app.waitForMessage("#onedrive-status", /Saved/);
+        assert.match(message, /in OneDrive › Work › My Atlas:/);
+        const paths = savedPaths(await files());
+        const skills = paths.filter((path) => path.endsWith("/SKILL.md"));
+        assert.equal(skills.length, times);
+        assert.ok(skills[0].startsWith("Work/My Atlas/.agents/skills/"));
+        assert.ok(!paths.some((path) => path.endsWith("/AGENTS.md")));
         await app.page.evaluate(
           () => (document.getElementById("onedrive-status").textContent = ""),
         );
+        // It opens in the same folder again.
+        await app.$("#save-onedrive:enabled").click();
       }
     },
     { state },
   ));
 
-test("an account that is not connected is told what to do", () =>
+test("a save that stops says so and goes on in the same folder", () =>
   withApp(
     async (app) => {
+      await app.$("#save-google").click();
+      await app.$("#folder-save:enabled").click();
+      await app.page.waitForFunction(() => standIn.googleDrive.length > 6);
       await app.setStandIn((standIn) => {
-        standIn.connectorErrors["Microsoft 365"] = "server_not_connected";
+        standIn.connectorErrors["Google Drive"] = "server_unavailable";
       });
-      await app.$("#save-onedrive").click();
-      await app.sees("#onedrive-status", "open Settings, then Connectors");
+      await app.sees("#google-status", "files were saved before it stopped");
+      await app.setStandIn((standIn) => {
+        standIn.connectorErrors = {};
+      });
+      await app.$("#save-google").click();
+      await app.sees("#folder-goes-to", "Goes to My Drive › My Atlas");
+      await app.button("Add to My Atlas").click();
+      await app.waitForMessage("#google-status", /^Saved/);
+      const roots = (await driveFiles(app)).filter(
+        ({ title }) => title === "My Atlas",
+      );
+      assert.equal(roots.length, 1);
     },
     { state },
   ));

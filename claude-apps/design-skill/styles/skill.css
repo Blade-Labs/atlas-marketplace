@@ -91,6 +91,9 @@
 #save-folder p {
   max-width: 46rem;
 }
+#save-folder p a {
+  color: inherit;
+}
 #save-folder p:empty {
   display: none;
 }

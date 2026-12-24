@@ -30,11 +30,11 @@
     },
     {
       "name": "Microsoft 365",
-      "why": "Saves the work to the user's OneDrive when they press the button."
+      "why": "Shows the user's own OneDrive folders so they can choose one, and saves the work there."
     },
     {
       "name": "Google Drive",
-      "why": "Saves the work to the user's Google Drive when they press the button."
+      "why": "Shows the user's own Google Drive folders so they can choose one, and saves the work there."
     },
     {
       "name": "Browser storage",

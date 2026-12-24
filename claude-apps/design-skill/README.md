@@ -38,7 +38,8 @@ src/
   theme/        Colours, fonts, the library of themes, and the model of taste
   website/      Opening the user's website with Firecrawl, Jina or Exa
   logo/         Finding the logo in a picture and placing it in a design
-  export/       The skill, the folder, PDFs, downloads, OneDrive, Google Drive
+  export/       The skill, the folder, PDFs, downloads
+  storage/      Google Drive and OneDrive: showing folders, and saving into one
   ui/           Parts that several steps use
   steps/        One folder per step. work.js does it, the others show it
 skill/          The guides that every saved skill contains
@@ -50,7 +51,7 @@ tests/          unit/ and browser/
 Imports go one way:
 
 ```
-main.js -> steps -> claude, website, logo, export, prompts, ui -> theme, state, helpers
+main.js -> steps -> storage, website, logo, export, prompts, claude, ui -> theme, state, helpers
 ```
 
 A step may use a service. A service never knows about a step: it changes the state and says so through `events.js`. `tests/unit/files.test.js` checks this, and that no modules import each other in a circle.
@@ -82,4 +83,6 @@ The folder My Atlas has the places that Atlas knows, so Atlas can open it as it 
 
 Nothing that is there is changed, moved or deleted. A name that is taken gets another ending. Atlas refuses a skill with characters that nobody can see, so `src/export/visible-text.js` takes them out.
 
-Google Drive: the app only writes into a folder My Atlas that belongs to the user. If Google Drive does not say whose a folder is, the app makes a new one.
+The user chooses the folder before anything is written. `src/storage/storage.js` describes what a storage can do, and the window that asks (`src/steps/skill/folder-dialog.js`) knows nothing else about Google or Microsoft. For another storage, write one more module of that shape.
+
+Only folders of the user's own are offered. If Google Drive does not say whose a folder is, it is left out.

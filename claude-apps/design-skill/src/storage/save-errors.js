@@ -28,25 +28,33 @@ const ABOUT_CONNECTOR = [
 /** The connector does not work in the way this page knows. Nothing is written then. */
 export const UNKNOWN_FORM = { code: "unknown_form" };
 
-/** Adds to an error which files were already saved. */
-export const withSaved = (error, saved) => ({
+/** Adds to an error which files were already saved, and where. */
+export const withSaved = (error, saved, trail) => ({
   code: error?.code,
   message: error?.message,
   saved,
+  trail,
 });
+
+/**
+ * What the user can do about an error, or nothing if it is not one of the known ones.
+ * @param {{code?: string}} error
+ * @param {{name: string, connector: string}} storage
+ */
+export function knownReason({ code } = {}, { name, connector }) {
+  const where = ABOUT_CONNECTOR.includes(code) ? connector : name;
+  return BY_CODE[code]?.replaceAll("{where}", where);
+}
 
 /**
  * @param {{code?: string, message?: string, saved?: string[]}} error
  * @param {{name: string, connector: string}} storage
  */
 export function explainSaveError({ code, message, saved }, storage) {
-  const where = ABOUT_CONNECTOR.includes(code)
-    ? storage.connector
-    : storage.name;
   const details = message ? `: ${oneLine(message).slice(0, 160)}` : "";
-  const reason = (
-    BY_CODE[code] || `{where} could not save it${details}.`
-  ).replaceAll("{where}", where);
+  const reason =
+    knownReason({ code }, storage) ||
+    `${storage.name} could not save it${details}.`;
   const partly = saved?.length
     ? ` ${saved.length} files were saved before it stopped.`
     : "";

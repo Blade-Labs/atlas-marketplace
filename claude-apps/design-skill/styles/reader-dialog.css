@@ -1,37 +1,4 @@
 /* The window where the user chooses what opens their website, and the signs of the readers. */
-#reader-dialog {
-  width: min(520px, calc(100vw - 32px));
-  padding: 24px;
-  border: 0;
-  border-radius: 22px;
-  background: var(--card);
-  box-shadow: 0 40px 100px -30px #000a;
-  color: var(--ink);
-}
-#reader-dialog::backdrop {
-  background: #0007;
-  backdrop-filter: blur(3px);
-}
-#reader-dialog[open] {
-  animation: rise 0.3s var(--ease);
-}
-.dialog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-#reader-title {
-  font-size: 1.5rem;
-}
-#reader-close {
-  width: 40px;
-  min-height: 40px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 24px;
-}
 #reader-dialog p {
   margin: 0 0 14px;
 }

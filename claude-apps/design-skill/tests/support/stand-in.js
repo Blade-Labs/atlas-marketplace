@@ -183,6 +183,9 @@ Neighbours in Leeds who want bread today.
     logo: () => '{"x":60,"y":40,"w":200,"h":60}',
   };
 
+  const released = async (kind) => {
+    while (standIn.held.has(kind)) await pause(20);
+  };
   const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   async function sample(prompt, options = {}) {
@@ -332,7 +335,8 @@ Neighbours in Leeds who want bread today.
     "Google Drive": {
       search_files({ query, pageToken = "0" }) {
         const clauses = query.split(" and ").map((clause) => {
-          const [, field, value] = /^(\w+) = '(.*)'$/.exec(clause) ?? [];
+          const [, field, text] = /^(\w+) = '(.*)'$/.exec(clause) ?? [];
+          const value = text?.replace(/\\(.)/g, "$1");
           if (!field) throw { code: "tool_error", message: "Invalid query" };
           return [field, value];
         });
@@ -363,6 +367,7 @@ Neighbours in Leeds who want bread today.
           title: input.title,
           mimeType: input.contentMimeType,
           parentId: input.parentId ?? "root",
+          viewUrl: `https://drive.google.com/drive/folders/new${standIn.googleDrive.length}`,
           owner: "user@example.com",
           content: input.base64Content,
         };
@@ -383,7 +388,7 @@ Neighbours in Leeds who want bread today.
             .filter((file) => file.parent === parent)
             .map(
               (file) =>
-                `${file.name} (${file.folder ? "folder" : "file"}, 12 bytes) file:///drive1/${file.id}`,
+                `${file.name} (${file.folder ? "folder" : "file"}, 12 bytes) file:///${file.drive ?? "drive1"}/${file.id}`,
             ),
         );
       },
@@ -395,7 +400,8 @@ Neighbours in Leeds who want bread today.
           name,
           folder: true,
         });
-        return { content: [], payload: { id } };
+        const webUrl = `https://example-my.sharepoint.com/personal/${id}`;
+        return { content: [], payload: { id, webUrl } };
       },
       sharepoint_upload_file({
         filename,
@@ -426,9 +432,17 @@ Neighbours in Leeds who want bread today.
         })),
       };
     },
-    async describeTool() {
-      const fields = ["title", "contentMimeType", "base64Content", "parentId"];
-      fields.push("disableConversionToGoogleType");
+    async describeTool(server, tool) {
+      const fields =
+        tool === "search_files"
+          ? ["query", "pageSize", "pageToken", "excludeContentSnippets"]
+          : [
+              "title",
+              "contentMimeType",
+              "base64Content",
+              "parentId",
+              "disableConversionToGoogleType",
+            ];
       return {
         inputSchema: {
           properties: Object.fromEntries(fields.map((f) => [f, {}])),
@@ -440,6 +454,7 @@ Neighbours in Leeds who want bread today.
       await pause(5);
       const code = standIn.connectorErrors[server];
       if (code) throw { code, message: "" };
+      if (standIn.held.has(server)) await released(server);
       return CONNECTORS[server][tool](input);
     },
   };
