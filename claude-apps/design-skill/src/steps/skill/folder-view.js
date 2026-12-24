@@ -35,7 +35,8 @@ export function drawFolderView(view, actions) {
   byId("folder-note").className = problem ? "small error" : "small soft";
   byId("folder-retry").hidden = !problem;
   byId("folder-wait").hidden = !!listing || !!problem;
-  drawFound(view, target, actions);
+  const others = otherFound(view.found, target);
+  drawFound(storage, others, actions);
   drawFolders(view, actions);
   byId("folder-scroll").scrollTop = 0;
 
@@ -44,12 +45,18 @@ export function drawFolderView(view, actions) {
     : "";
   const button = byId("folder-save");
   button.disabled = !target;
-  button.textContent = target ? whatItDoes(target) : "One moment…";
+  button.textContent = target
+    ? whatItDoes(target, others.length > 0)
+    : "One moment…";
+  // Two folders My Atlas are rarely meant, so the one that is there comes first.
+  button.classList.toggle("primary", !others.length);
   byId("folder-end").hidden = !!problem;
 }
 
-const whatItDoes = ({ isNew, trail }) =>
-  isNew ? `Make ${MY_ATLAS} here` : `Add to ${trail.at(-1).name}`;
+function whatItDoes({ isNew, trail }, hasOther) {
+  if (!isNew) return `Add to ${trail.at(-1).name}`;
+  return hasOther ? `Make another ${MY_ATLAS} here` : `Make ${MY_ATLAS} here`;
+}
 
 function noteOn({ storage, trail, listing }) {
   const { name } = trail.at(-1);
@@ -96,16 +103,16 @@ function drawTrail(trail, { openPlace }) {
 }
 
 /** The user's own folders My Atlas elsewhere. The one the main button names is not repeated. */
-function drawFound({ storage, found }, target, { choose }) {
-  const others = found.filter(
-    (trail) => trail.at(-1).id !== target?.trail.at(-1).id,
-  );
+const otherFound = (found, target) =>
+  found.filter((trail) => trail.at(-1).id !== target?.trail.at(-1).id);
+
+function drawFound(storage, others, { choose }) {
   byId("folder-found").hidden = !others.length;
   byId("folder-found-list").replaceChildren(
     ...others.map((trail) => {
       const button = create(
         "button",
-        { type: "button", className: "folder-found-one" },
+        { type: "button", className: "primary folder-found-one" },
         create("b", { textContent: `Add to ${trail.at(-1).name}` }),
         create("span", { textContent: pathText(trail) }),
       );

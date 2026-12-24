@@ -19,10 +19,12 @@
   height: 28px;
 }
 .maker-blade {
-  width: 63px;
-  height: 14px;
-  background: light-dark(#4f39f6, #fff);
-  mask: url("../brand/blade-labs.svg") center/contain no-repeat;
+  padding-left: 27px;
+  background: url("../brand/blade-labs-seal.svg") left / 21px no-repeat;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  white-space: nowrap;
 }
 
 .atlas-logo {
@@ -108,15 +110,16 @@
   color: inherit;
   opacity: 0.75;
 }
-#atlas .maker-blade {
-  width: 81px;
-  height: 18px;
-  background: currentColor;
-}
 @media (hover: hover) {
   #atlas .button:hover {
     scale: 1.04;
     translate: 0 -2px;
+  }
+}
+@media (max-width: 620px) {
+  #atlas :is(.get, .button) {
+    justify-content: center;
+    width: 100%;
   }
 }
 @media (min-width: 901px) and (max-height: 860px) {

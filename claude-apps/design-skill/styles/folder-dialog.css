@@ -86,13 +86,11 @@
   gap: 2px;
   width: 100%;
   padding: 12px 118px 12px 16px;
-  border-color: var(--edge);
   border-radius: 14px;
   text-align: left;
 }
 .folder-found-one span {
   overflow: hidden;
-  color: var(--soft);
   font-size: 15px;
   font-weight: 400;
   text-overflow: ellipsis;
@@ -103,7 +101,7 @@
   top: 50%;
   right: 14px;
   padding: 10px 0;
-  color: var(--ink);
+  color: var(--on-button);
   font-size: 15px;
   translate: 0 -50%;
 }

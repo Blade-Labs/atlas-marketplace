@@ -100,7 +100,7 @@ test("a My Atlas elsewhere is offered first, with one press", () =>
     await app.sees("#folder-found", "You already have a My Atlas");
     await app.sees("#folder-found", "My Drive › … › My Atlas");
     await app.sees("#folder-found", "My Drive › Home › My Atlas");
-    assert.equal(await buttonSays(app), "Make My Atlas here");
+    assert.equal(await buttonSays(app), "Make another My Atlas here");
     await app.$(".folder-found-one").first().click();
     await app.waitForMessage("#google-status", /^Saved/);
     const files = await app.page.evaluate(() => standIn.googleDrive);
