@@ -169,6 +169,13 @@ input[type="text"]:focus {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.visitor-note {
+  justify-self: start;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: var(--field);
+}
 .swatches {
   display: flex;
 }

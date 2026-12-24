@@ -57,7 +57,7 @@ export function setUpSaving() {
 /** @param {boolean} canTake  The skill is complete and nothing is being saved. */
 export function drawSaving(canTake) {
   for (const { button, status } of STORAGES) {
-    byId(button).disabled = !canTake;
+    byId(button).disabled = !canTake || !claude.connectors;
     byId(status).hidden = !claude.connectors;
   }
   for (const id of ["save-zip", "download-skill", "download-skill-again"]) {

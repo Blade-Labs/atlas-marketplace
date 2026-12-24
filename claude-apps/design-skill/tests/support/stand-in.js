@@ -26,6 +26,8 @@
     oneDrive: [{ id: "A1", parent: "", name: "Meetings", folder: true }],
     /** Which connectors the user has. Null: the list does not say. */
     connectors: null,
+    /** The page belongs to somebody else: it can ask Claude and nothing more. */
+    isVisitor: false,
     release(kind) {
       this.held.delete(kind);
     },
@@ -466,5 +468,8 @@ Neighbours in Leeds who want bread today.
   };
 
   const offered = { sample, mcp: connectors, downloads };
-  window.claude = { use: async (name) => offered[name] ?? null };
+  window.claude = {
+    use: async (name) =>
+      !standIn.isVisitor || name === "sample" ? offered[name] : null,
+  };
 })();

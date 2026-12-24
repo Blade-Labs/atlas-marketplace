@@ -224,3 +224,30 @@ test("a save that stops says so and goes on in the same folder", () =>
     },
     { state },
   ));
+
+test("on the page of somebody else the app says how to get an own copy", () =>
+  withApp(
+    async (app) => {
+      await app.sees("#skill-visitor", "Press Duplicate");
+      for (const id of ["save-onedrive", "save-google", "save-zip"])
+        assert.ok(await app.$(`#${id}`).isDisabled(), id);
+      await app.goTo("design");
+      await app.sees("#design-visitor", "Press Duplicate");
+      await app.goTo("theme");
+      assert.ok(await app.$("#design-visitor").isHidden());
+    },
+    {
+      state,
+      prepare: (page) =>
+        page.addInitScript(() => (window.standIn.isVisitor = true)),
+    },
+  ));
+
+test("in an own copy there is no such line", () =>
+  withApp(
+    async (app) => {
+      await app.$("#save-google:enabled").waitFor();
+      assert.ok(await app.$("#skill-visitor").isHidden());
+    },
+    { state },
+  ));
