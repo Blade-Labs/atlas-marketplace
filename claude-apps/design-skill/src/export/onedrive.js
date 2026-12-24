@@ -91,7 +91,8 @@ class OneDriveFolder {
 
   async has(path) {
     const [parent, name] = splitPath(path);
-    return (await this.#list(parent)).some((item) => item.name === name);
+    const isSame = (item) => item.name.toLowerCase() === name.toLowerCase();
+    return (await this.#list(parent)).some(isSame);
   }
 
   /** The name itself, or with a number if it is taken. */

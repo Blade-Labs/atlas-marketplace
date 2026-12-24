@@ -36,7 +36,7 @@ const DOWNLOADS = [
     download: downloadFolder,
     button: "save-zip",
     status: "zip-status",
-    done: "Downloaded. Unzip it. If you already have a folder My Atlas, move what is inside into it. It also holds library-rules.md, standing rules for your AI apps.",
+    done: "Downloaded. Unzip it. Your skill is in its folder .agents, which a Mac hides: press Command, Shift and the full stop to see it. If you already have a My Atlas, copy the new files into the same folders there, those in .agents too. Do not replace a whole folder or your own AGENTS.md.",
   },
 ];
 
@@ -75,7 +75,7 @@ async function saveTo(storage) {
   try {
     const saved = await save((message) => tell(status, message));
     const rules = saved.includes(LIBRARY_RULES)
-      ? " Also library-rules.md, standing rules for your AI apps."
+      ? " Also AGENTS.md, standing rules for your AI apps."
       : "";
     tell(
       status,

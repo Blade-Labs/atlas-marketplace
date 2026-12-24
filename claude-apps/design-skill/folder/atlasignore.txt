@@ -8,4 +8,3 @@ _build/
 
 #! index-only
 # Below this line: indexed and searchable, read only when you or your AI app ask for it.
-sources/saved-skills/

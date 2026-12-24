@@ -3,12 +3,14 @@
 // Its connector is asked for its own form first, and nothing is written if that form is not
 // understood.
 import { claude } from "../claude/connection.js";
+import { dataOf } from "../website/tool-answers.js";
 import { folderContents } from "./folder.js";
 import { MAX_PDF_BYTES, splitPath, toBase64 } from "./paths.js";
 import { UNKNOWN_FORM, withSaved } from "./save-errors.js";
 
 const CONNECTOR = "Google Drive";
 const ROOT = "My Atlas";
+const MAX_PAGES = 40;
 const FOLDER_TYPE = "application/vnd.google-apps.folder";
 const FILE_TYPES = {
   md: "text/markdown",
@@ -48,8 +50,6 @@ export async function saveToGoogleDrive(tell) {
     }
     const { shared, notes, skill, work } = contents;
 
-    if (!existingRoot)
-      for (const [path, content] of shared) await save(path, content);
     await save(...notes);
     for (const [path, content] of skill.files) {
       await save(`${skill.parent}/${skill.name}/${path}`, content);
@@ -57,6 +57,10 @@ export async function saveToGoogleDrive(tell) {
     const workName = await folder.freeName(work.parent, work.name);
     for (const [path, content] of work.files) {
       await save(`${work.parent}/${workName}/${path}`, content);
+    }
+    // Last, because an answer about a folder can only be trusted when something is in it.
+    for (const [path, content] of shared) {
+      if (await folder.isSurelyMissing(path)) await save(path, content);
     }
     return saved;
   } catch (error) {
@@ -93,6 +97,15 @@ async function findRoot() {
   }
 }
 
+/** @param {string} query  In the form that Google describes for this tool. */
+const search = (query, pageToken) =>
+  claude.connectors.callTool(
+    CONNECTOR,
+    "search_files",
+    pageToken ? { query, pageToken } : { query },
+    { cache: false },
+  );
+
 /**
  * Folders of this name that belong to the user. A search also finds what others have shared,
  * and the user's work must never land there. So the search asks only for the user's own, and
@@ -100,15 +113,29 @@ async function findRoot() {
  */
 async function findOwnFolders(name) {
   const query = `title = '${name.replace(/['\\]/g, "")}' and owner = 'me'`;
-  const answer = await claude.connectors.callTool(
-    CONNECTOR,
-    "search_files",
-    { query },
-    { cache: false },
-  );
-  return readItems(answer).filter(
+  return readItems(await search(query)).filter(
     (item) => item.name === name && item.type === FOLDER_TYPE && item.isOwn,
   );
+}
+
+/**
+ * What is directly in a folder, also what others have put there. Empty if the answer is not
+ * understood, not complete or not about this folder, so an empty list proves nothing.
+ */
+async function childrenOf(folderId) {
+  const items = [];
+  let pageToken;
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const answer = await search(`parentId = '${folderId}'`, pageToken);
+    const found = readItems(answer);
+    if (found.some((item) => item.parent !== folderId)) return [];
+    items.push(...found);
+    pageToken = /"nextPageToken":"([^"]+)"/.exec(
+      JSON.stringify(dataOf(answer)),
+    )?.[1];
+    if (!pageToken || !found.length) return items;
+  }
+  return [];
 }
 
 /** Finds the files in an answer, whatever they are wrapped in. */
@@ -129,16 +156,7 @@ function readItems(answer) {
       } else Object.values(value).forEach(collect);
     }
   };
-  collect(answer.structuredContent ?? answer.payload);
-  for (const block of answer.content || []) {
-    if (items.length) break;
-    if (block.type !== "text") continue;
-    try {
-      collect(JSON.parse(block.text));
-    } catch {
-      // Words for people, not data.
-    }
-  }
+  collect(dataOf(answer));
   return items;
 }
 
@@ -165,6 +183,19 @@ class GoogleDriveFolder {
     );
     const time = new Date().toTimeString().slice(0, 5).replace(":", "");
     return isTaken ? `${name}-${time}` : name;
+  }
+
+  /**
+   * Google Drive allows two files of the same name, so a file that may be there is not written.
+   * The user's own rules must never get a rival.
+   */
+  async isSurelyMissing(path) {
+    const [parent, name] = splitPath(path);
+    const parentId = await this.#idOf(parent);
+    if (this.#newIds.has(parentId)) return true;
+    const items = await childrenOf(parentId).catch(() => []);
+    const isSame = (item) => item.name.toLowerCase() === name.toLowerCase();
+    return items.length > 0 && !items.some(isSame);
   }
 
   async upload(path, content) {

@@ -10,6 +10,7 @@ import { blobFromDataUrl } from "../website/tool-answers.js";
 import { guides } from "./guides.js";
 import { skillRouter } from "./skill-router.js";
 import { currentSkill } from "./skill-text.js";
+import { withInvisibleWrittenOut, withoutInvisible } from "./visible-text.js";
 
 /** @typedef {import('./guides.js').FileEntry} FileEntry */
 
@@ -36,7 +37,14 @@ export function skillFiles(name = skillName()) {
       dressed(state.html[piece]),
     ]),
   ];
-  return files;
+  return files.map(([path, content]) => [path, readable(path, content)]);
+}
+
+function readable(path, content) {
+  if (content instanceof Blob) return content;
+  return path.endsWith(".html")
+    ? withInvisibleWrittenOut(content)
+    : withoutInvisible(content);
 }
 
 /** @returns {FileEntry[]} */

@@ -42,7 +42,7 @@ src/
   ui/           Parts that several steps use
   steps/        One folder per step. work.js does it, the others show it
 skill/          The guides that every saved skill contains
-folder/         Two files for the user's folder My Atlas
+folder/         The rules and .atlasignore for the user's folder My Atlas
 fonts/          The fonts that go into pictures and PDFs, with their licences
 tests/          unit/ and browser/
 ```
@@ -67,5 +67,19 @@ A step may use a service. A service never knows about a step: it changes the sta
 ## What it uses
 
 `app.json` lists it under `permissions`. The app asks for a connector only when the user presses the button that needs it, and it saves only when the user says so. Pictures and logos of the user's website are fetched through images.weserv.nl, which turns them into a form the page can read.
+
+## Where the user's work goes
+
+The folder My Atlas has the places that Atlas knows, so Atlas can open it as it is:
+
+| Path                         | What it is                                                                  |
+| ---------------------------- | --------------------------------------------------------------------------- |
+| `.agents/skills/<name>/`     | The skill. The folder has the name that is in `SKILL.md`                    |
+| `AGENTS.md`                  | Standing rules for the AI apps that use the folder. Only written if missing |
+| `.atlasignore`               | What Atlas skips. Only written if missing                                   |
+| `sources/design/<date>-….md` | What the user said and chose, to be read into the wiki                      |
+| `outputs/design/<date>-…/`   | The finished work                                                           |
+
+Nothing that is there is changed, moved or deleted. A name that is taken gets another ending. Atlas refuses a skill with characters that nobody can see, so `src/export/visible-text.js` takes them out.
 
 Google Drive: the app only writes into a folder My Atlas that belongs to the user. If Google Drive does not say whose a folder is, the app makes a new one.

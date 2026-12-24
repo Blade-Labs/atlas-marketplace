@@ -1,4 +1,5 @@
-// My Atlas: the folder that every app adds to. The names in it follow what Atlas can open.
+// My Atlas: the folder that every app adds to. Atlas finds a skill only in .agents/skills, and
+// rules only in AGENTS.md. Both are outside sources/, so they are never read as material.
 import { FILE_NAMES, FORMATS, PIECES } from "../formats.js";
 import { brandName, state } from "../state.js";
 import { oneLine, today } from "../text.js";
@@ -13,7 +14,7 @@ import { skillFiles, skillName } from "./skill-files.js";
 /**
  * What goes into the folder.
  * @typedef {object} FolderContents
- * @property {FileEntry[]} shared  Files every app needs. Only written if they are not there yet.
+ * @property {FileEntry[]} shared  Files every app needs. Only written where they are missing.
  * @property {FileEntry} notes     What the user chose, as a dated note.
  * @property {NamedFolder} skill
  * @property {NamedFolder} work    The finished pieces.
@@ -30,7 +31,7 @@ export async function folderContents({ name = skillName(), maxPdfBytes } = {}) {
   return {
     shared: guides.folder,
     notes: [`sources/design/${topic}.md`, designNotes()],
-    skill: { parent: "sources/saved-skills", name, files: skillFiles(name) },
+    skill: { parent: ".agents/skills", name, files: skillFiles(name) },
     work: {
       parent: "outputs/design",
       name: topic,

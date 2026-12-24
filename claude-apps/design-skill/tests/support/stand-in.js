@@ -19,6 +19,10 @@
     connectorErrors: {},
     /** What the drives already contain. */
     googleDrive: [],
+    /** How many files Google Drive names in one answer. */
+    googlePageSize: 10,
+    /** Google Drive does not say what is in this folder. */
+    silentAbout: null,
     oneDrive: [{ id: "A1", parent: "", name: "Meetings", folder: true }],
     /** Which connectors the user has. Null: the list does not say. */
     connectors: null,
@@ -268,7 +272,8 @@ Neighbours in Leeds who want bread today.
       return canvas.toDataURL("image/png");
     })());
 
-  const READERS = {
+  const TOP_ID = "0AtopOfTheDrive";
+  const CONNECTORS = {
     Firecrawl: {
       firecrawl_search: () =>
         jsonAnswer({
@@ -325,13 +330,32 @@ Neighbours in Leeds who want bread today.
       },
     },
     "Google Drive": {
-      search_files({ query }) {
-        const title = /^title = '(.*?)'/.exec(query)?.[1];
-        const onlyOwn = query.includes("owner = 'me'");
+      search_files({ query, pageToken = "0" }) {
+        const clauses = query.split(" and ").map((clause) => {
+          const [, field, value] = /^(\w+) = '(.*)'$/.exec(clause) ?? [];
+          if (!field) throw { code: "tool_error", message: "Invalid query" };
+          return [field, value];
+        });
         const isFound = (file) =>
-          file.title === title &&
-          (!onlyOwn || file.owner === "user@example.com");
-        return jsonAnswer({ files: standIn.googleDrive.filter(isFound) });
+          clauses.every(([field, value]) => {
+            if (field === "owner") return file.owner === "user@example.com";
+            if (value === TOP_ID) return file[field] === "root";
+            return file[field] === value;
+          });
+        if (query === `parentId = '${standIn.silentAbout}'`)
+          return jsonAnswer({});
+        const found = standIn.googleDrive.filter(isFound);
+        const start = Number(pageToken);
+        const end = start + standIn.googlePageSize;
+        return jsonAnswer({
+          // The top of the drive answers with its real id.
+          files: found.slice(start, end).map((file) => ({
+            ...file,
+            content: undefined,
+            parentId: file.parentId === "root" ? TOP_ID : file.parentId,
+          })),
+          ...(end < found.length ? { nextPageToken: String(end) } : {}),
+        });
       },
       create_file(input) {
         const file = {
@@ -416,7 +440,7 @@ Neighbours in Leeds who want bread today.
       await pause(5);
       const code = standIn.connectorErrors[server];
       if (code) throw { code, message: "" };
-      return READERS[server][tool](input);
+      return CONNECTORS[server][tool](input);
     },
   };
 
