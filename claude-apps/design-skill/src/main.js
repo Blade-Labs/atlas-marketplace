@@ -3,8 +3,8 @@
 import {
   claude,
   connectClaude,
-  connectConnectors,
   connectDownloads,
+  connectSaving,
 } from "./claude/connection.js";
 import { on, redraw } from "./events.js";
 import { state } from "./state.js";
@@ -21,6 +21,7 @@ import {
 import { byId } from "./ui/dom.js";
 import { fitAll, setUpFitting } from "./ui/fit.js";
 import { setUpViewer } from "./ui/viewer.js";
+import { drawVisitorNote } from "./ui/visitor-note.js";
 
 const NEEDS_CLAUDE =
   "Open this in Claude to use it. It needs your own Claude to design.";
@@ -30,6 +31,7 @@ function drawPage() {
   drawStart();
   drawWorkbench();
   drawSkill();
+  drawVisitorNote();
   requestAnimationFrame(fitAll);
 }
 
@@ -61,5 +63,5 @@ if (!claude.ask) byId("start-message").textContent = NEEDS_CLAUDE;
 redraw();
 await connectDownloads();
 redraw();
-await connectConnectors();
+await connectSaving();
 redraw();

@@ -1,7 +1,7 @@
 // Pictures from other websites, and the colours in them.
 import { createCanvas, loadPicture, readableContext } from "../logo/picture.js";
 import { distance, toHex } from "../theme/colour.js";
-import { blobFromDataUrl, pictureInText } from "./tool-answers.js";
+import { blobFromDataUrl, pictureInText } from "../claude/tool-answers.js";
 
 /**
  * A page cannot show a picture from another website. This gets the picture itself: the

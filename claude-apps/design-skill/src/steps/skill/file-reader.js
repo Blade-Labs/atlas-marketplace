@@ -16,14 +16,14 @@ import { openViewer } from "../../ui/viewer.js";
 
 /** @typedef {import('../../export/guides.js').FileEntry} FileEntry */
 
-/** The groups in the list: the first part of a path, and what stands above the group. */
+/** The groups in the list, and what stands above each. Most are the first part of a path. */
 const GROUPS = {
   "": "",
   formats: "formats/",
   method: "method/",
   theme: "theme/",
   examples: "examples/",
-  sources: "Goes into your folder My Atlas",
+  myAtlas: "Goes into your folder My Atlas",
 };
 
 const ABOUT_FILE = {
@@ -49,6 +49,8 @@ const ABOUT_FOLDER = {
 const BADGES = { "taste.md": "Only yours", "SKILL.md": "Router" };
 
 const folderOf = (path) => (path.includes("/") ? path.split("/")[0] : "");
+
+const groupOf = (path) => (path === LIBRARY_RULES ? "myAtlas" : folderOf(path));
 
 /** What the page shows now, so nothing is drawn twice. */
 let drawnList = "";
@@ -81,8 +83,8 @@ function drawList(paths, beingWritten) {
   const key = [...paths, session.openFile, beingWritten].join();
   if (drawnList === key) return;
   drawnList = key;
-  const groups = Object.entries(GROUPS).map(([folder, label]) => {
-    const inside = paths.filter((path) => folderOf(path) === folder);
+  const groups = Object.entries(GROUPS).map(([group, label]) => {
+    const inside = paths.filter((path) => groupOf(path) === group);
     if (!inside.length) return "";
     const title = create("span", {
       className: "small soft",

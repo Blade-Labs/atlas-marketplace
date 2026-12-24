@@ -16,7 +16,7 @@
   display: grid;
   gap: 1rem;
 }
-.skill-head p {
+.skill-head p:not(.visitor-note) {
   max-width: 44rem;
   font-size: 1.2rem;
 }
@@ -91,6 +91,9 @@
 #save-folder p {
   max-width: 46rem;
 }
+#save-folder p a {
+  color: inherit;
+}
 #save-folder p:empty {
   display: none;
 }
@@ -140,7 +143,7 @@
   .skill-head {
     gap: 0.3rem;
   }
-  .skill-head p {
+  .skill-head p:not(.visitor-note) {
     max-width: none;
     font-size: 1.08rem;
   }

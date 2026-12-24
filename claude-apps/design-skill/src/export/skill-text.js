@@ -1,6 +1,7 @@
 // The two personal files of the skill, read from Claude's answer.
 import { brandName, session, state } from "../state.js";
 import { oneLine, slugify } from "../text.js";
+import { withoutInvisible } from "./visible-text.js";
 
 /**
  * @typedef {object} SkillText
@@ -26,23 +27,36 @@ export function parseSkill(answer) {
   }
   return {
     name: skillName(values.name),
-    description: oneLine(
-      values.description ||
-        "Designs anything people will look at, in this person's taste.",
-    ),
+    description:
+      descriptionLine(values.description) ||
+      "Designs anything people will look at, in this person's taste.",
     idea: oneLine(values.idea || ""),
     taste: `${taste.trim()}\n`,
     brand: `${brand.replace(/\n```\s*$/, "").trim()}\n`,
   };
 }
 
+/** Names that Atlas uses for its own skills, and names that Windows allows for no folder. */
+const TAKEN_NAMES =
+  /^(atlas|look-it-up|save-what-was-decided|report-atlas-problem|con|prn|aux|nul|(com|lpt)\d)$/;
+
 /** Skills only take lowercase letters, numbers and dashes in their name. */
-const skillName = (name) =>
-  String(name || "my-design")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 60) || "my-design";
+function skillName(name) {
+  const safe =
+    String(name || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .slice(0, 60)
+      .replace(/^-+|-+$/g, "") || "my-design";
+  return TAKEN_NAMES.test(safe) ? `${safe}-design` : safe;
+}
+
+/** A skill takes at most 1024 characters. Not every app can read an escaped quotation mark. */
+const descriptionLine = (text) =>
+  oneLine(withoutInvisible(String(text || "")))
+    .replace(/"/g, "'")
+    .replace(/\\/g, "")
+    .slice(0, 1000);
 
 /**
  * The skill as far as it is written, with a line for each file that is still missing.

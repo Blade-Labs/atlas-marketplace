@@ -60,6 +60,8 @@ const STORAGE_KEY = "design-skill-2";
  * @property {boolean} stale   The skill is older than the last choice.
  * @property {string} task     What the skill was last tried on.
  * @property {string} trial    The result of that.
+ * @property {Record<string, import('./storage/storage.js').Trail>} savedIn
+ *   The folder My Atlas that was used last, by storage.
  */
 
 /** @returns {State} */
@@ -99,6 +101,7 @@ const emptyState = () => ({
   stale: false,
   task: "",
   trial: "",
+  savedIn: {},
 });
 
 /** @type {State} */

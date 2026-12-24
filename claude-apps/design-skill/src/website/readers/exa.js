@@ -1,4 +1,4 @@
-import { textOf } from "../tool-answers.js";
+import { textOf } from "../../claude/tool-answers.js";
 
 const fetchText = async (url, maxCharacters, call, callOptions) =>
   textOf(

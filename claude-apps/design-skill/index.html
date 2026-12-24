@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="styles/start.css" />
     <link rel="stylesheet" href="styles/format-choice.css" />
     <link rel="stylesheet" href="styles/material.css" />
+    <link rel="stylesheet" href="styles/dialog.css" />
     <link rel="stylesheet" href="styles/reader-dialog.css" />
     <link rel="stylesheet" href="styles/workbench.css" />
     <link rel="stylesheet" href="styles/mix.css" />
@@ -29,6 +30,7 @@
     <link rel="stylesheet" href="styles/viewer.css" />
     <link rel="stylesheet" href="styles/skill.css" />
     <link rel="stylesheet" href="styles/skill-reader.css" />
+    <link rel="stylesheet" href="styles/folder-dialog.css" />
     <link rel="stylesheet" href="styles/atlas.css" />
     <link rel="stylesheet" href="styles/motion.css" />
     <script
@@ -69,7 +71,7 @@
               <use href="#atlas-logo" /></svg
           ></span>
           <em>by</em>
-          <span class="maker-blade"></span>
+          <span class="maker-blade">Blade Labs</span>
         </a>
       </nav>
 
@@ -243,6 +245,12 @@
                 </div>
               </div>
               <p class="small" id="piece-message" role="status"></p>
+              <p
+                class="visitor-note"
+                id="design-visitor"
+                role="status"
+                hidden
+              ></p>
             </div>
             <div id="comment-dock">
               <form id="comment-form" hidden>
@@ -277,6 +285,12 @@
             <div class="skill-head">
               <h2 id="skill-title" tabindex="-1"></h2>
               <p id="skill-about"></p>
+              <p
+                class="visitor-note"
+                id="skill-visitor"
+                role="status"
+                hidden
+              ></p>
             </div>
 
             <div id="take">
@@ -296,7 +310,8 @@
                 <div id="save-folder">
                   <h3>Or save both to your folder</h3>
                   <p>
-                    It is named My Atlas. Every app like this one adds to it.
+                    It is named My Atlas. You choose where it is, and every app
+                    like this one adds to it.
                   </p>
                   <div class="row">
                     <button id="save-onedrive">OneDrive</button>
@@ -344,8 +359,8 @@
                   target="_blank"
                   rel="noopener"
                   aria-label="by Blade Labs"
-                  ><em>by</em><span class="maker-blade"></span
-                ></a>
+                  ><em>by</em><span class="maker-blade">Blade Labs</span></a
+                >
               </div>
             </div>
 
@@ -408,10 +423,17 @@
     </main>
 
     <!-- Chooses the connector that opens the user's website -->
-    <dialog id="reader-dialog" aria-labelledby="reader-title">
+    <dialog id="reader-dialog" class="dialog" aria-labelledby="reader-title">
       <div class="dialog-head">
         <h2 id="reader-title">Open my website with</h2>
-        <button type="button" id="reader-close" aria-label="Close">×</button>
+        <button
+          type="button"
+          class="dialog-close"
+          id="reader-close"
+          aria-label="Close"
+        >
+          ×
+        </button>
       </div>
       <p>
         Claude opens your website with a connector from your own account. Pick
@@ -422,6 +444,39 @@
         Not connected yet? Press Connect, add it in Claude, then come back and
         pick it.
       </p>
+    </dialog>
+
+    <!-- Asks which folder the work goes to -->
+    <dialog id="folder-dialog" class="dialog" aria-labelledby="folder-title">
+      <div class="dialog-head">
+        <h2 id="folder-title"></h2>
+        <button
+          type="button"
+          class="dialog-close"
+          id="folder-close"
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+      <nav aria-label="Where you are">
+        <ol id="folder-trail"></ol>
+      </nav>
+      <div id="folder-scroll">
+        <div id="folder-found" hidden>
+          <h3>You already have a My Atlas</h3>
+          <ul id="folder-found-list"></ul>
+          <h3>Or choose another place</h3>
+        </div>
+        <p id="folder-note" role="status"></p>
+        <span class="progress" id="folder-wait"><i></i></span>
+        <button type="button" id="folder-retry">Try again</button>
+        <ul id="folder-list" aria-label="Folders"></ul>
+      </div>
+      <footer id="folder-end">
+        <p class="small" id="folder-goes-to"></p>
+        <button type="button" class="primary" id="folder-save"></button>
+      </footer>
     </dialog>
 
     <!-- Shows one design at full size -->

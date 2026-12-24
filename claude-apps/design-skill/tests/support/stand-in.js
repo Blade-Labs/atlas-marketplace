@@ -19,9 +19,15 @@
     connectorErrors: {},
     /** What the drives already contain. */
     googleDrive: [],
+    /** How many files Google Drive names in one answer. */
+    googlePageSize: 10,
+    /** Google Drive does not say what is in this folder. */
+    silentAbout: null,
     oneDrive: [{ id: "A1", parent: "", name: "Meetings", folder: true }],
     /** Which connectors the user has. Null: the list does not say. */
     connectors: null,
+    /** The page belongs to somebody else: it can ask Claude and nothing more. */
+    isVisitor: false,
     release(kind) {
       this.held.delete(kind);
     },
@@ -179,6 +185,9 @@ Neighbours in Leeds who want bread today.
     logo: () => '{"x":60,"y":40,"w":200,"h":60}',
   };
 
+  const released = async (kind) => {
+    while (standIn.held.has(kind)) await pause(20);
+  };
   const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   async function sample(prompt, options = {}) {
@@ -268,7 +277,8 @@ Neighbours in Leeds who want bread today.
       return canvas.toDataURL("image/png");
     })());
 
-  const READERS = {
+  const TOP_ID = "0AtopOfTheDrive";
+  const CONNECTORS = {
     Firecrawl: {
       firecrawl_search: () =>
         jsonAnswer({
@@ -325,13 +335,33 @@ Neighbours in Leeds who want bread today.
       },
     },
     "Google Drive": {
-      search_files({ query }) {
-        const title = /^title = '(.*?)'/.exec(query)?.[1];
-        const onlyOwn = query.includes("owner = 'me'");
+      search_files({ query, pageToken = "0" }) {
+        const clauses = query.split(" and ").map((clause) => {
+          const [, field, text] = /^(\w+) = '(.*)'$/.exec(clause) ?? [];
+          const value = text?.replace(/\\(.)/g, "$1");
+          if (!field) throw { code: "tool_error", message: "Invalid query" };
+          return [field, value];
+        });
         const isFound = (file) =>
-          file.title === title &&
-          (!onlyOwn || file.owner === "user@example.com");
-        return jsonAnswer({ files: standIn.googleDrive.filter(isFound) });
+          clauses.every(([field, value]) => {
+            if (field === "owner") return file.owner === "user@example.com";
+            if (value === TOP_ID) return file[field] === "root";
+            return file[field] === value;
+          });
+        if (query === `parentId = '${standIn.silentAbout}'`)
+          return jsonAnswer({});
+        const found = standIn.googleDrive.filter(isFound);
+        const start = Number(pageToken);
+        const end = start + standIn.googlePageSize;
+        return jsonAnswer({
+          // The top of the drive answers with its real id.
+          files: found.slice(start, end).map((file) => ({
+            ...file,
+            content: undefined,
+            parentId: file.parentId === "root" ? TOP_ID : file.parentId,
+          })),
+          ...(end < found.length ? { nextPageToken: String(end) } : {}),
+        });
       },
       create_file(input) {
         const file = {
@@ -339,6 +369,7 @@ Neighbours in Leeds who want bread today.
           title: input.title,
           mimeType: input.contentMimeType,
           parentId: input.parentId ?? "root",
+          viewUrl: `https://drive.google.com/drive/folders/new${standIn.googleDrive.length}`,
           owner: "user@example.com",
           content: input.base64Content,
         };
@@ -359,7 +390,7 @@ Neighbours in Leeds who want bread today.
             .filter((file) => file.parent === parent)
             .map(
               (file) =>
-                `${file.name} (${file.folder ? "folder" : "file"}, 12 bytes) file:///drive1/${file.id}`,
+                `${file.name} (${file.folder ? "folder" : "file"}, 12 bytes) file:///${file.drive ?? "drive1"}/${file.id}`,
             ),
         );
       },
@@ -371,7 +402,8 @@ Neighbours in Leeds who want bread today.
           name,
           folder: true,
         });
-        return { content: [], payload: { id } };
+        const webUrl = `https://example-my.sharepoint.com/personal/${id}`;
+        return { content: [], payload: { id, webUrl } };
       },
       sharepoint_upload_file({
         filename,
@@ -402,9 +434,17 @@ Neighbours in Leeds who want bread today.
         })),
       };
     },
-    async describeTool() {
-      const fields = ["title", "contentMimeType", "base64Content", "parentId"];
-      fields.push("disableConversionToGoogleType");
+    async describeTool(server, tool) {
+      const fields =
+        tool === "search_files"
+          ? ["query", "pageSize", "pageToken", "excludeContentSnippets"]
+          : [
+              "title",
+              "contentMimeType",
+              "base64Content",
+              "parentId",
+              "disableConversionToGoogleType",
+            ];
       return {
         inputSchema: {
           properties: Object.fromEntries(fields.map((f) => [f, {}])),
@@ -416,7 +456,8 @@ Neighbours in Leeds who want bread today.
       await pause(5);
       const code = standIn.connectorErrors[server];
       if (code) throw { code, message: "" };
-      return READERS[server][tool](input);
+      if (standIn.held.has(server)) await released(server);
+      return CONNECTORS[server][tool](input);
     },
   };
 
@@ -427,5 +468,8 @@ Neighbours in Leeds who want bread today.
   };
 
   const offered = { sample, mcp: connectors, downloads };
-  window.claude = { use: async (name) => offered[name] ?? null };
+  window.claude = {
+    use: async (name) =>
+      !standIn.isVisitor || name === "sample" ? offered[name] : null,
+  };
 })();

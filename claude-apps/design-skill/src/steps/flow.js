@@ -76,8 +76,8 @@ export async function startOver(brief) {
   await stopAllJobs();
   session.skillDraft = "";
   session.making = {};
-  const { format, logo, noLogo, web } = state;
-  replaceState({ brief, format, logo, noLogo, web });
+  const { format, logo, noLogo, web, savedIn } = state;
+  replaceState({ brief, format, logo, noLogo, web, savedIn });
   return startThemes();
 }
 

@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { splitPath } from "../../src/export/paths.js";
 import { parseSkill } from "../../src/export/skill-text.js";
+import {
+  withInvisibleWrittenOut,
+  withoutInvisible,
+} from "../../src/export/visible-text.js";
 import { quoted } from "../../src/prompts/quoted.js";
 import { escapeHtml, slugify } from "../../src/text.js";
 import { markdownToHtml } from "../../src/ui/markdown.js";
@@ -51,4 +55,28 @@ test("an answer without both files is not a skill", () => {
   assert.equal(skill.name, "hill-bakery");
   assert.equal(skill.taste, "# Taste\n");
   assert.equal(parseSkill(answer.replace("=== brand.md", "")), null);
+});
+
+test("a skill never gets a name or description that Atlas cannot take", () => {
+  const skill = (name, description = "x") =>
+    parseSkill(
+      `${JSON.stringify({ name, description })}\n=== taste.md\nT\n=== brand.md\nB`,
+    );
+  assert.equal(skill("Atlas").name, "atlas-design");
+  assert.equal(skill("con").name, "con-design");
+  assert.equal(skill(`${"a".repeat(59)} b`).name, "a".repeat(59));
+  assert.equal(
+    skill("a", 'Pages\nfor "Hill\u200b"').description,
+    "Pages for 'Hill'",
+  );
+  assert.equal(skill("a", "a".repeat(3000)).description.length, 1000);
+  assert.ok(skill("a", "\u200b").description.length > 10);
+});
+
+test("nothing invisible stays in a file, and a design still looks the same", () => {
+  assert.equal(withoutInvisible("a\ufeffb\u202e"), "ab");
+  assert.equal(
+    withInvisibleWrittenOut("<style>a\u200b{}</style><p>\u200d</p>"),
+    "<style>a{}</style><p>&#8205;</p>",
+  );
 });
