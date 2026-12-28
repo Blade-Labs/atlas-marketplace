@@ -26,12 +26,18 @@ function logoStep(logo) {
   return `   **The logo** is [theme/logo.png](theme/logo.png). Always use the file and put it inside the piece as data; never redraw it or type the name in its place.${versions} Leave space around it of at least half its height.`;
 }
 
+function artworkSteps({ pieces, logo }) {
+  return `2. **Look at what exists.** Open ${finishedWork(pieces)} and match its quality.
+3. **Use the theme.** Paste [theme/theme.css](theme/theme.css) first and use its variables for every colour, typeface and corner. [theme/kit.html](theme/kit.html) shows every part. Add no other colours or fonts.
+${logoStep(logo)}`;
+}
+
 /**
  * @param {string} name  The name of the skill, which is also the name of its folder.
  * @param {import('./skill-text.js').SkillText} skill
- * @param {{pieces: import('../formats.js').Piece[], logo: import('../logo/clean.js').Logo | null}} contents
+ * @param {{pieces: import('../formats.js').Piece[], logo: import('../logo/clean.js').Logo | null}} [artwork]  Omit for a read-only Markdown copy.
  */
-export const skillRouter = (name, skill, { pieces, logo }) => `---
+export const skillRouter = (name, skill, artwork) => `---
 name: ${name}
 description: ${JSON.stringify(skill.description)}
 ---
@@ -64,13 +70,16 @@ For anything else, open the nearest one and ask where the piece will be seen, fo
 ## The steps
 
 1. **Who is it for.** Answer the five questions in [method/reader.md](method/reader.md). Ask about what is missing. Never invent facts.
-2. **Look at what exists.** Open ${finishedWork(pieces)} and match its quality.
-3. **Use the theme.** Paste [theme/theme.css](theme/theme.css) first and use its variables for every colour, typeface and corner. [theme/kit.html](theme/kit.html) shows every part. Add no other colours or fonts.
-${logoStep(logo)}
+${
+  artwork
+    ? artworkSteps(artwork)
+    : `2. **Look at what exists.** Ask the person for a sample or logo if needed.
+3. **Use the brand.** Follow the colours and type in brand.md.`
+}
 4. **Choose the layout** with [method/layout.md](method/layout.md) and the format's guide.
 5. **Make it,** complete.
 6. **Look at it and repair it** with [method/check.md](method/check.md) before you show it.
-7. **Learn.** After the person picks or changes something, add one line to the log in taste.md: the date, what, and why. A choice that comes back three times becomes a rule.
+7. ${artwork ? "**Learn.** After the person picks or changes something, add one line to the log in taste.md: the date, what, and why. A choice that comes back three times becomes a rule." : "**Keep these files read-only.** Suggest new preferences in the conversation."}
 
 ## Always
 

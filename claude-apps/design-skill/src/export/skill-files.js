@@ -9,12 +9,35 @@ import { dressed } from "../theme/shown.js";
 import { blobFromDataUrl } from "../claude/tool-answers.js";
 import { guides } from "./guides.js";
 import { skillRouter } from "./skill-router.js";
-import { currentSkill } from "./skill-text.js";
+import { currentSkill, parseSkill } from "./skill-text.js";
 import { withInvisibleWrittenOut, withoutInvisible } from "./visible-text.js";
 
 /** @typedef {import('./guides.js').FileEntry} FileEntry */
 
 export const skillName = () => currentSkill(!!runningJob("skill")).name;
+
+/** One snapshot for the Atlas review, the connector and the Markdown ZIP. */
+export function atlasSkill() {
+  const skill = parseSkill(state.skill);
+  if (!skill || state.stale || runningJob("skill") || guides.status !== "ready")
+    return null;
+  const { name, taste, brand } = skill;
+  // The downloaded skill asks Claude to keep its log up to date. Online copies are read-only.
+  const log = taste.replace(
+    /Add a line here after every piece: the date, what they chose or changed, and why\.\s*$/u,
+    "",
+  );
+  const entries = [
+    ["SKILL.md", skillRouter(name, skill)],
+    ["taste.md", log],
+    ["brand.md", brand],
+    ...guides.skill,
+  ];
+  const files = Object.fromEntries(
+    entries.map(([path, text]) => [path, withoutInvisible(text)]),
+  );
+  return { name, files };
+}
 
 /** The pieces that are finished. */
 export const finishedPieces = () =>

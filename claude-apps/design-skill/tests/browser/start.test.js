@@ -28,8 +28,11 @@ test("the website is opened, its logo and words are used", () =>
     assert.ok(logo.src.startsWith("data:image/png"));
     assert.equal(await app.$("#files figure").count(), 2);
 
+    // The pair picker hides the reading as soon as twelve themes arrive.
+    await app.setStandIn((s) => s.held.add("themes"));
     await app.button("Find my theme").click();
     await app.sees("#heard", "hillbakery.example");
+    await app.setStandIn((s) => s.release("themes"));
   }));
 
 test("the words of a website stay words", () =>

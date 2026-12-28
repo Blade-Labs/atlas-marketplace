@@ -82,6 +82,9 @@
   background: var(--card);
   box-shadow: var(--hard-shadow);
 }
+#atlas-status {
+  overflow-wrap: anywhere;
+}
 #save-folder {
   display: grid;
   gap: 0.8rem;
@@ -121,6 +124,44 @@
 #save-folder #save-zip::before {
   background: currentColor;
   mask: url("../brand/download.svg") center/contain no-repeat;
+}
+
+#atlas-dialog {
+  width: min(610px, calc(100vw - 32px));
+  max-height: calc(100dvh - 24px);
+  overflow-wrap: anywhere;
+}
+#atlas-dialog[open],
+#atlas-approval {
+  display: grid;
+  gap: 12px;
+}
+#atlas-dialog a {
+  color: inherit;
+}
+#atlas-dialog select {
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+}
+#atlas-address {
+  display: block;
+}
+#atlas-text {
+  height: clamp(110px, 22dvh, 260px);
+  margin: 0;
+  padding: 12px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: var(--field);
+  white-space: pre-wrap;
+}
+#atlas-zip-status:empty {
+  display: none;
 }
 
 #trial {

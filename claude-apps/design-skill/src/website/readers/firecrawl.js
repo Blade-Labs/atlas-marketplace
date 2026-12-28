@@ -1,6 +1,6 @@
 import { dataOf } from "../../claude/tool-answers.js";
 import { fetchPicture } from "../pictures.js";
-import { connectUrl } from "./connect-url.js";
+import { connectUrl } from "../../claude/connect-url.js";
 
 const scrape = async (url, objective, options, call, callOptions) =>
   dataOf(

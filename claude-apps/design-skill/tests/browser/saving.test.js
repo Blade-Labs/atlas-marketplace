@@ -229,7 +229,12 @@ test("on the page of somebody else the app says how to get an own copy", () =>
   withApp(
     async (app) => {
       await app.sees("#skill-visitor", "Press Duplicate");
-      for (const id of ["save-onedrive", "save-google", "save-zip"])
+      for (const id of [
+        "save-onedrive",
+        "save-google",
+        "save-zip",
+        "save-atlas",
+      ])
         assert.ok(await app.$(`#${id}`).isDisabled(), id);
       await app.goTo("design");
       await app.sees("#design-visitor", "Press Duplicate");

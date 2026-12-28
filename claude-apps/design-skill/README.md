@@ -39,7 +39,7 @@ src/
   website/      Opening the user's website with Firecrawl, Jina or Exa
   logo/         Finding the logo in a picture and placing it in a design
   export/       The skill, the folder, PDFs, downloads
-  storage/      Google Drive and OneDrive: showing folders, and saving into one
+  storage/      Google Drive and OneDrive folders, and the Atlas Cloud connector
   ui/           Parts that several steps use
   steps/        One folder per step. work.js does it, the others show it
 skill/          The guides that every saved skill contains
@@ -70,6 +70,17 @@ A step may use a service. A service never knows about a step: it changes the sta
 `app.json` lists it under `permissions`. The app asks for a connector only when the user presses the button that needs it, and it saves only when the user says so. Pictures and logos of the user's website are fetched through images.weserv.nl, which turns them into a form the page can read.
 
 ## Where the user's work goes
+
+### A skill in Atlas Cloud
+
+1. Choose **Save to Atlas**. Read the Markdown and check the destination. The online copy contains `SKILL.md`, taste, brand and ten guides. The design, logo and theme files stay out of it.
+2. If the connector is missing, choose **Add Atlas Cloud in Claude**. This opens Claude’s connector setup in a new tab with only the name and server address filled in. Review and confirm in Claude. You can also open Atlas Cloud for setup instructions. Choose **Continue with Claude** where available, review the account terms and allow read and save-new-skills access. Return to Design and choose **Check again**.
+3. Check the account and the exact address `https://console.bladelabs.io/mcp/atlas-cloud` in Claude. Connector names alone cannot prove either. Confirm the files in Design and review any approval in Claude.
+4. In a new Claude chat, ask it to open the saved `sources/saved-skills/<name>/SKILL.md` and use the guides to design a page. Apps with Library read access can see those files. Saving creates a new skill without installing it. A duplicate leaves the original intact. If a save times out, check your Library before trying again.
+
+**Download for Atlas** gives you the same reviewed Markdown in a ZIP. Open that ZIP in Atlas Cloud to review and save it without the connector. **Download the skill** still includes the artwork and theme for use outside Atlas Cloud.
+
+### A folder with the skill and the work
 
 The folder My Atlas has the places that Atlas knows, so Atlas can open it as it is:
 

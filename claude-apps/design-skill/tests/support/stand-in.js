@@ -26,6 +26,8 @@
     oneDrive: [{ id: "A1", parent: "", name: "Meetings", folder: true }],
     /** Which connectors the user has. Null: the list does not say. */
     connectors: null,
+    /** Atlas reports its account again when the user confirms the save. */
+    atlas: { accountId: "library-a" },
     /** The page belongs to somebody else: it can ask Claude and nothing more. */
     isVisitor: false,
     release(kind) {
@@ -279,6 +281,17 @@ Neighbours in Leeds who want bread today.
 
   const TOP_ID = "0AtopOfTheDrive";
   const CONNECTORS = {
+    "Atlas Cloud": {
+      atlas_save_skill({ name, files }) {
+        const path = `sources/saved-skills/${name}/SKILL.md`;
+        if (standIn.atlasSaved === path)
+          return { ...textAnswer("atlas-skill-exists"), isError: true };
+        standIn.atlasSaved = path;
+        return {
+          structuredContent: { path, files: Object.keys(files).length },
+        };
+      },
+    },
     Firecrawl: {
       firecrawl_search: () =>
         jsonAnswer({
@@ -431,10 +444,33 @@ Neighbours in Leeds who want bread today.
           server,
           authStatus: names ? "connected" : "unknown",
           tools: [{}],
+          ...(server === "Atlas Cloud" && {
+            tools: ["atlas_search", "atlas_fetch", "atlas_save_skill"].map(
+              (name) => ({ name }),
+            ),
+            ...standIn.atlas,
+          }),
         })),
       };
     },
     async describeTool(server, tool) {
+      if (server === "Atlas Cloud" && tool === "atlas_save_skill") {
+        if (standIn.held.has("checkAtlas")) await released("checkAtlas");
+        return {
+          name: tool,
+          inputSchema: {
+            type: "object",
+            properties: {
+              name: { type: "string" },
+              files: {
+                type: "object",
+                additionalProperties: { type: "string" },
+              },
+            },
+            required: ["name", "files"],
+          },
+        };
+      }
       const fields =
         tool === "search_files"
           ? ["query", "pageSize", "pageToken", "excludeContentSnippets"]
