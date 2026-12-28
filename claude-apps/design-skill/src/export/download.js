@@ -27,11 +27,12 @@ export async function downloadPiece(piece, kind) {
 }
 
 /** The skill as Claude takes it: a zip with one folder. */
-export async function downloadSkill() {
-  const name = skillName();
+export async function downloadSkill(atlas) {
+  const name = atlas?.name ?? skillName();
+  const files = atlas ? Object.entries(atlas.files) : skillFiles(name);
   await downloadZip(
-    `${name}.zip`,
-    skillFiles(name).map(([path, content]) => [`${name}/${path}`, content]),
+    atlas ? `${name}-atlas.zip` : `${name}.zip`,
+    files.map(([path, content]) => [`${name}/${path}`, content]),
   );
 }
 

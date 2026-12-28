@@ -10,6 +10,7 @@ import { explainSaveError } from "../../storage/save-errors.js";
 import { saveWork } from "../../storage/save-work.js";
 import { pathText, readTrail, safeLink } from "../../storage/storage.js";
 import { byId, create } from "../../ui/dom.js";
+import { drawAtlasSaving, setUpAtlasDialog } from "./atlas-dialog.js";
 import { chooseFolder, setUpFolderDialog } from "./folder-dialog.js";
 
 const STORAGES = [
@@ -33,6 +34,7 @@ const DOWNLOADS = [
 ];
 
 export function setUpSaving() {
+  setUpAtlasDialog();
   setUpFolderDialog();
   for (const { storage, button, status } of STORAGES) {
     byId(button).onclick = async () => {
@@ -56,6 +58,7 @@ export function setUpSaving() {
 
 /** @param {boolean} canTake  The skill is complete and nothing is being saved. */
 export function drawSaving(canTake) {
+  drawAtlasSaving(canTake);
   for (const { button, status } of STORAGES) {
     byId(button).disabled = !canTake || !claude.connectors;
     byId(status).hidden = !claude.connectors;

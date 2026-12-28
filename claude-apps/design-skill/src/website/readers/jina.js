@@ -1,5 +1,5 @@
 import { blobFromDataUrl, textOf } from "../../claude/tool-answers.js";
-import { connectUrl } from "./connect-url.js";
+import { connectUrl } from "../../claude/connect-url.js";
 
 const readPage = async (url, call, callOptions) =>
   textOf(await call("read_url", { url }, callOptions));

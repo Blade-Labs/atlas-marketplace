@@ -306,6 +306,10 @@
                     In Claude, open Customize, then Skills, and add the file.
                     Then just ask: make me a deck.
                   </p>
+                  <button id="save-atlas" aria-haspopup="dialog">
+                    Save to Atlas
+                  </button>
+                  <p class="small" id="atlas-status" role="status"></p>
                 </div>
                 <div id="save-folder">
                   <h3>Or save both to your folder</h3>
@@ -339,8 +343,8 @@
                 <div class="words">
                   <h3>Give all your AI apps this folder</h3>
                   <p>
-                    Atlas is a desktop app. Open My Atlas in it, and the AI apps
-                    you connect can search what you have saved there, not only
+                    Open My Atlas in the Atlas desktop app, and the AI apps you
+                    connect can search what you have saved there, not only
                     Claude.
                   </p>
                 </div>
@@ -444,6 +448,59 @@
         Not connected yet? Press Connect, add it in Claude, then come back and
         pick it.
       </p>
+    </dialog>
+
+    <dialog
+      id="atlas-dialog"
+      class="dialog small"
+      aria-labelledby="atlas-title"
+    >
+      <div class="dialog-head">
+        <h2 id="atlas-title">Save to Atlas Cloud</h2>
+        <button id="atlas-close" class="dialog-close" aria-label="Close">
+          ×
+        </button>
+      </div>
+      <p>
+        Apps with read access can see your taste, brand and guides. Your
+        designs, theme files and logo stay here. Nothing is installed or
+        replaced.
+      </p>
+      <code id="atlas-path"></code>
+      <div class="row">
+        <label for="atlas-file">Review files</label>
+        <select id="atlas-file"></select>
+      </div>
+      <pre
+        id="atlas-text"
+        tabindex="0"
+        role="region"
+        aria-label="File contents"
+      ></pre>
+      <p id="atlas-note" role="status"></p>
+      <code id="atlas-address"></code>
+      <div id="atlas-approval" hidden>
+        <label>
+          <input type="checkbox" id="atlas-verify" />
+          I checked my account and the Atlas Cloud address in Claude.
+        </label>
+        <button class="primary" id="atlas-confirm" disabled></button>
+      </div>
+      <p>
+        <a
+          id="atlas-setup"
+          href="https://console.bladelabs.io/atlas/cloud?from=design"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open Atlas Cloud in a new tab</a
+        >
+        to import a ZIP or connect Claude. Then return here.
+      </p>
+      <div class="row">
+        <button id="atlas-retry">Check again</button>
+        <button id="atlas-zip">Download for Atlas</button>
+      </div>
+      <p id="atlas-zip-status" role="status"></p>
     </dialog>
 
     <!-- Asks which folder the work goes to -->

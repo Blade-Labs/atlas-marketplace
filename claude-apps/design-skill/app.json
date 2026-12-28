@@ -37,6 +37,10 @@
       "why": "Shows the user's own Google Drive folders so they can choose one, and saves the work there."
     },
     {
+      "name": "Atlas Cloud",
+      "why": "Checks the connector in Claude on request. Only after confirmation, creates a new skill from the reviewed Markdown in the user's online Library."
+    },
+    {
       "name": "Browser storage",
       "why": "Keeps the work in this browser, so the user can come back to it."
     }
