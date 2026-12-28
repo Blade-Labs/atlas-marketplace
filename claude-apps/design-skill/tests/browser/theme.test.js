@@ -5,8 +5,11 @@ import { withApp } from "../support/app.js";
 test("from a few words to a theme that the user mixed", () =>
   withApp(async (app) => {
     await app.$("#brief").fill("We are a small bakery in Leeds.");
+    // The pair picker hides the reading as soon as twelve themes arrive.
+    await app.setStandIn((s) => s.held.add("themes"));
     await app.button("Find my theme").click();
     await app.sees("#heard", "small bakery");
+    await app.setStandIn((s) => s.release("themes"));
 
     await app.$("#pair-answers button").first().waitFor();
     await app.$("#choices .preview").first().click();
