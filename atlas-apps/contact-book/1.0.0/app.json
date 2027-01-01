@@ -1,0 +1,130 @@
+{
+  "id": "contact-book",
+  "name": "Contact Book",
+  "line": "open to correct, add or delete a contact, or when several people match",
+  "summary": "Search your contacts, copy a number, see where it comes from, and add, correct or delete a contact with one press.",
+  "publisher": "Blade Labs",
+  "version": "1.0.0",
+  "runtime": 2,
+  "displayMode": "inline",
+  "reads": ["contacts", "page"],
+  "actions": ["contact.write", "contact.delete"],
+  "input": {
+    "type": "object",
+    "properties": {
+      "find": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "open": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "offset": {
+        "type": "integer"
+      },
+      "delete": { "type": "boolean" },
+      "change": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "aliases": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "phones": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "emails": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "addresses": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "add": {
+        "type": "object",
+        "properties": {
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "aliases": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "phones": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "emails": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "addresses": {
+            "type": "array",
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": ["displayName"]
+      }
+    },
+    "additionalProperties": false
+  },
+  "inputHelp": "Send {\"find\":\"Mira\"} or {\"open\":\"a contact id or its address\"}. For deletion include \"delete\":true, for a correction include \"change\":{\"phones\":[\"…\"]}. For a new person send only {\"add\":{\"displayName\":\"…\",\"phones\":[\"…\"]}}. Fields: displayName, aliases, phones, emails, addresses. A list replaces the whole list, so send all of it. {} opens the whole book. Only the user can confirm a change or deletion in the view.",
+  "messages": false,
+  "example": {
+    "find": "Mira Solane"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "sequence": 1,
+  "withdrawn": [],
+  "apps": [
+    {
+      "id": "contact-book",
+      "version": "1.0.0",
+      "manifestSha256": "58a8d2f7d2d431fc2eee051e39cd30a68cf7e05cac1b17a00b8cb0a386f01dfa",
+      "viewSha256": "549b13870992f44004634af374bc42582950ebc40d5cb35554985c2d27cc83e6"
+    },
+    {
+      "id": "who-can-get-in",
+      "version": "1.0.0",
+      "manifestSha256": "22464e75b5dce92d6b2509c918ee942a742387886b393c2e8159e5883460989d",
+      "viewSha256": "11b07bfb442494e5420ae266a44b87ca47d61ebbeed92a525d60cac54775492f"
+    }
+  ]
+}
